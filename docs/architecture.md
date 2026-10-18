@@ -1,15 +1,43 @@
-# Архітектура ExpoGuard, ЛР2
+# Архітектура BalanceGame
 
-`firmware/Core` містить startup, clock, pin AF і виклик scheduler; `Drivers` містить vendored CMSIS/STM32C0 HAL. `Platform/board.c` адаптує I2C1, ADC1 та UART queues до плати. `Platform/runtime.c` планує 20-мс IMU, 100-мс ADC, опитування PIR і UART. `Devices/mpu6050.c` знає регістри MPU та `SensorBus` callbacks, але не HAL. `App` містить калібрування, режими, пороги й події та не включає заголовків MCU. Component diagram: `lab2/figures/components.png`.
+Один власник стану гри в super loop. ISR UART переносить байти, прикладні модулі не знають про HAL. Точні правила й межі наведено у [PRD](PRD.md).
 
-У board.c використано апаратний I2C1 з AUTOEND: STOP між записом register pointer і читанням, ACK усіх байтів, master NACK останнього. Повні записи CR2 і паузи 120 мкс після START/TX/STOP усувають спостережену гонку моделі; deadline 10 мс обмежує транзакцію. Це адаптація моделі, яка потребує повторного вимірювання на фізичному MCU. При NACK/timeout очищуються flags/CR2, за потреби PE; повтор ініціалізації не частіше одного разу на 1 с. Інші канали продовжують роботу. Таймаути обчислюються unsigned subtraction, з перевіркою wraparound у tests.
+```mermaid
+flowchart LR
+  GPIO[Кнопка PA1] --> Board[Platform / board]
+  ADC[Потенціометр PA0] --> Board
+  MPU[MPU6050 PB8/PB9] --> Board
+  Board --> Driver[Devices / mpu6050]
+  Driver --> Run[Platform / runtime]
+  Run --> Pose[App / pose]
+  Pose --> Game[App / game]
+  Game --> Hist[App / history]
+  Run --> UI[UART та LED]
+```
 
-UART RX IRQ ring256, TX IRQ ring2048, критичні секції відновлюють попередній PRIMASK. Парсер приймає до 80 символів; NUL, надмірну довжину або RX overflow відкидає до кінця рядка. Самоперевірка `selftest` виконує реальні операції MPU; `status` видає валідність усіх трьох сенсорів. ADC wrapper виставляє PA4 до HAL_ADC_Start та опускає після HAL_ADC_Stop. Після відмови ADC наступна ініціалізація через 1 с; фільтр вимагає п'яти нових вибірок. LED: помилка 200 мс, тривога стала HIGH, норма heartbeat 1 с.
+| Модуль | Відповідальність |
+|---|---|
+| Core, Drivers | Ініціалізація STM32C031C6, HAL/CMSIS, IRQ |
+| Platform / board | Обмежені транзакції I²C, ADC з PA4, черги UART, кнопка, LED |
+| Devices / mpu6050 | ID, конфігурація ±2g/±250°/с, 14 байтів даних, статус шини |
+| App / pose | roll atan2(ay,az), норма, 50 послідовних точок еталона |
+| App / game | countdown, номер раунду, hold, дедлайн, чотири результати |
+| App / history | 32 результати RAM, лічильник overwrite, snapshot |
+| Platform / runtime | Розклад, debounce, команди, порційний export |
 
-Режими: expo / move / guard. Калібрування: 100 (2 с) вибірок, обмеження розкиду та векторної швидкості. Правила: відхилення прискорення >0,3 g або швидкість >30°/с у двох вибірках; темрява 2867/2457, інформаційний PIR. Пороги не доводять факт злому або пошкодження. Перехід до охорони й ACK перевіряють здоров'я датчиків, фон і quiet interval.
+Стани: uncalibrated → calibrating → ready → countdown → round → result. Fault анулює готовність; вихід потребує успішної перевірки IMU та калібрування. Кнопка з ready/result починає гру, з countdown/round перериває; калібрування запитується UART. Невдале калібрування залишає числовий старий baseline для діагностики, але не дозвіл start.
 
-`make test` перевіряє dependency boundaries, checksum vendor ADC і 5 assert-based suites. `make sanitize` додає ASan/UBSan. `make test-linux` та `make coverage` працюють у Docker. Fake шини перевіряє ID, порядок п'яти config writes, усі помилки й незмінність останнього sample при відмові; captured fixture походить із власного VCD, hash/time у `tests/fixtures/mpu-captured.json`. assert дає простий незалежний запуск, але немає автоматичної mock generation та деталізованого runner framework.
+Час є uint32 мс SysTick. Різниці unsigned коректні при wrap для інтервалів менше 2^31 мс. Кожна гра має 2 с countdown, до 20 с на раунд і hold 3 с. Round deadline обробляється після нового sample: точний дедлайн допускає успіх; пізніший sample ні. Повтор тієї самої часової мітки не є новими даними. Після розриву понад 40 мс hold починається заново; понад 100 мс без придатного вектора гра invalid. Один sample не може завершити два раунди.
 
-Coverage gate: portable App+Devices ≥85% lines і ≥70% branches taken. Board/HAL не входять у ці відсотки. Runtime тестується з fake Board/clock/UART окремо, signal-level інтеграція перевірена Wokwi/VCD. Версії HAL/CMSIS базової ЛР1 збережені; додані ADC/ADCEx/LL_ADC STM32C0 HAL v1.0.1 перевіряються за `lab2/adc-vendor-manifest.json`. Вендорські файли не редагуються. Docker base pinned digest; конкретні версії компілятора зафіксовано в Dockerfile. CI запускає build/test-linux/coverage для branch/PR, checkout pinned commit.
+Періоди: IMU 20 мс, ADC 50 мс, кнопка кожне poll, UART status 200 мс. Export копіює RAM snapshot один раз, передає не більше одного запису за poll, лише за наявності місця в TX. Немає HAL_Delay для навантаження. RX має обмежений бюджет, переповнений рядок відкидається цілком.
 
-Відтворення захвату: `make build`, Wokwi Start Simulator, `selftest`, `imuaddr 0x69`, через 2 с `imuaddr 0x68`, калібрування за правилами профілю. `docs/captures/manifest.json` зберігає канали, джерела, offsets і sample rates. Для ADC/PIR використовуються цифрові markers; вони не вимірюють аналогову точність. Повні VCD стиснені без втрат, короткі VCD/SR/PVS відкриваються без переконвертації. `sigrok-cli` і `tools/analyze_vcd.py` дають незалежні текстові декоди. RFC2217 collector потребує pyserial3.5; його host monotonic clock не дорівнює часу MCU під час паузи Wokwi.
+## Пам'ять і продовження
+
+32 GameResult та 32 елементи snapshot, обмежені RX/TX. Динамічне виділення в прикладному коді відсутнє. Фактичні size/map та ресурси додаються після збірки. STM32C031C6 має 32 КіБ flash і 12 КіБ RAM. Резерв стеків FreeRTOS треба оцінити окремо.
+
+STORE-01: FR-15 відкладено до ЛР3. RAM та UART export не є постійним носієм. Кандидат W25Qxx через SPI1 PB3/PB4/PB5 і CS PA8 потребує розширення схеми, перевірки erase/program/read/reset і часткового запису. Формат має містити sequence/version/CRC/commit marker. Незавершений запис не повинен створити won. У ЛР2 ці операції не заявляються.
+
+Для ЛР3 кандидат TIM3 як мікросекундний лічильник із розширенням переповнення та GPIO PB0/PB1. У ЛР2 рішення гри використовує лише мс SysTick. DWT Cortex-M4 не переноситься на M0+. Модель таймера ще треба перевірити; не заявляється готовим вимірювачем CPU. У ЛР4 можливі задачі збору, гри й UI з єдиним власником Game; час у повідомленні не замінює перевірку свіжості. Вимоги ЛР5–6 невідомі.
+
+Спільні HAL/CMSIS і генератор походять із дозволеного SP-Boilerplate та [stm32-hello-wokwi](https://github.com/wokwi/stm32-hello-wokwi). Стара багатопрофільна охоронна логіка не є частиною BalanceGame.
+
