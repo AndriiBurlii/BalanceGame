@@ -5,8 +5,11 @@
 #include <stdint.h>
 void board_init(void);
 SensorBus board_sensor_bus(void);
-bool board_read_light(uint16_t *value);
-bool board_motion(void);
+bool board_read_pot(uint16_t *value);
+bool board_button(void);
+uint32_t board_millis(void);
+unsigned board_tx_space(void);
+void board_imu_marker(bool on);
 void board_led(bool on);
 int board_get_char(void);
 bool board_rx_overflow(void);

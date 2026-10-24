@@ -1,7 +1,7 @@
-name: ExpoGuard verification
+name: BalanceGame verification
 on:
   push:
-    branches: [main, feature/lab-2]
+    branches: [main, feature/balancegame-rewrite]
   pull_request:
     branches: [main]
 permissions:
