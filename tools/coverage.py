@@ -16,17 +16,17 @@ for pattern in ['*.gcda', '*.gcno', '*.gcov', '*.o']:
 compiler = os.environ.get('CC', 'cc')
 gcov = os.environ.get('GCOV', 'gcov')
 flags = ['-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror']
-includes = [f'-I{root / part}' for part in ['firmware/Devices', 'firmware/App', 'firmware/Platform', 'tests/fakes']]
-portable = ['firmware/Devices/mpu6050.c', 'firmware/App/app.c', 'firmware/App/events.c', 'firmware/App/commands.c']
-suites = ['test_mpu', 'test_calibration', 'test_events', 'test_acceptance', 'test_runtime']
+includes = [f'-I{root / part}' for part in ['firmware/Devices', 'firmware/App', 'firmware/Platform']]
+portable = ['firmware/Devices/mpu6050.c', 'firmware/App/game.c', 'firmware/App/pose.c',
+            'firmware/App/history.c', 'firmware/App/button.c']
+suites = ['test_game', 'test_pose', 'test_driver', 'test_runtime']
 objects = []
 instrumented = []
 for relative in portable + ['firmware/Platform/runtime.c']:
     source = root / relative
     target = output / (source.stem + '.o')
     coverage = ['--coverage'] if relative in portable else []
-    hooks = ['-DRUNTIME_TEST_PRINTF'] if relative == 'firmware/Platform/runtime.c' else []
-    subprocess.run([compiler, *flags, *includes, *coverage, *hooks, '-c', str(source), '-o', str(target)], check=True)
+    subprocess.run([compiler, *flags, *includes, *coverage, '-c', str(source), '-o', str(target)], check=True)
     objects.append(str(target))
     if coverage:
         instrumented.append(target.with_suffix('.gcno'))

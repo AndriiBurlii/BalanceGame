@@ -1,4 +1,5 @@
-IMAGE ?= expoguard-build:lab2
+IMAGE ?= balancegame-build:local
+BUILD_ID ?= $(shell python3 tools/source_id.py)
 
 .PHONY: image build clean
 
@@ -8,7 +9,7 @@ image:
 build: image
 	docker run --rm -v "$(CURDIR):/workspace" -w /workspace \
 		--user "$(shell id -u):$(shell id -g)" $(IMAGE) \
-		make -C firmware all
+		make -C firmware all BUILD_ID=$(BUILD_ID)
 
 clean:
 	$(MAKE) -C firmware clean
