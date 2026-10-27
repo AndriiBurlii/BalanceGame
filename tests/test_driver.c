@@ -1,49 +1,127 @@
 #include "mpu6050.h"
+#include "pose.h"
+#include "game.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
-typedef struct { BusResult failure; uint8_t id; unsigned writes; } Fake;
-static BusResult read_bus(void *ctx,uint8_t address,uint8_t reg,uint8_t *data,size_t length) {
-    Fake *f=ctx; assert(address==0x68);
-    if (f->failure) return f->failure;
-    if (reg==0x75) { assert(length==1); *data=f->id; }
-    else {
-        assert(reg==0x3b && length==14);
-        /* Constructed register values, not a captured Wokwi transaction. */
-        uint8_t bytes[14]={0x40,0,0xc0,0,0x20,0,0x01,0x54,0,0x83,0xff,0x7d,0,0};
-        memcpy(data,bytes,14);
+
+typedef struct {
+    uint8_t reg, value;
+    bool read;
+} Exchange;
+static const Exchange startup[] = {
+    {0x75,0x68,true}, {0x6b,1,false}, {0x19,9,false},
+    {0x1a,3,false}, {0x1b,0,false}, {0x1c,0,false}
+};
+typedef struct {
+    unsigned cursor, rejected_exchange;
+    uint8_t identity;
+    BusResult failure;
+    bool sampling;
+    uint8_t frame[14];
+} Wire;
+static void word(uint8_t *bytes, int16_t value) {
+    bytes[0]=(uint8_t)((uint16_t)value>>8);
+    bytes[1]=(uint8_t)value;
+}
+static BusResult transact(Wire *w,uint8_t address,uint8_t reg,bool reading,uint8_t *data,size_t count) {
+    assert(address==0x68);
+    if (w->sampling) {
+        assert(reading && reg==0x3b && count==14);
+        if (w->failure!=BUS_OK) return w->failure;
+        memcpy(data,w->frame,14);
+        return BUS_OK;
     }
+    unsigned position=w->cursor++;
+    assert(position<sizeof(startup)/sizeof(startup[0]));
+    Exchange expected=startup[position];
+    assert(reading==expected.read && reg==expected.reg && count==1);
+    if (position==w->rejected_exchange) return w->failure;
+    if (reading) *data=w->identity;
+    else assert(*data==expected.value);
     return BUS_OK;
 }
-static BusResult write_bus(void *ctx,uint8_t addr,uint8_t reg,const uint8_t *data,size_t length) {
-    Fake *f=ctx;
-    const uint8_t expected[][2]={{0x6b,1},{0x19,9},{0x1a,3},{0x1b,0},{0x1c,0}};
-    assert(addr==0x68 && length==1 && f->writes<5);
-    assert(reg==expected[f->writes][0] && *data==expected[f->writes][1]);
-    ++f->writes;
-    return f->failure;
+static BusResult read_wire(void *ctx,uint8_t address,uint8_t reg,uint8_t *data,size_t count) {
+    return transact(ctx,address,reg,true,data,count);
 }
-static BusResult fail_write(void *ctx,uint8_t a,uint8_t r,const uint8_t *d,size_t n) {
-    (void)ctx;(void)a;(void)r;(void)d;(void)n;return BUS_TIMEOUT;
+static BusResult write_wire(void *ctx,uint8_t address,uint8_t reg,const uint8_t *data,size_t count) {
+    uint8_t copy=*data;
+    return transact(ctx,address,reg,false,&copy,count);
+}
+static Mpu6050 connect(Wire *wire) {
+    *wire=(Wire){.rejected_exchange=99,.identity=0x68};
+    Mpu6050 device={{wire,read_wire,write_wire},0x68};
+    assert(mpu6050_init(&device)==BUS_OK);
+    assert(wire->cursor==6);
+    wire->sampling=true;
+    return device;
+}
+static void startup_failures(void) {
+    for (unsigned exchange=0;exchange<6;++exchange) {
+        for (BusResult reason=BUS_NACK;reason<=BUS_ERROR;++reason) {
+            Wire wire={.rejected_exchange=exchange,.identity=0x68,.failure=reason};
+            Mpu6050 device={{&wire,read_wire,write_wire},0x68};
+            assert(mpu6050_init(&device)==reason);
+            assert(wire.cursor==exchange+1); /* no commands after failure */
+        }
+    }
+    Wire wire={.rejected_exchange=99,.identity=0xff};
+    Mpu6050 device={{&wire,read_wire,write_wire},0x68};
+    assert(mpu6050_init(&device)==BUS_ERROR && wire.cursor==1);
+}
+static void game_transport(bool fail_before_win) {
+    Wire wire; Mpu6050 device=connect(&wire);
+    Game g;game_init(&g);
+    assert(game_calibrate_begin(&g));
+    game_calibrate_end(&g,true,0);
+    word(wire.frame+4,16384);
+    ImuSample measured;
+    assert(mpu6050_read(&device,&measured)==BUS_OK);
+    int32_t roll=0;assert(pose_roll(measured.accel_mg,&roll));
+    game_sample(&g,0,roll,true);
+    assert(game_start(&g,0,2000));
+    for (uint32_t now=20;now<=11100;now+=20) {
+        /* Synthetic gravity vectors for BalanceGame targets, not captured bytes. */
+        const int16_t y[]={0,4240,-4240};
+        const int16_t z[]={16384,15826,15826};
+        unsigned target=g.completed<3?g.completed:2;
+        word(wire.frame+2,y[target]);word(wire.frame+4,z[target]);
+        if (fail_before_win && g.completed==2 && game_hold_ms(&g,now)>=2980)
+            wire.failure=BUS_TIMEOUT;
+        ImuSample previous=measured;
+        BusResult status=mpu6050_read(&device,&measured);
+        if(status!=BUS_OK) {
+            assert(!memcmp(&previous,&measured,sizeof(measured)));
+            game_bus_fault(&g,now);
+            break;
+        }
+        assert(pose_roll(measured.accel_mg,&roll));
+        game_sample(&g,now,roll,true);
+        if(g.state==GAME_RESULT)break;
+    }
+    if(fail_before_win)
+        assert(g.result.outcome==GAME_INVALID && g.result.completed==2 && !g.holding);
+    else assert(g.result.outcome==GAME_WON && g.result.completed==3);
+}
+static void units_and_output_preservation(void) {
+    Wire wire;Mpu6050 device=connect(&wire);
+    word(wire.frame,-8192);word(wire.frame+2,0);word(wire.frame+4,16384);
+    word(wire.frame+6,-340);word(wire.frame+8,262);word(wire.frame+10,-393);
+    ImuSample observed;
+    assert(mpu6050_read(&device,&observed)==BUS_OK);
+    assert(observed.accel_mg[0]==-500 && observed.accel_mg[2]==1000);
+    assert(observed.gyro_mdps[0]==2000 && observed.gyro_mdps[1]==-3000);
+    assert(observed.temperature_mc==35530);
+    ImuSample before=observed;
+    for (BusResult reason=BUS_NACK;reason<=BUS_ERROR;++reason) {
+        wire.failure=reason;
+        assert(mpu6050_read(&device,&observed)==reason);
+        assert(!memcmp(&before,&observed,sizeof(before)));
+    }
 }
 int main(void) {
-    Fake f={BUS_OK,0x68,0};Mpu6050 m={{&f,read_bus,write_bus},0x68};
-    assert(mpu6050_init(&m)==BUS_OK && f.writes==5);
-    ImuSample s;
-    assert(mpu6050_read(&m,&s)==BUS_OK);
-    assert(s.accel_mg[0]==1000 && s.accel_mg[1]==-1000 && s.accel_mg[2]==500);
-    assert(s.gyro_mdps[0]==1000 && s.gyro_mdps[1]==-1000 && s.temperature_mc==37530);
-    ImuSample previous=s;
-    for (BusResult failure=BUS_NACK;failure<=BUS_ERROR;++failure) {
-        f.failure=failure;
-        assert(mpu6050_init(&m)==failure);
-        assert(mpu6050_read(&m,&s)==failure);
-        assert(!memcmp(&s,&previous,sizeof(s)));
-    }
-    f.failure=BUS_OK;f.id=0x69;
-    assert(mpu6050_init(&m)==BUS_ERROR);
-    f.id=0x68;m.bus.write=fail_write;
-    assert(mpu6050_init(&m)==BUS_TIMEOUT);
-    puts("driver: ID, configuration order, signed units, NACK/timeout/error PASS");
+    startup_failures();units_and_output_preservation();
+    game_transport(false);game_transport(true);
+    puts("driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic inputs");
     return 0;
 }

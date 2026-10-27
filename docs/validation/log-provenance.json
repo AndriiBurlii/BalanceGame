@@ -1,0 +1,40 @@
+{
+  "coverage.log": {
+    "original_sha256": "23728b616548c954f0ea39e5fc2a11589a76051ea338885bd70e1a8eb38f3d8a",
+    "publication_sha256": "ee93a39ce26da9a67b5c3fbd8d45355113f0babce47a27522c92f6867d48537c",
+    "redaction": "Absolute project root replaced by <project>; timestamps and results retained",
+    "ended_at_from_log_mtime": "2026-10-27T10:53:11.985537+02:00"
+  },
+  "clean-1.log": {
+    "original_sha256": "cbd0f77f2451b7dc985d2ab59f479dccede36b239450d9ebc5a83876092082ec",
+    "publication_sha256": "cbd0f77f2451b7dc985d2ab59f479dccede36b239450d9ebc5a83876092082ec",
+    "redaction": "Absolute project root replaced by <project>; timestamps and results retained"
+  },
+  "clean-2.log": {
+    "original_sha256": "375acad560633869ad4e4a233eda83e746153f1a00e9b4a66074665376761ae9",
+    "publication_sha256": "375acad560633869ad4e4a233eda83e746153f1a00e9b4a66074665376761ae9",
+    "redaction": "Absolute project root replaced by <project>; timestamps and results retained"
+  },
+  "linux-tests.log": {
+    "original_sha256": "a53dc4511da6f83b12d7b07310679b3e43ef3b543f26523fee9eb92e77eec04e",
+    "publication_sha256": "0375f98c2e06164bc0cf70cd47e6fe83cc3c3d814fe6075977cc28c663d40a09",
+    "redaction": "Absolute project root replaced by <project>; timestamps and results retained",
+    "ended_at_from_log_mtime": "2026-10-27T10:53:11.167270+02:00"
+  },
+  "host-tests.log": {
+    "original_sha256": "653a088f8b2225b0c07ae1eeaa0cd979f27d926ae8e4f8a57a26e7a260698dfc",
+    "publication_sha256": "653a088f8b2225b0c07ae1eeaa0cd979f27d926ae8e4f8a57a26e7a260698dfc",
+    "redaction": "Absolute project root replaced by <project>; timestamps and results retained",
+    "ended_at_from_log_mtime": "2026-10-27T10:53:07.883243+02:00"
+  },
+  "build-2.log": {
+    "original_sha256": "68438e85f7d22b62b98f688524dd5611a7330b1a04aa46062c8d43ab71e8c8ba",
+    "publication_sha256": "c1ec59c92211d1958ada77e3f186f5a62b006af17dc8c9631c379e5c4b0df536",
+    "redaction": "Absolute project root replaced by <project>; timestamps and results retained"
+  },
+  "build-1.log": {
+    "original_sha256": "cb0425450bc31a2197fb6e6331b4fe529dad21fc4f9c9cf9024ea27c55a883b4",
+    "publication_sha256": "97c999999df4bbe79284eafaf74d716a8a334d0ef8eb6de5fe5923688b740d41",
+    "redaction": "Absolute project root replaced by <project>; timestamps and results retained"
+  }
+}

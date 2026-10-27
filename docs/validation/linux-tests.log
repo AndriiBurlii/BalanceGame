@@ -1,0 +1,55 @@
+docker build -t balancegame-build:local docker
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 443B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+#4 resolve docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401 done
+#4 DONE 0.0s
+
+#5 [2/3] RUN apt-get update && apt-get install -y --no-install-recommends     gcc     libc6-dev     python3     make     gcc-arm-none-eabi     binutils-arm-none-eabi     libnewlib-arm-none-eabi     ca-certificates     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/3] WORKDIR /workspace
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:c4ee5937cae819fcc2365cba1a4b0a6f5ebb01bb5a8c8a711b02489cb1782204 done
+#7 exporting config sha256:14edf2a803832a078fea8dad60a5aba4f31a3acfcb4ce5dabd0c21b29e41c61a done
+#7 exporting attestation manifest sha256:b01f3108472e81cc0594fffe65395735b2e049aac8647b4f3037b56ecf8357cf done
+#7 exporting manifest list sha256:2dad914b060e478e9e165b2a57ca76c11dc2df4d208cfac6f714e8906cc1cfbe done
+#7 naming to docker.io/library/balancegame-build:local done
+#7 unpacking to docker.io/library/balancegame-build:local done
+#7 DONE 0.0s
+docker run --rm -v "<project>:/workspace" -w /workspace --user "501:20" balancegame-build:local make test sanitize
+python3 tools/check_project.py
+Portable dependency boundaries, scheduler structure and unchanged ADC vendor sources passed
+make -C tests test
+make[1]: Entering directory '/workspace/tests'
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O0 -g -Wall -Wextra -Werror test_driver.c ../firmware/Devices/mpu6050.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c -lm -o "build/Linux-aarch64/test_driver"
+game: rounds, continuous hold, deadlines, faults, history, debounce PASS
+pose: signed roll, physical validity, calibration, ADC endpoints PASS
+driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic inputs
+runtime: concurrent inputs, commands, bounded export, faults/retry, reset PASS
+make[1]: Leaving directory '/workspace/tests'
+make -C tests sanitize
+make[1]: Entering directory '/workspace/tests'
+make test BUILD=build/Linux-aarch64/sanitize CFLAGS='-std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer'
+make[2]: Entering directory '/workspace/tests'
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_driver.c ../firmware/Devices/mpu6050.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c -lm -o "build/Linux-aarch64/sanitize/test_driver"
+game: rounds, continuous hold, deadlines, faults, history, debounce PASS
+pose: signed roll, physical validity, calibration, ADC endpoints PASS
+driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic inputs
+runtime: concurrent inputs, commands, bounded export, faults/retry, reset PASS
+make[2]: Leaving directory '/workspace/tests'
+make[1]: Leaving directory '/workspace/tests'

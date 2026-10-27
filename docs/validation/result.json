@@ -1,0 +1,93 @@
+{
+  "started_at": "2026-10-27T10:38:14.056307+02:00",
+  "source_id": "b6c4ee31f69a96a7e8168810d008f944dde87f93eaf471ed7ac5b6cbd5e86948",
+  "source_commit": "77e60bc920809ad6ef65a132d50a67b74fc78c37",
+  "physical_hardware_tested": false,
+  "wokwi": {
+    "state": "blocked",
+    "reason": "Existing VS Code license expired; no trial activated"
+  },
+  "pulseview": {
+    "state": "not_run",
+    "reason": "No new Wokwi signals available"
+  },
+  "persistent_storage": "Deferred to Lab 3; RAM clears on reset",
+  "steps": [
+    {
+      "name": "clean-1",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "clean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build-1",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "build"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "clean-2",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "clean"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "build-2",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "build"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "host-tests",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "test",
+        "sanitize"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "linux-tests",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "test-linux"
+      ],
+      "exit_code": 0
+    },
+    {
+      "name": "coverage",
+      "command": [
+        "make",
+        "--no-print-directory",
+        "coverage"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "reproducible": true,
+  "finished_at": "2026-10-27T10:38:30.541681+02:00",
+  "firmware_sha256": {
+    "elf": "ba0bec79436740a8111c38e7f89183ec7f6f3f19e9809330afd8deee10af9616",
+    "hex": "47e156a5bcd16175a8ddefc5fa4bd0fe454ff6358fe671a6b54382203c59b5e1",
+    "bin": "510bc7a6a5253f23f85d5d743f459085375a516cc6bc0624b6f59bf3a9658b1f"
+  },
+  "status": "Build and host checks passed; simulation and signal verification incomplete",
+  "host_verification_updated_at": "2026-10-27T10:53:53.995060+02:00",
+  "host_input_manifest": "host-inputs.json",
+  "host_log_provenance": "log-provenance.json",
+  "host_test_update": "Transport test now executes all game targets and injects a bus failure before the third hold completes; all host and Linux suites/sanitizers/gcov rerun successfully"
+}

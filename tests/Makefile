@@ -13,7 +13,7 @@ test: $(SUITES:%=$(BUILD)/%)
 	@set -e; for suite in $(SUITES); do ./$(BUILD)/$$suite; done
 $(BUILD):
 	mkdir -p "$@"
-$(BUILD)/test_driver: test_driver.c $(DEVICE) $(HEADERS) | $(BUILD)
+$(BUILD)/test_driver: test_driver.c $(DEVICE) $(APP) $(HEADERS) | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(filter %.c,$^) -lm -o "$@"
 $(BUILD)/test_runtime: test_runtime.c $(APP) $(DEVICE) $(RUNTIME) $(HEADERS) | $(BUILD)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(filter %.c,$^) -lm -o "$@"

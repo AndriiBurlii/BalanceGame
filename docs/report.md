@@ -1,16 +1,7 @@
-# Звіт ЛР1 ExpoGuard
+# ЛР1: середовище BalanceGame
 
-Бурлій Андрій Євгенійович, група ІО-32.
+Бурлій Андрій Євгенійович, ІО-32. [PDF-звіт](SP_Lab01_Burlii_IO-32.pdf).
 
-[PDF-звіт](SP_Lab01_Burlii_IO-32.pdf) містить результати ЛР1. Він містить титульну сторінку, процес роботи, п'ять справжніх скриншотів, вимоги ExpoGuard, висновки та джерела.
+27.10.2026 дві чисті HAL-збірки дали однакові ELF/HEX/BIN. [Логи та SHA256](validation/README.md), [вимоги](PRD.md), [компоненти](hardware-components.md).
 
-Історія підготовки:
-
-- [48ff001](https://github.com/AndriiBurlii/ExpoGuard/commit/48ff001): база STM32 HAL, Docker, UART і LED.
-- [b95ce2e](https://github.com/AndriiBurlii/ExpoGuard/commit/b95ce2e): терміни та PRD ExpoGuard.
-- [e7af610](https://github.com/AndriiBurlii/ExpoGuard/commit/e7af610): план лабораторних робіт, компонентів і тестів.
-- [90102c2](https://github.com/AndriiBurlii/ExpoGuard/commit/90102c2): логи двох чистих збірок на Mac та інструкція передачі в Ubuntu.
-
-[Фактичні перевірки та їхні межі](validation/README.md)
-
-П'ять скриншотів включено до PDF-звіту.
+UART/LED bring-up є в коді та host-тестах. Реальний Wokwi заблокований простроченою ліцензією; нових знімків, вимірювання LED/UART і відео немає. Ці пункти лишаються відкритими до повної перевірки ЛР1.
