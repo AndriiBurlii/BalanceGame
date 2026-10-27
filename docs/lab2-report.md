@@ -1,6 +1,6 @@
 # ЛР2: компоненти й правила BalanceGame
 
-Бурлій Андрій Євгенійович, ІО-32. [PDF-звіт](lab2/report.pdf).
+Бурлій Андрій Євгенійович, ІО-32. [PDF-звіт](lab2/Системне_програмування_Лабораторна_робота_2_ІО-32_Андрій_Бурлій.pdf).
 
 Реалізовано окремий автомат countdown/round/result, три цілі, часові межі, калібрування, debounce, RAM-історію та порційний export. [Component diagram](lab2/components.png) і [фактичний host trace](lab2/host-trace.png) описують код; trace не є сигналом Wokwi.
 
