@@ -1,6 +1,7 @@
 #include "mpu6050.h"
 #include "pose.h"
 #include "game.h"
+#include "fixtures/wokwi_mpu6050.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
@@ -119,9 +120,21 @@ static void units_and_output_preservation(void) {
         assert(!memcmp(&before,&observed,sizeof(before)));
     }
 }
+static void captured_positive_roll(void) {
+    Wire wire; Mpu6050 device=connect(&wire);
+    memcpy(wire.frame,wokwi_positive_roll,sizeof(wire.frame));
+    ImuSample sample;
+    assert(mpu6050_read(&device,&sample)==BUS_OK);
+    assert(sample.accel_mg[0]==0 && sample.accel_mg[1]==250 && sample.accel_mg[2]==1000);
+    assert(sample.gyro_mdps[0]==0 && sample.gyro_mdps[1]==0 && sample.gyro_mdps[2]==0);
+    assert(sample.temperature_mc==24001);
+    int32_t roll;
+    assert(pose_roll(sample.accel_mg,&roll) && roll==14036);
+}
 int main(void) {
     startup_failures();units_and_output_preservation();
     game_transport(false);game_transport(true);
-    puts("driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic inputs");
+    captured_positive_roll();
+    puts("driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic scenarios and own Wokwi captured positive-roll frame");
     return 0;
 }

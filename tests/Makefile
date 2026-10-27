@@ -7,7 +7,7 @@ APP = ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ..
 DEVICE = ../firmware/Devices/mpu6050.c
 RUNTIME = ../firmware/Platform/runtime.c
 SUITES = test_game test_pose test_driver test_runtime
-HEADERS = $(wildcard ../firmware/App/*.h ../firmware/Devices/*.h ../firmware/Platform/*.h)
+HEADERS = $(wildcard ../firmware/App/*.h ../firmware/Devices/*.h ../firmware/Platform/*.h fixtures/*.h)
 .PHONY: test clean sanitize
 test: $(SUITES:%=$(BUILD)/%)
 	@set -e; for suite in $(SUITES); do ./$(BUILD)/$$suite; done

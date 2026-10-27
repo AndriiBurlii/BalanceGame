@@ -1,0 +1,13 @@
+{"wall_time": "2026-10-27T12:45:26.665810+02:00", "last_mcu_ms": null, "kind": "connected", "text": "RFC2217 localhost:4504 115200 8N1"}
+{"wall_time": "2026-10-27T12:45:39.624144+02:00", "last_mcu_ms": 6405, "kind": "uart-command", "text": "status"}
+{"wall_time": "2026-10-27T12:45:45.798084+02:00", "last_mcu_ms": 12605, "kind": "uart-command", "text": "bringup"}
+{"wall_time": "2026-10-27T12:45:45.901669+02:00", "last_mcu_ms": 12805, "kind": "uart-command", "text": "probe"}
+{"wall_time": "2026-10-27T12:45:46.007009+02:00", "last_mcu_ms": 12805, "kind": "uart-command", "text": "calibrate"}
+{"wall_time": "2026-10-27T12:46:03.000055+02:00", "last_mcu_ms": 29805, "kind": "uart-command", "text": "status"}
+{"wall_time": "2026-10-27T12:46:03.101095+02:00", "last_mcu_ms": 30005, "kind": "uart-command", "text": "bringup"}
+{"wall_time": "2026-10-27T12:46:18.762144+02:00", "last_mcu_ms": 45605, "kind": "uart-command", "text": "start"}
+{"wall_time": "2026-10-27T12:46:36.688212+02:00", "last_mcu_ms": 63605, "kind": "control-note", "text": "IMU accelY=0.25g accelZ=1g through GUI, five +0.05 steps"}
+{"wall_time": "2026-10-27T12:47:17.079941+02:00", "last_mcu_ms": 103405, "kind": "uart-command", "text": "status"}
+{"wall_time": "2026-10-27T12:47:17.181333+02:00", "last_mcu_ms": 103461, "kind": "uart-command", "text": "export"}
+{"wall_time": "2026-10-27T12:47:17.286775+02:00", "last_mcu_ms": 103605, "kind": "control-note", "text": "IMU accelY=-0.25g applied after third-round deadline; this attempt checks timeout, not victory"}
+{"wall_time": "2026-10-27T12:47:29.549675+02:00", "last_mcu_ms": 111005, "kind": "closed", "text": "Recorder closed"}

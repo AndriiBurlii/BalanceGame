@@ -1,0 +1,13 @@
+$comment Unmodified event window; original origin_ns=23800000000 $end
+$timescale 1ns $end
+$scope module logic $end
+$var wire 1 & HOLD_LED $end
+$upscope $end
+$enddefinitions $end
+#0
+0&
+#152727050
+1&
+#3152619800
+0&
+#3300000000

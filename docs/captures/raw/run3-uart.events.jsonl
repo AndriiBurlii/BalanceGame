@@ -1,0 +1,16 @@
+{"wall_time": "2026-10-27T12:50:39.767729+02:00", "last_mcu_ms": null, "kind": "connected", "text": "RFC2217 localhost:4504 115200 8N1"}
+{"wall_time": "2026-10-27T12:51:13.839385+02:00", "last_mcu_ms": 37605, "kind": "uart-command", "text": "probe"}
+{"wall_time": "2026-10-27T12:51:13.941302+02:00", "last_mcu_ms": 37805, "kind": "uart-command", "text": "imuaddr 0x69"}
+{"wall_time": "2026-10-27T12:51:14.041955+02:00", "last_mcu_ms": 37805, "kind": "uart-command", "text": "probe"}
+{"wall_time": "2026-10-27T12:51:29.064587+02:00", "last_mcu_ms": 52805, "kind": "control-note", "text": "potentiometer Home = 0"}
+{"wall_time": "2026-10-27T12:51:29.169987+02:00", "last_mcu_ms": 53005, "kind": "uart-command", "text": "imuaddr 0x68"}
+{"wall_time": "2026-10-27T12:51:29.272711+02:00", "last_mcu_ms": 53005, "kind": "uart-command", "text": "calibrate"}
+{"wall_time": "2026-10-27T12:51:45.237295+02:00", "last_mcu_ms": 69005, "kind": "control-note", "text": "potentiometer End = 1023; IMU restored to accelY=0g accelZ=1g"}
+{"wall_time": "2026-10-27T12:51:45.338609+02:00", "last_mcu_ms": 69205, "kind": "uart-command", "text": "calibrate"}
+{"wall_time": "2026-10-27T12:52:00.242787+02:00", "last_mcu_ms": 84005, "kind": "uart-command", "text": "status"}
+{"wall_time": "2026-10-27T12:52:00.345580+02:00", "last_mcu_ms": 84205, "kind": "control-note", "text": "start button pressed for requested 250ms GUI duration"}
+{"wall_time": "2026-10-27T12:52:10.738812+02:00", "last_mcu_ms": 94605, "kind": "uart-command", "text": "status"}
+{"wall_time": "2026-10-27T12:52:10.839693+02:00", "last_mcu_ms": 94638, "kind": "control-note", "text": "potentiometer Home during game"}
+{"wall_time": "2026-10-27T12:52:20.413498+02:00", "last_mcu_ms": 104205, "kind": "uart-command", "text": "export"}
+{"wall_time": "2026-10-27T12:52:20.516906+02:00", "last_mcu_ms": 104205, "kind": "uart-command", "text": "status"}
+{"wall_time": "2026-10-27T12:53:04.894876+02:00", "last_mcu_ms": 110005, "kind": "closed", "text": "Recorder closed"}

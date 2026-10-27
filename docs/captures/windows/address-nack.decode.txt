@@ -1,0 +1,6 @@
+1000-1000 i2c-1: Start
+2600-2800 i2c-1: Write
+1200-2600 i2c-1: Address write: 69
+2800-3000 i2c-1: NACK
+3100-3100 i2c-1: Stop
+3910-3910 i2c-1: Start
