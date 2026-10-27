@@ -1,0 +1,14 @@
+1000-1000 i2c-1: Start
+2600-2800 i2c-1: Write
+1200-2600 i2c-1: Address write: 68
+2800-3000 i2c-1: ACK
+3980-5580 i2c-1: Data write: 75
+5580-5780 i2c-1: ACK
+5880-5880 i2c-1: Stop
+9575-9575 i2c-1: Start
+11175-11375 i2c-1: Read
+9775-11175 i2c-1: Address read: 68
+11375-11575 i2c-1: ACK
+11575-13175 i2c-1: Data read: 68
+13175-13375 i2c-1: NACK
+13475-13475 i2c-1: Stop

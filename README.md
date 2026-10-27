@@ -12,7 +12,7 @@ python3 tools/verify.py
 
 Середовище: Ubuntu 24.04, Docker, STM32 HAL, Wokwi. Локально перевірено Docker Linux aarch64 на macOS, ARM GCC 10.3.1; база контейнера Ubuntu 22.04 із методички. Дві чисті збірки ELF/HEX/BIN і host-тести пройшли; App/Devices coverage 99,42% рядків, 94,77% гілок. [Фактичні результати](docs/validation/result.json).
 
-Wokwi не запустився через прострочену наявну ліцензію. Нові VCD, PulseView, ADC/GPIO-вимірювання, captured vector та відеозвіт ще відсутні. Повну готовність ЛР1/ЛР2 не підтверджено. [Незавершені сигнальні перевірки](docs/captures/README.md).
+27.10.2026 повторний запуск Wokwi на чинній ліцензії пройшов. Чотири власні записи підтвердили won/lost/aborted/invalid, ADC, кнопку, I²C ID/burst/NACK і UART; захвати переглянуто в PulseView. [VCD/SR, декоди, вимірювання та межі перевірки](docs/captures/README.md). Захоплений burst додано до тесту драйвера, macOS/Linux і sanitizer повторно пройдено. Обов'язкове відео з голосом студента ще відсутнє, повну готовність до здачі не заявлено.
 
 Після запуску UART: `calibrate`, потім `start`; під час гри `abort`. `status` показує стан, `export` передає snapshot останніх 32 результатів RAM. `bringup` поза грою перевіряє tick/LED; `probe` читає ID, `imuaddr 0x69` створює NACK, `imuaddr 0x68` повертає адресу й вимагає нового calibrate. Reset очищає історію. Постійне сховище FR-15 відкладено до ЛР3.
 

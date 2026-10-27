@@ -1,0 +1,4 @@
+# Keep acquired UART bytes and native decoder space annotations intact.
+docs/captures/raw/*-uart.log -text -diff
+docs/captures/windows/*.bin -text -diff
+docs/captures/windows/*.decode.txt -text whitespace=-blank-at-eol

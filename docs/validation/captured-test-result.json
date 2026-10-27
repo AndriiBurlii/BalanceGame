@@ -1,0 +1,30 @@
+{
+  "checked_at": "2026-10-27T13:10:19.696744+02:00",
+  "source_commit": "98add3283bea81ea87449fc5b7ab396119e5f2ba",
+  "firmware_source_id": "b6c4ee31f69a",
+  "steps": [
+    {
+      "file": "docs/validation/captured-host-tests.log",
+      "raw_sha256": "418061253d98d209238afffcf9fb6e43a3e98478e7064ce74807ae992f8d9e32",
+      "published_sha256": "418061253d98d209238afffcf9fb6e43a3e98478e7064ce74807ae992f8d9e32",
+      "exit_code": 0
+    },
+    {
+      "file": "docs/validation/captured-linux-tests.log",
+      "raw_sha256": "7157c2a0c7f392c47d063223edc20dd22b1e5e46ca17a602a541380b6e450a05",
+      "published_sha256": "c96c76af5c9363210db1b1bc517019330ec34efa843303873ca410347a9b9fdf",
+      "exit_code": 0
+    },
+    {
+      "file": "docs/validation/captured-coverage.log",
+      "raw_sha256": "36d9377ddd8f1b0bb67652e032aa7caecf05ecb34305e9d3734faf50248d81f8",
+      "published_sha256": "753373f2f0e61f52ddfa1ac95524f4bc7ba85de549dd1e2dd4d5ac914c309fea",
+      "exit_code": 0
+    }
+  ],
+  "fixture": "tests/fixtures/wokwi_mpu6050.h",
+  "fixture_provenance": "docs/captures/captured-vector.json",
+  "firmware_changed": false,
+  "source_tree_dirty": true,
+  "tested_host_inputs": "docs/validation/host-inputs.json"
+}

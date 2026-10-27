@@ -2,7 +2,7 @@
 
 Запуск 27.10.2026: `python3 tools/verify.py`. [result.json](result.json) містить фактичні часові мітки, код джерела, content ID і exit codes. [sources.json](sources.json) фіксує SHA256 входів. ELF/HEX/BIN двох чистих Docker-збірок однакові: [перший набір](build-1.sha256), [другий](build-2.sha256).
 
-Host і Linux suites з sanitizer пройшли. [Gcov](coverage.json) стосується App/Devices, не HAL/board. Нова симуляція та сигнали заблоковані ліцензією, а не зараховані як успіх.
+Host і Linux suites з sanitizer пройшли. [Gcov](coverage.json) стосується App/Devices, не HAL/board. Після відновлення доступності ліцензії окремо виконано [власну Wokwi-перевірку](../captures/README.md). Її сигнали й часові мітки не походять із host-моделі. [Повторна перевірка тестів із захопленим burst](captured-test-result.json) фіксує нові логи та хеші; джерела прошивки не змінювались.
 
 `model-trace.csv` створено фактичним запуском `tools/model_trace.c` із контрольованими входами. Це host-модель, не VCD. Відтворення:
 

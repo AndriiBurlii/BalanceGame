@@ -25,7 +25,7 @@ result = {'started_at': started, 'source_id': source_id(),
           'persistent_storage': 'Deferred to Lab 3; RAM clears on reset', 'steps': []}
 manifest = {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in firmware_files()}
 (destination/'sources.json').write_text(json.dumps(manifest,indent=2)+'\n')
-host_paths = sorted((root/'tests').glob('*.c')) + [root/'tests/Makefile',
+host_paths = sorted((root/'tests').glob('*.c')) + sorted((root/'tests/fixtures').glob('*.h')) + [root/'tests/Makefile',
     root/'tools/check_project.py', root/'tools/coverage.py', Path(__file__).resolve()]
 (destination/'host-inputs.json').write_text(json.dumps(
     {str(p.relative_to(root)):hashlib.sha256(p.read_bytes()).hexdigest() for p in host_paths},

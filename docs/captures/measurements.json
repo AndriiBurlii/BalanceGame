@@ -1,0 +1,287 @@
+[
+  {
+    "run": 1,
+    "vcd_sha256": "ba11e0bcf79057a5c6a6b673c9eee157c8dca5fc6aeed6bca05f03d4fc4fa291",
+    "first_event_ns": 46886350,
+    "duration_ns": 111093685825,
+    "events": 3405779,
+    "ADC_MARK_period": {
+      "count": 2219,
+      "min": 49.108875,
+      "median": 50.006225,
+      "max": 54.62115,
+      "unit": "ms"
+    },
+    "ADC_MARK_width": {
+      "count": 2221,
+      "min": 62.65,
+      "median": 65.225,
+      "max": 138.025,
+      "unit": "us"
+    },
+    "IMU_MARK_period": {
+      "count": 5549,
+      "min": 19.00895,
+      "median": 19.997575,
+      "max": 23.961975,
+      "unit": "ms"
+    },
+    "IMU_MARK_width": {
+      "count": 5553,
+      "min": 2026.7,
+      "median": 2030.225,
+      "max": 2220.65,
+      "unit": "us"
+    },
+    "SCL_period": {
+      "count": 844251,
+      "min": 9.975,
+      "median": 10.0,
+      "max": 10.025,
+      "unit": "us"
+    },
+    "UART_bit": {
+      "count": 179183,
+      "min": 8.675,
+      "median": 8.7,
+      "max": 8.7,
+      "unit": "us"
+    },
+    "hold_led_high_ns": [
+      [
+        32053420425,
+        33053414500
+      ],
+      [
+        34053418925,
+        34053422525
+      ],
+      [
+        47732232900,
+        50732164900
+      ],
+      [
+        56332832700,
+        59332763200
+      ]
+    ],
+    "button_presses": [],
+    "transactions": 11115,
+    "uart_lines": 575,
+    "address_nacks": 0
+  },
+  {
+    "run": 2,
+    "vcd_sha256": "f0c44a5098036683afdf580639d32ba516ab520ba3edb0401c223d8b6a329d2b",
+    "first_event_ns": 0,
+    "duration_ns": 72791950350,
+    "events": 2231199,
+    "ADC_MARK_period": {
+      "count": 1453,
+      "min": 49.016275,
+      "median": 50.004,
+      "max": 53.8784,
+      "unit": "ms"
+    },
+    "ADC_MARK_width": {
+      "count": 1456,
+      "min": 62.65,
+      "median": 65.225,
+      "max": 138.025,
+      "unit": "us"
+    },
+    "IMU_MARK_period": {
+      "count": 3634,
+      "min": 18.8762,
+      "median": 19.99785,
+      "max": 24.0338,
+      "unit": "ms"
+    },
+    "IMU_MARK_width": {
+      "count": 3638,
+      "min": 2026.45,
+      "median": 2030.225,
+      "max": 2220.625,
+      "unit": "us"
+    },
+    "SCL_period": {
+      "count": 553325,
+      "min": 4.0,
+      "median": 10.0,
+      "max": 10.025,
+      "unit": "us"
+    },
+    "UART_bit": {
+      "count": 119421,
+      "min": 8.675,
+      "median": 8.7,
+      "max": 8.7,
+      "unit": "us"
+    },
+    "hold_led_high_ns": [
+      [
+        2000775,
+        7608175
+      ],
+      [
+        23952727050,
+        26952619800
+      ],
+      [
+        32553328375,
+        35553288625
+      ],
+      [
+        49552977200,
+        52555532200
+      ]
+    ],
+    "button_presses": [],
+    "transactions": 7291,
+    "uart_lines": 372,
+    "address_nacks": 0
+  },
+  {
+    "run": 3,
+    "vcd_sha256": "e2083544bfc4175efea31730040fbbda3bd6ef3d70df71d5652c96c3149d4f4c",
+    "first_event_ns": 0,
+    "duration_ns": 110053333525,
+    "events": 2967813,
+    "ADC_MARK_period": {
+      "count": 2198,
+      "min": 49.016275,
+      "median": 50.003475,
+      "max": 54.797275,
+      "unit": "ms"
+    },
+    "ADC_MARK_width": {
+      "count": 2201,
+      "min": 62.8,
+      "median": 65.225,
+      "max": 138.025,
+      "unit": "us"
+    },
+    "IMU_MARK_period": {
+      "count": 4736,
+      "min": 18.8762,
+      "median": 19.993825,
+      "max": 15238.654825,
+      "unit": "ms"
+    },
+    "IMU_MARK_width": {
+      "count": 4741,
+      "min": 2026.95,
+      "median": 2030.225,
+      "max": 2220.625,
+      "unit": "us"
+    },
+    "SCL_period": {
+      "count": 721460,
+      "min": 9.975,
+      "median": 10.0,
+      "max": 10.025,
+      "unit": "us"
+    },
+    "UART_bit": {
+      "count": 179224,
+      "min": 8.675,
+      "median": 8.7,
+      "max": 8.7,
+      "unit": "us"
+    },
+    "hold_led_high_ns": [
+      [
+        2000775,
+        7608175
+      ],
+      [
+        79051570900,
+        82051483150
+      ]
+    ],
+    "button_presses": [
+      {
+        "stable_high_ns": 77014974775,
+        "low_ns": 77270936350,
+        "uart": {
+          "start_ns": 77044804200,
+          "end_ns": 77050389930,
+          "text": "t_ms=77044 button=press accepted=1"
+        },
+        "response_ms": 29.829425
+      },
+      {
+        "stable_high_ns": 99823099475,
+        "low_ns": 100079332125,
+        "uart": {
+          "start_ns": 99853327775,
+          "end_ns": 99858914205,
+          "text": "t_ms=99853 button=press accepted=1"
+        },
+        "response_ms": 30.2283
+      }
+    ],
+    "transactions": 9546,
+    "uart_lines": 572,
+    "address_nacks": 17
+  },
+  {
+    "run": 4,
+    "vcd_sha256": "a6a981419a70e30ee5a7a483439b7920eb54e9b6930508ec46f712c175d66a1e",
+    "first_event_ns": 0,
+    "duration_ns": 56141732925,
+    "events": 1506317,
+    "ADC_MARK_period": {
+      "count": 1120,
+      "min": 49.8749,
+      "median": 50.004975,
+      "max": 50.08025,
+      "unit": "ms"
+    },
+    "ADC_MARK_width": {
+      "count": 1123,
+      "min": 62.8,
+      "median": 65.225,
+      "max": 135.675,
+      "unit": "us"
+    },
+    "IMU_MARK_period": {
+      "count": 2405,
+      "min": 19.753125,
+      "median": 19.9936,
+      "max": 7942.85095,
+      "unit": "ms"
+    },
+    "IMU_MARK_width": {
+      "count": 2410,
+      "min": 2026.5,
+      "median": 2030.2,
+      "max": 2218.375,
+      "unit": "us"
+    },
+    "SCL_period": {
+      "count": 367032,
+      "min": 9.975,
+      "median": 10.0,
+      "max": 10.025,
+      "unit": "us"
+    },
+    "UART_bit": {
+      "count": 86306,
+      "min": 8.675,
+      "median": 8.7,
+      "max": 8.7,
+      "unit": "us"
+    },
+    "hold_led_high_ns": [
+      [
+        2000775,
+        7608175
+      ]
+    ],
+    "button_presses": [],
+    "transactions": 4864,
+    "uart_lines": 306,
+    "address_nacks": 8
+  }
+]

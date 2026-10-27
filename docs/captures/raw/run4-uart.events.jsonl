@@ -1,0 +1,15 @@
+{"wall_time": "2026-10-27T12:53:22.107165+02:00", "last_mcu_ms": null, "kind": "connected", "text": "RFC2217 localhost:4504 115200 8N1"}
+{"wall_time": "2026-10-27T12:53:26.331648+02:00", "last_mcu_ms": 9607, "kind": "uart-command", "text": "status"}
+{"wall_time": "2026-10-27T12:53:26.436625+02:00", "last_mcu_ms": 9698, "kind": "uart-command", "text": "export"}
+{"wall_time": "2026-10-27T12:53:26.542105+02:00", "last_mcu_ms": 9809, "kind": "uart-command", "text": "calibrate"}
+{"wall_time": "2026-10-27T12:53:35.281681+02:00", "last_mcu_ms": 18609, "kind": "uart-command", "text": "start"}
+{"wall_time": "2026-10-27T12:53:35.386978+02:00", "last_mcu_ms": 18609, "kind": "uart-command", "text": "imuaddr 0x69"}
+{"wall_time": "2026-10-27T12:53:35.488307+02:00", "last_mcu_ms": 18809, "kind": "uart-command", "text": "export"}
+{"wall_time": "2026-10-27T12:53:35.592959+02:00", "last_mcu_ms": 18809, "kind": "uart-command", "text": "status"}
+{"wall_time": "2026-10-27T12:53:43.313249+02:00", "last_mcu_ms": 26609, "kind": "uart-command", "text": "imuaddr 0x68"}
+{"wall_time": "2026-10-27T12:53:43.416931+02:00", "last_mcu_ms": 26609, "kind": "uart-command", "text": "start"}
+{"wall_time": "2026-10-27T12:53:43.519777+02:00", "last_mcu_ms": 26810, "kind": "uart-command", "text": "calibrate"}
+{"wall_time": "2026-10-27T12:54:04.163262+02:00", "last_mcu_ms": 47410, "kind": "uart-command", "text": "ABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZABCDEFGHIJKLMNOPQRSTUVWXYZ"}
+{"wall_time": "2026-10-27T12:54:04.263999+02:00", "last_mcu_ms": 47610, "kind": "uart-command", "text": "status"}
+{"wall_time": "2026-10-27T12:54:04.369213+02:00", "last_mcu_ms": 47633, "kind": "uart-command", "text": "export"}
+{"wall_time": "2026-10-27T12:54:22.060013+02:00", "last_mcu_ms": 56010, "kind": "closed", "text": "Recorder closed"}

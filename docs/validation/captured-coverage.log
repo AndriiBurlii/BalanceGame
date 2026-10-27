@@ -1,0 +1,97 @@
+docker build -t balancegame-build:local docker
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 443B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+#4 resolve docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401 done
+#4 DONE 0.0s
+
+#5 [2/3] RUN apt-get update && apt-get install -y --no-install-recommends     gcc     libc6-dev     python3     make     gcc-arm-none-eabi     binutils-arm-none-eabi     libnewlib-arm-none-eabi     ca-certificates     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/3] WORKDIR /workspace
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:c4ee5937cae819fcc2365cba1a4b0a6f5ebb01bb5a8c8a711b02489cb1782204 done
+#7 exporting config sha256:14edf2a803832a078fea8dad60a5aba4f31a3acfcb4ce5dabd0c21b29e41c61a done
+#7 exporting attestation manifest sha256:97c72c7be076b888407646ff0423a11a25d93629a1d49aa538864291f4fc90a1 0.0s done
+#7 exporting manifest list sha256:efee23786ac38daf4bf09a06716756d8f09afe9333ef4f672a2e2530304733bc done
+#7 naming to docker.io/library/balancegame-build:local done
+#7 unpacking to docker.io/library/balancegame-build:local done
+#7 DONE 0.0s
+docker run --rm -v "<project>:/workspace" -w /workspace --user "501:20" balancegame-build:local python3 tools/coverage.py
+game: rounds, continuous hold, deadlines, faults, history, debounce PASS
+pose: signed roll, physical validity, calibration, ADC endpoints PASS
+driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic scenarios and own Wokwi captured positive-roll frame
+runtime: concurrent inputs, commands, bounded export, faults/retry, reset PASS
+{
+  "scope": "Portable App and Devices only; Board/HAL are excluded",
+  "files": [
+    {
+      "source": "firmware/App/button.c",
+      "lines": 6,
+      "executed": 6,
+      "branches": 6,
+      "taken": 6,
+      "uncovered_lines": []
+    },
+    {
+      "source": "firmware/App/game.c",
+      "lines": 104,
+      "executed": 103,
+      "branches": 108,
+      "taken": 103,
+      "uncovered_lines": [
+        108
+      ]
+    },
+    {
+      "source": "firmware/App/history.c",
+      "lines": 14,
+      "executed": 14,
+      "branches": 4,
+      "taken": 4,
+      "uncovered_lines": []
+    },
+    {
+      "source": "firmware/Devices/mpu6050.c",
+      "lines": 23,
+      "executed": 23,
+      "branches": 14,
+      "taken": 14,
+      "uncovered_lines": []
+    },
+    {
+      "source": "firmware/App/pose.c",
+      "lines": 26,
+      "executed": 26,
+      "branches": 40,
+      "taken": 36,
+      "uncovered_lines": []
+    }
+  ],
+  "totals": {
+    "lines": 173,
+    "executed": 172,
+    "branches": 172,
+    "taken": 163,
+    "line_percent": 99.42,
+    "branch_taken_percent": 94.77
+  },
+  "gate": {
+    "line_percent": 85,
+    "branch_taken_percent": 70
+  }
+}

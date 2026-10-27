@@ -4,12 +4,22 @@
   "source_commit": "77e60bc920809ad6ef65a132d50a67b74fc78c37",
   "physical_hardware_tested": false,
   "wokwi": {
-    "state": "blocked",
-    "reason": "Existing VS Code license expired; no trial activated"
+    "state": "passed",
+    "checked_at": "2026-10-27T13:25:35.610461+02:00",
+    "runs": 4,
+    "provenance": "docs/captures/provenance.json",
+    "firmware_source_id": "b6c4ee31f69a",
+    "previous_attempt": {
+      "state": "blocked",
+      "reason": "Existing VS Code license expired; no trial activated"
+    },
+    "physical_hardware": false
   },
   "pulseview": {
-    "state": "not_run",
-    "reason": "No new Wokwi signals available"
+    "state": "passed",
+    "reviewed": "Own WHO_AM_I, address NACK, captured burst, ADC/IMU markers",
+    "screenshots": "docs/captures/screenshots/provenance.json",
+    "resampling": "20MHz short bus/input windows; 1MHz slow hold LED window; original time origins retained"
   },
   "persistent_storage": "Deferred to Lab 3; RAM clears on reset",
   "steps": [
@@ -85,9 +95,11 @@
     "hex": "47e156a5bcd16175a8ddefc5fa4bd0fe454ff6358fe671a6b54382203c59b5e1",
     "bin": "510bc7a6a5253f23f85d5d743f459085375a516cc6bc0624b6f59bf3a9658b1f"
   },
-  "status": "Build and host checks passed; simulation and signal verification incomplete",
+  "status": "Build, host and own Wokwi integration/signal checks passed; narrated student video remains missing",
   "host_verification_updated_at": "2026-10-27T10:53:53.995060+02:00",
   "host_input_manifest": "host-inputs.json",
   "host_log_provenance": "log-provenance.json",
-  "host_test_update": "Transport test now executes all game targets and injects a bus failure before the third hold completes; all host and Linux suites/sanitizers/gcov rerun successfully"
+  "host_test_update": "Transport test now executes all game targets and injects a bus failure before the third hold completes; all host and Linux suites/sanitizers/gcov rerun successfully",
+  "captured_host_tests": "docs/validation/captured-test-result.json",
+  "student_video": "not_recorded; required student voice and introduction; do not declare submission complete"
 }
