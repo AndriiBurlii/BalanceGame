@@ -1,0 +1,59 @@
+{
+  "scope": "Portable App and Devices only; Board/HAL are excluded",
+  "files": [
+    {
+      "source": "firmware/App/button.c",
+      "lines": 6,
+      "executed": 6,
+      "branches": 6,
+      "taken": 6,
+      "uncovered_lines": []
+    },
+    {
+      "source": "firmware/App/game.c",
+      "lines": 104,
+      "executed": 103,
+      "branches": 108,
+      "taken": 103,
+      "uncovered_lines": [
+        108
+      ]
+    },
+    {
+      "source": "firmware/App/history.c",
+      "lines": 14,
+      "executed": 14,
+      "branches": 4,
+      "taken": 4,
+      "uncovered_lines": []
+    },
+    {
+      "source": "firmware/Devices/mpu6050.c",
+      "lines": 23,
+      "executed": 23,
+      "branches": 14,
+      "taken": 14,
+      "uncovered_lines": []
+    },
+    {
+      "source": "firmware/App/pose.c",
+      "lines": 26,
+      "executed": 26,
+      "branches": 40,
+      "taken": 36,
+      "uncovered_lines": []
+    }
+  ],
+  "totals": {
+    "lines": 173,
+    "executed": 172,
+    "branches": 172,
+    "taken": 163,
+    "line_percent": 99.42,
+    "branch_taken_percent": 94.77
+  },
+  "gate": {
+    "line_percent": 85,
+    "branch_taken_percent": 70
+  }
+}

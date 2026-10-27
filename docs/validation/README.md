@@ -1,35 +1,17 @@
-# Фактична перевірка ЛР1
+# Фактична перевірка BalanceGame
 
-Чисті збірки з логами виконано 03.10.2026 на macOS Darwin 27.0.0 arm64, Docker Desktop context `desktop-linux`, engine Linux arm64. Сирі версії та UTC час у [environment.txt](environment.txt); образ і ARM GCC у [toolchain.txt](toolchain.txt). 04.10.2026 користувач надав п'ять скриншотів ExpoGuard та відеозапис демонстрації.
+Запуск 27.10.2026: `python3 tools/verify.py`. [result.json](result.json) містить фактичні часові мітки, код джерела, content ID і exit codes. [sources.json](sources.json) фіксує SHA256 входів. ELF/HEX/BIN двох чистих Docker-збірок однакові: [перший набір](build-1.sha256), [другий](build-2.sha256).
 
-## Результати
+Host і Linux suites з sanitizer пройшли. [Gcov](coverage.json) стосується App/Devices, не HAL/board. Нова симуляція та сигнали заблоковані ліцензією, а не зараховані як успіх.
 
-| Перевірка | Факт |
-|---|---|
-| B-01 | `make clean`, `make build IMAGE=expoguard-lr1-build:local` завершилися з exit 0, ELF/HEX/BIN створено |
-| B-02 | Друге `make clean` видалило build; повторна збірка exit 0; `cmp` маніфестів SHA256 exit 0 |
-| Компілятор | ARM GCC 10.3.1, ціль Cortex-M0+, образ `expoguard-lr1-build:local` linux/arm64 |
-| Розмір | text 13464, data 120, bss 1808 байт за `arm-none-eabi-size`; перевищення linker memory не було |
-| Попередження | У двох логах не знайдено рядків `warning:` або `error:` компілятора |
-| Базові файли | 99 файлів шаблона, крім адаптованого README, побайтно ідентичні; [template.sha256](template.sha256) |
-| UART/LED код | USART2 PA2/PA3 AF1 115200 8N1, PA5 toggle та HAL_Delay 1000 підтверджено по джерелах |
-| B-03 Ubuntu | На [початку збирання у звіті](../SP_Lab01_Burlii_IO-32.pdf#page=3) та [завершенні у звіті](../SP_Lab01_Burlii_IO-32.pdf#page=4) збирання видно `make build`, Docker-образ, ELF/HEX/BIN і повернення в командний рядок. Повторні чисті збірки та SHA256 в Ubuntu цими знімками не підтверджені |
-| B-04/B-05 Wokwi | [Перший знімок у звіті](../SP_Lab01_Burlii_IO-32.pdf#page=6) показує `STM32C031C6 ready` і `tick 0`..`tick 2`; [наступний у звіті](../SP_Lab01_Burlii_IO-32.pdf#page=7) містить `tick 0`..`tick 7` та інший стан LED. Код задає затримку 1000 мс; точний період за статичними знімками не вимірювався |
-| Ліцензія | Наявність ліцензії підтвердив користувач; надані знімки показують запущену симуляцію. Trial не активовано |
-| Сенсори | Не реалізовані, не тестувалися, схема та .ioc не змінювалися |
+`model-trace.csv` створено фактичним запуском `tools/model_trace.c` із контрольованими входами. Це host-модель, не VCD. Відтворення:
 
-Повні логи: [build-1.log](build-1.log), [build-2.log](build-2.log). Маніфести: [build-1.sha256](build-1.sha256), [build-2.sha256](build-2.sha256).
+```sh
+cc -std=c11 -Wall -Wextra -Werror -Ifirmware/App tools/model_trace.c firmware/App/game.c -o tests/build/model_trace
+./tests/build/model_trace > docs/validation/model-trace.csv
+python3 tools/plot_trace.py
+```
 
-| Артефакт | SHA256 обох збірок |
-|---|---|
-| ELF | `0f7b87f63097adfc290c57ea018a65e5a05da061aaa48fd520c14fbfe05f85da` |
-| HEX | `20c68952fd3c7ab6640f8ca53935729d6ca2c54d55dbba98597a92c2e0248415` |
-| BIN | `c21e312881deefbec24a06e9808d3651367530ac8ea930d3b37cc011daa7f7df` |
+Для графіка потрібен matplotlib. Дані CSV є первинними. Git dates не визначають час запусків.
 
-Рівність підтверджена для цього шляху монтування `/workspace` і цього образа. Dockerfile використовує неприкріплені пакети; майбутня перебудова образа або інша архітектура може дати інші файли. ELF містить debug info, тому шлях також впливає на порівняння. Загальну відтворюваність між ноутбуками ще не доведено.
-
-## Матеріали та межі перевірки
-
-[PDF-звіт](../SP_Lab01_Burlii_IO-32.pdf) містить результати збирання, UART/LED, PRD, компоненти ЛР2 та джерела. [Скриншот PRD у звіті](../SP_Lab01_Burlii_IO-32.pdf#page=10) показує ExpoGuard у VS Code. Відео та його SRT/PDF-розшифровка збережені поряд із редагованим звітом у Reports і не входять до Git.
-
-Залишаються окремими пунктами методички: скриншоти CubeMX, п'ять фактичних складнощів із причинами та рішеннями, повні datasheet фізичних аналогів компонентів. Технічні рішення зі звіту не підміняють п'ять інцидентів. Детальний перелік: [lab-plan.md](../lab-plan.md).
+У публічних копіях логів абсолютний шлях кореня замінено на `<project>`; часові мітки й результати збережено. Хеші оригіналів та публічних копій наведено в `log-provenance.json`. Параметр `tools/verify.py --raw-logs PATH` зберігає приватні оригінали в окремому каталозі.

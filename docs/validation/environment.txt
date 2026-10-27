@@ -1,4 +1,7 @@
-Darwin PLIFFDAX-Pro.local 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:06:40 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6050 arm64
+$ uname -sm
+Darwin arm64
+
+$ docker version
 Client:
  Version:           29.6.1
  API version:       1.55
@@ -26,5 +29,12 @@ Server: Docker Desktop 4.80.0 (232116)
  docker-init:
   Version:          0.19.0
   GitCommit:        de40ad0
-linux aarch64 Docker Desktop
-2026-10-03T13:52:25Z
+
+$ docker image inspect balancegame-build:local --format {{.Id}}
+sha256:c654e5e6f480cea25f77274cb96677b3d23a968021722da0d453b45bbc95564d
+
+$ docker run --rm balancegame-build:local arm-none-eabi-gcc --version
+arm-none-eabi-gcc (15:10.3-2021.07-4) 10.3.1 20210621 (release)
+Copyright (C) 2020 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.

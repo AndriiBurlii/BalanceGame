@@ -1,23 +1,14 @@
-# Власні захвати ExpoGuard
+# Сигнали BalanceGame: перевірка відкрита
 
-Форма B, Wokwi, виконано 15.10.2026. Джерело `acceptance.vcd`, SHA256 `7840e19b0fe047bd168510a57840b1cd22d5edf1cb266dcd957514234dbcba79`. Розрізнення часових шкал: журнал `time_ms` походить із MCU; `origin.json` містить абсолютний час VCD; у SR/PulseView вісь починається з нуля відповідного window. Жодних згенерованих замінних сигналів не використано.
+27.10.2026 спроба реального запуску Wokwi у VS Code повернула `Your Wokwi license has expired`. Trial не активовано. Нових VCD/SR та результатів PulseView немає. Host-тести й Docker-збірка не є їх заміною.
 
-Для перегляду відкрити `.sr` у PulseView, поруч лежить `.pvs`. Якщо програма не підхопила setup, застосувати Open → Restore Session Setup до однойменного `.pvs` один раз у чистому сеансі. Декодер I2C: SCL/SDA, 7-bit address; UART: UART_TX як RX, 115200 8N1. GPIO-сесії показують PIR/ADC_MARK/LED. Вимірювання: `../lab2/measurements.json`.
+Після доступного запуску використовувати ту саму прошивку й diagram.json. D0=SCL PB8, D1=SDA PB9, D2=UART TX PA2, D3=BUTTON PA1, D4=ADC_MARK PA4, D5=HOLD_LED PA5, D6=UART RX PA3, D7=IMU_MARK PB0. Вбудований аналізатор починає разом із симуляцією, trigger off; VCD є подієвим записом, не записом із фіксованою частотою вибірки. Для SR при імпорті обрати щонайменше 20 МГц для I²C/UART, описати ресемплінг і часовий offset.
 
-| Запис | Сенс | SR samplerate |
-|---|---|---|
-| i2c-whoami | 0x68 W, 0x75, STOP, 0x68 R, 0x68, master NACK, STOP |20 МГц|
-| i2c-manual-address | сирий SCL/SDA, без декодера, D0=11010000, slave ACK=0 |20 МГц|
-| i2c-burst | pointer0x3B і 14 байтів accel/temp/gyro |20 МГц|
-| i2c-nack | неправильна адреса0x69, адресний байт D2, slave NACK=1 |20 МГц|
-| uart-startup | перший рядок події; ASCII, видимий початок, далі pan |20 МГц|
-| adc-marker | обгортка Start/Poll/Get/Stop, не aperture ADC |20 МГц|
-| adc-period | кілька послідовних опитувань |1 МГц|
-| simultaneous-events | PIR HIGH + IMU step + LDR step; підсумок у wire-uart.txt |1 МГц|
-| pir-pulse | HIGH PIR і повернення LOW через5с |1 МГц|
+1. На старті зберегти self-test, WHO_AM_I 0x75→0x68 і 14 байтів із 0x3B. Повторний ID викликає `probe`.
+2. На шині вручну розібрати START, 1101000, write=0, ACK, регістр 0x75; далі read byte 0x68. Зіставити текст sigrok/PulseView з TDK register map.
+3. Викликати `imuaddr 0x69`: окремо показати адресний slave NACK, не плутати з master NACK останнього байта. Повернути `imuaddr 0x68` і `calibrate`. Це не тест фізичного SDA-stuck.
+4. Задати pot 0/512/1023, перевірити ADC близько 0/2048/4095 і PA4 з номінальним періодом 50 мс. Ширина маркера включає HAL; аналогової точності він не вимірює.
+5. Після calibrate натиснути start; цілі IMU: (0,0,1), (0,0.258819,0.965926), (0,-0.258819,0.965926) g. Тримати кожну ціль понад 3 с, перевірити won лише після третього раунду. Окремо зрив на 2980 мс, abort кнопкою, зміну pot під час гри та export.
+6. Зберегти власні VCD/SR, декоди, PulseView, вхідні controls, SHA256 прошивки й команд. Із нового burst створити captured test vector. Виміряти SCL, UART bit, PA4/IMU_MARK і реакцію на кнопку, окремо від host часу.
 
-I2C standard mode: median SCL=10 мкс; IMU burst period=19.993575 мс. ADC wrapper median=65.225 мкс; ADC period=99.999675 мс. В VCD часова одиниця1нс; квантування імпорту20МГц=50нс,1МГц=1мкс. Надійність фронтів/живлення на залізі не досліджувалась. Wokwi logic analyzer має обмежену глибину; source ends at 49.158790с, тож пізніший UART за межами VCD не доводить існування відповідної осцилограми.
-
-Ручний розбір адреси: START є спадом SDA при SCL=1; вісім рівнів SDA на фронтах SCL:1,1,0,1,0,0,0,0 =0xD0. Перші7біт1101000=0x68, R/W=0. Дев'ятий рівень0 є ACK від slave. У pointer байті0x75=01110101, далі ACK. Наступна операція читає0xD1 та ID0x68; останній NACK дає master навмисно. У i2c-nack дев'ятий рівень1 означає відсутність пристрою0x69.
-
-Повний спокійний burst: `00 00 00 00 40 00 EF 5C 00 00 00 00 00 00`. AccelZ=0x4000=16384→1000mg; temp=0xEF5C=-4260→24001m°C, gyro=0. За стимулу X=2g із Z=1g ADC MPU насичується на32767→1999mg; це програмний step моделі, не каліброване механічне навантаження.
+SPI, PWM і flash у ЛР2 не використовуються. Нового відеозвіту немає. Старі записи не є доказами BalanceGame.

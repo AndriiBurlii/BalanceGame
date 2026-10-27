@@ -1,0 +1,4 @@
+started_at=2026-10-27T10:38:14.100936+02:00
+command=["make", "--no-print-directory", "clean"]
+/Library/Developer/CommandLineTools/usr/bin/make -C firmware clean
+rm -fR build

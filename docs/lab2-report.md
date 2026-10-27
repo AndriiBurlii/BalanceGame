@@ -1,13 +1,9 @@
-# Звіт ЛР2 ExpoGuard
+# ЛР2: компоненти й правила BalanceGame
 
-Бурлій Андрій Євгенійович, ІО-32.
+Бурлій Андрій Євгенійович, ІО-32. [PDF-звіт](lab2/report.pdf).
 
-Повний звіт: [PDF](lab2/report.pdf).
+Реалізовано окремий автомат countdown/round/result, три цілі, часові межі, калібрування, debounce, RAM-історію та порційний export. [Component diagram](lab2/components.png) і [фактичний host trace](lab2/host-trace.png) описують код; trace не є сигналом Wokwi.
 
-В одному стенді перевірено MPU6050/I2C, PIR/GPIO та LDR/ADC. WHO_AM_I=0x68, спокійний вектор1g; після створеного address NACK0x69 повернення0x68 відновлює обмін. Канали мають окрему валідність і події, прошивка не зупиняє ADC/PIR через IMU fault.
+Чотири suites пройшли на macOS і Linux із ASan/UBSan. Gcov App/Devices: 172/173 рядки (99,42%), 163/172 напрямки гілок (94,77%). [Логи](validation/), [критерії](test-plan.md).
 
-Виміряно SCL 100 кГц, період IMU 19.993575 мс, період ADC 99.999675 мс, ADC wrapper65.225мкс. Остання величина включає програмні накладні витрати й не є часом тільки conversion. [Сигнали й ручний аналіз](captures/README.md), [числа](lab2/measurements.json).
-
-Core/Platform/Devices/App розділено; vendor ADC checksums перевіряються автоматично. П’ять host suites та captured vectors дають 96.96% lines і 80.0% branches для переносних App+Devices. [Результати](lab2/validation/result.json), [CI](https://github.com/AndriiBurlii/ExpoGuard/actions/runs/38726215112).
-
-Це цифрова перевірка формиB Wokwi. Фізична точність, живлення, струмові піки, фронти й промислова надійність потребують окремого стенда. Звіт містить pinout, power budget, component diagram, аналіз інтерфейсів, журнал шести проблем із commit links та відповідальність за напрями.
+Нова HAL-прошивка зібрана, але Wokwi відмовив через прострочену ліцензію. Незалежні I²C/UART/ADC/GPIO-захвати, PulseView, реальний captured vector, часові цілі реакції та відео не підтверджено. [План завершення](captures/README.md). Постійне збереження FR-15 належить до ЛР3; RAM і UART export його не забезпечують.

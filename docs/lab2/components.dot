@@ -1,0 +1,16 @@
+digraph balance {
+  graph [rankdir=TB, bgcolor="white", pad=".25", nodesep=".25", ranksep=".4"];
+  node [shape=box, style="rounded", fontname="Helvetica", fontsize=12];
+  edge [fontname="Helvetica", fontsize=10];
+  inputs [label="MPU6050 / I2C\nPotentiometer / ADC\nStart-abort button / GPIO"];
+  board [label="Platform: board\nHAL / IRQ UART queues / PA4 and PB0 markers"];
+  driver [label="Devices: MPU6050\nID / config / signed physical units"];
+  run [label="Platform: runtime\n20 ms IMU / 50 ms ADC / debounce / commands"];
+  pose [label="App: pose\nsigned roll / 50-point reference"];
+  game [label="App: game\ncountdown / 3 rounds / hold and deadline"];
+  history [label="App: history\n32 results in RAM / immutable export snapshot"];
+  out [label="UART progress and results / PA5 hold LED"];
+  inputs -> board -> driver -> run;
+  run -> pose -> game -> history;
+  run -> game; run -> out;
+}
