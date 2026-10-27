@@ -16,6 +16,6 @@ Wokwi не запустився через прострочену наявну �
 
 Після запуску UART: `calibrate`, потім `start`; під час гри `abort`. `status` показує стан, `export` передає snapshot останніх 32 результатів RAM. `bringup` поза грою перевіряє tick/LED; `probe` читає ID, `imuaddr 0x69` створює NACK, `imuaddr 0x68` повертає адресу й вимагає нового calibrate. Reset очищає історію. Постійне сховище FR-15 відкладено до ЛР3.
 
-[PRD](docs/PRD.md) · [Архітектура](docs/architecture.md) · [Компоненти](docs/hardware-components.md) · [Pinout](docs/pinout.md) · [Тести](docs/test-plan.md) · [ЛР1 PDF](docs/SP_Lab01_Burlii_IO-32.pdf) · [ЛР2 PDF](docs/lab2/report.pdf)
+[PRD](docs/PRD.md) · [Архітектура](docs/architecture.md) · [Компоненти](docs/hardware-components.md) · [Pinout](docs/pinout.md) · [Тести](docs/test-plan.md) · [ЛР1 PDF](docs/Системне_програмування_Лабораторна_робота_1_ІО-32_Андрій_Бурлій.pdf) · [ЛР2 PDF](docs/lab2/Системне_програмування_Лабораторна_робота_2_ІО-32_Андрій_Бурлій.pdf)
 
 HAL/CMSIS/Core походять із дозволеного SP-Boilerplate і [stm32-hello-wokwi](https://github.com/wokwi/stm32-hello-wokwi), ліцензії збережено. MPU-драйвер, board-адаптер та універсальні інструменти перевірки продовжують локальну базу; App/game, pose, history, button і тести правил є окремою реалізацією BalanceGame. [Межі наступних робіт](docs/lab-plan.md).
