@@ -2,18 +2,13 @@
 
 Один власник стану гри в super loop. ISR UART переносить байти, прикладні модулі не знають про HAL. Точні правила й межі наведено у [PRD](PRD.md).
 
-```mermaid
-flowchart LR
-  GPIO[Кнопка PA1] --> Board[Platform / board]
-  ADC[Потенціометр PA0] --> Board
-  MPU[MPU6050 PB8/PB9] --> Board
-  Board --> Driver[Devices / mpu6050]
-  Driver --> Run[Platform / runtime]
-  Run --> Pose[App / pose]
-  Pose --> Game[App / game]
-  Game --> Hist[App / history]
-  Run --> UI[UART та LED]
-```
+![Компоненти робочого циклу BalanceGame](lab2/components.png)
+
+Діаграма показує сім модулів власного коду. Суцільна стрілка веде від викликача до модуля, який надає функції. Пунктир позначає використання типу `GameResult` або звернення через callbacks `SensorBus`. `runtime` викликає `pose`, `button`, `game`, `history`, `mpu6050` та `board` безпосередньо. У `pose` немає виклику `game`, а `game` не записує історію самостійно: це робить `runtime`.
+
+HAL/CMSIS використовується всередині `board`; `Core/Src/main.c` ініціалізує платформу й запускає runtime. Це направлений граф залежностей компонентів, без початкових/кінцевих станів і без заяви про строгий UML.
+
+Схему побудовано через Flowcraft MCP. [Редагований вхід](lab2/components.stategraph.json), [налаштування](lab2/components.layout.json), [SVG](lab2/components.svg), [PDF](lab2/components.pdf). У валідації немає перетинів, накладань або попереджень; зв'язки додатково звірено з кодом.
 
 | Модуль | Відповідальність |
 |---|---|

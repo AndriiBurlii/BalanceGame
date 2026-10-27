@@ -1,0 +1,49 @@
+{
+  "generated_at": "2026-10-27T11:11:45.505136+02:00",
+  "generator": "Flowcraft MCP generate_state_graph",
+  "model": "directed",
+  "scope": "Seven application, device and platform modules; Core startup and vendor libraries are described in text",
+  "nodes": 7,
+  "edges": 8,
+  "initial_states": 0,
+  "terminal_states": 0,
+  "validation": {
+    "valid": true,
+    "score": 90,
+    "errors": [],
+    "warnings": [],
+    "metrics": {
+      "overlaps": 0,
+      "edgeNodeIntersections": 0,
+      "crossings": 0,
+      "edgeOverlaps": 0,
+      "bends": 14,
+      "alignmentErrors": 0,
+      "spacingErrors": 0,
+      "symmetryError": 0,
+      "whitespaceRatio": 0.853262666225886,
+      "areaExpansion": 1.7768652983264612
+    }
+  },
+  "semantics_review": [
+    "Platform/runtime.c includes and calls board, mpu6050, pose, game, history and button",
+    "App/history.h includes game.h for GameResult",
+    "Devices/mpu6050.c calls read/write through SensorBus supplied by board_sensor_bus",
+    "No pose->game call or game->history call is invented; Core/Src/main.c starts runtime outside this working-cycle scope"
+  ],
+  "code_changed": false,
+  "source_input": "docs/lab2/components.stategraph.json",
+  "layout_input": "docs/lab2/components.layout.json",
+  "formats": [
+    "png",
+    "svg",
+    "pdf"
+  ],
+  "sha256": {
+    "docs/lab2/components.layout.json": "eb90f6f3d735d5008988f47b15fd3e2fe3bc7d97bd55b8cf4ff36401d0b972f9",
+    "docs/lab2/components.pdf": "30367f2558867b0012da3d64b1a3474d1df307efc187943097fff3041c7e54cd",
+    "docs/lab2/components.png": "23427222e58a62e55b539a774c5ea6e4b1a76ab3e8f4ef04082755ac0ea336ac",
+    "docs/lab2/components.svg": "1b5bc2ee7eda2267cd8036eb471cb980f046c7aaf1e084a77f2955e231cbd3ae",
+    "docs/lab2/components.stategraph.json": "9c0aa9b35110e2653b8332d431d2411a0d89785ef0608d29700bd940400bc839"
+  }
+}
