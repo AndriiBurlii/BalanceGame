@@ -1,0 +1,10 @@
+{
+  "direction": "RIGHT",
+  "nodeWidth": 200,
+  "nodeHeight": 64,
+  "fontSize": 18,
+  "horizontalSpacing": 48,
+  "verticalSpacing": 40,
+  "exportScale": 2,
+  "background": "white"
+}
