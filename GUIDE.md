@@ -6,6 +6,8 @@
 
 Середовище: Ubuntu 24.04, Docker, STM32 HAL, Wokwi. Робочий каталог `Lab01/Work/ExpoGuard` містить BalanceGame. У терміналі проєкту доступні команди `make build`, `make test sanitize`, `make test-linux` і `python3 tools/verify.py`. Це перевірки збірки та host-тести; вони не доводять роботу на фізичній платі.
 
+Для відтворення моделей у новому checkout спочатку створіть образ командою `docker build -f docker/chip.Dockerfile -t balancegame-lab3-chip-tools:local .`, потім виконайте `make -C sim`. Згенеровані WASM не входять до Git; їхні контрольні суми наведені в `docs/metrics/build-frozen-8c-20261101.json`. Перш ніж зіставляти збірку з доказами, перевірте `python3 tools/source_id.py` та хеші ELF і моделей.
+
 У Wokwi після запуску введіть у UART `calibrate`, дочекайтеся готовності, потім `start`; `abort` перериває гру. `status` показує поточний стан, `export` — знімок історії, `stats` — статистику. Модель NOR і генератор кнопки є симуляційними. Запис `queued=1` означає чергу, а `committed=1` — підтверджений запис після читання назад. MCU reset і зупинка всієї симуляції мають різні наслідки для стану моделі.
 
 ## Докази та обмеження
