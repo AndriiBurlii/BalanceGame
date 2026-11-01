@@ -1,0 +1,2564 @@
+{
+  "vcd_sha256": "2b5263f64ee67e9e99346d3050f705a288248297e498f70ca9f2b4da46e4188e",
+  "duration_ns": 117204223050,
+  "button_rises": 434,
+  "paired_responses": 425,
+  "unpaired_rises": 9,
+  "completed_exports": 54,
+  "events_during_export": 306,
+  "max_us": 44702.9,
+  "p99_us": 43070.1,
+  "definition": "BUTTON rising edge to next RESPONSE transition; includes debounce. Export interval is from start of decoded begin line to start of end line.",
+  "events": [
+    {
+      "edge_ns": 12280253000,
+      "response_ns": 12309942150,
+      "edge_to_response_us": 29689.15,
+      "during_export": false
+    },
+    {
+      "edge_ns": 12443087000,
+      "response_ns": 12474892700,
+      "edge_to_response_us": 31805.7,
+      "during_export": false
+    },
+    {
+      "edge_ns": 12664644000,
+      "response_ns": 12693894625,
+      "edge_to_response_us": 29250.625,
+      "during_export": false
+    },
+    {
+      "edge_ns": 12878326000,
+      "response_ns": 12909151625,
+      "edge_to_response_us": 30825.625,
+      "during_export": false
+    },
+    {
+      "edge_ns": 13094063000,
+      "response_ns": 13123907950,
+      "edge_to_response_us": 29844.95,
+      "during_export": false
+    },
+    {
+      "edge_ns": 13309051000,
+      "response_ns": 13338874700,
+      "edge_to_response_us": 29823.7,
+      "during_export": false
+    },
+    {
+      "edge_ns": 13507146000,
+      "response_ns": 13538898250,
+      "edge_to_response_us": 31752.25,
+      "during_export": false
+    },
+    {
+      "edge_ns": 13649562000,
+      "response_ns": 13678856250,
+      "edge_to_response_us": 29294.25,
+      "during_export": false
+    },
+    {
+      "edge_ns": 13848269000,
+      "response_ns": 13878905950,
+      "edge_to_response_us": 30636.95,
+      "during_export": false
+    },
+    {
+      "edge_ns": 13983127000,
+      "response_ns": 14012941450,
+      "edge_to_response_us": 29814.45,
+      "during_export": false
+    },
+    {
+      "edge_ns": 14195772000,
+      "response_ns": 14225872300,
+      "edge_to_response_us": 30100.3,
+      "during_export": false
+    },
+    {
+      "edge_ns": 14371324000,
+      "response_ns": 14400836050,
+      "edge_to_response_us": 29512.05,
+      "during_export": false
+    },
+    {
+      "edge_ns": 14537684000,
+      "response_ns": 14569158250,
+      "edge_to_response_us": 31474.25,
+      "during_export": false
+    },
+    {
+      "edge_ns": 14740290000,
+      "response_ns": 14769922250,
+      "edge_to_response_us": 29632.25,
+      "during_export": false
+    },
+    {
+      "edge_ns": 14947409000,
+      "response_ns": 14978951200,
+      "edge_to_response_us": 31542.2,
+      "during_export": false
+    },
+    {
+      "edge_ns": 15119995000,
+      "response_ns": 15149846950,
+      "edge_to_response_us": 29851.95,
+      "during_export": false
+    },
+    {
+      "edge_ns": 15291727000,
+      "response_ns": 15321832750,
+      "edge_to_response_us": 30105.75,
+      "during_export": false
+    },
+    {
+      "edge_ns": 15477400000,
+      "response_ns": 15509115000,
+      "edge_to_response_us": 31715.0,
+      "during_export": false
+    },
+    {
+      "edge_ns": 15655181000,
+      "response_ns": 15684940000,
+      "edge_to_response_us": 29759.0,
+      "during_export": false
+    },
+    {
+      "edge_ns": 15810927000,
+      "response_ns": 15840801325,
+      "edge_to_response_us": 29874.325,
+      "during_export": false
+    },
+    {
+      "edge_ns": 15960378000,
+      "response_ns": 15989939675,
+      "edge_to_response_us": 29561.675,
+      "during_export": false
+    },
+    {
+      "edge_ns": 16126913000,
+      "response_ns": 16158824200,
+      "edge_to_response_us": 31911.2,
+      "during_export": false
+    },
+    {
+      "edge_ns": 16263143000,
+      "response_ns": 16292931025,
+      "edge_to_response_us": 29788.025,
+      "during_export": false
+    },
+    {
+      "edge_ns": 16407242000,
+      "response_ns": 16438818125,
+      "edge_to_response_us": 31576.125,
+      "during_export": false
+    },
+    {
+      "edge_ns": 16595229000,
+      "response_ns": 16624810500,
+      "edge_to_response_us": 29581.5,
+      "during_export": false
+    },
+    {
+      "edge_ns": 16795161000,
+      "response_ns": 16824886500,
+      "edge_to_response_us": 29725.5,
+      "during_export": false
+    },
+    {
+      "edge_ns": 17006273000,
+      "response_ns": 17035798375,
+      "edge_to_response_us": 29525.375,
+      "during_export": false
+    },
+    {
+      "edge_ns": 17210443000,
+      "response_ns": 17239773675,
+      "edge_to_response_us": 29330.675,
+      "during_export": false
+    },
+    {
+      "edge_ns": 17431838000,
+      "response_ns": 17461884350,
+      "edge_to_response_us": 30046.35,
+      "during_export": false
+    },
+    {
+      "edge_ns": 17589826000,
+      "response_ns": 17619764275,
+      "edge_to_response_us": 29938.275,
+      "during_export": false
+    },
+    {
+      "edge_ns": 17782100000,
+      "response_ns": 17811894825,
+      "edge_to_response_us": 29794.825,
+      "during_export": false
+    },
+    {
+      "edge_ns": 17951452000,
+      "response_ns": 17980788075,
+      "edge_to_response_us": 29336.075,
+      "during_export": false
+    },
+    {
+      "edge_ns": 18083053000,
+      "response_ns": 18112793200,
+      "edge_to_response_us": 29740.2,
+      "during_export": false
+    },
+    {
+      "edge_ns": 18306073000,
+      "response_ns": 18335848950,
+      "edge_to_response_us": 29775.95,
+      "during_export": false
+    },
+    {
+      "edge_ns": 18514513000,
+      "response_ns": 18543876975,
+      "edge_to_response_us": 29363.975,
+      "during_export": false
+    },
+    {
+      "edge_ns": 18704927000,
+      "response_ns": 18734766225,
+      "edge_to_response_us": 29839.225,
+      "during_export": false
+    },
+    {
+      "edge_ns": 18920735000,
+      "response_ns": 18950761600,
+      "edge_to_response_us": 30026.6,
+      "during_export": false
+    },
+    {
+      "edge_ns": 19081183000,
+      "response_ns": 19110736200,
+      "edge_to_response_us": 29553.2,
+      "during_export": false
+    },
+    {
+      "edge_ns": 19277430000,
+      "response_ns": 19309091925,
+      "edge_to_response_us": 31661.925,
+      "during_export": false
+    },
+    {
+      "edge_ns": 19416915000,
+      "response_ns": 19449308075,
+      "edge_to_response_us": 32393.075,
+      "during_export": false
+    },
+    {
+      "edge_ns": 19640644025,
+      "response_ns": 19670769550,
+      "edge_to_response_us": 30125.525,
+      "during_export": false
+    },
+    {
+      "edge_ns": 19829742000,
+      "response_ns": 19859721650,
+      "edge_to_response_us": 29979.65,
+      "during_export": false
+    },
+    {
+      "edge_ns": 19973729000,
+      "response_ns": 20003766025,
+      "edge_to_response_us": 30037.025,
+      "during_export": false
+    },
+    {
+      "edge_ns": 20178179000,
+      "response_ns": 20209102025,
+      "edge_to_response_us": 30923.025,
+      "during_export": false
+    },
+    {
+      "edge_ns": 20316166000,
+      "response_ns": 20345839125,
+      "edge_to_response_us": 29673.125,
+      "during_export": false
+    },
+    {
+      "edge_ns": 20513866000,
+      "response_ns": 20543692875,
+      "edge_to_response_us": 29826.875,
+      "during_export": false
+    },
+    {
+      "edge_ns": 20690789000,
+      "response_ns": 20720746700,
+      "edge_to_response_us": 29957.7,
+      "during_export": false
+    },
+    {
+      "edge_ns": 20856304000,
+      "response_ns": 20885719700,
+      "edge_to_response_us": 29415.7,
+      "during_export": false
+    },
+    {
+      "edge_ns": 21042230000,
+      "response_ns": 21075726625,
+      "edge_to_response_us": 33496.625,
+      "during_export": false
+    },
+    {
+      "edge_ns": 21193256025,
+      "response_ns": 21222702200,
+      "edge_to_response_us": 29446.175,
+      "during_export": false
+    },
+    {
+      "edge_ns": 21349221000,
+      "response_ns": 21378819050,
+      "edge_to_response_us": 29598.05,
+      "during_export": false
+    },
+    {
+      "edge_ns": 21563535025,
+      "response_ns": 21592686075,
+      "edge_to_response_us": 29151.05,
+      "during_export": false
+    },
+    {
+      "edge_ns": 21716631000,
+      "response_ns": 21749012375,
+      "edge_to_response_us": 32381.375,
+      "during_export": false
+    },
+    {
+      "edge_ns": 21880498000,
+      "response_ns": 21909775875,
+      "edge_to_response_us": 29277.875,
+      "during_export": false
+    },
+    {
+      "edge_ns": 22101940000,
+      "response_ns": 22131695675,
+      "edge_to_response_us": 29755.675,
+      "during_export": false
+    },
+    {
+      "edge_ns": 22322836000,
+      "response_ns": 22352666925,
+      "edge_to_response_us": 29830.925,
+      "during_export": false
+    },
+    {
+      "edge_ns": 22470951000,
+      "response_ns": 22500799300,
+      "edge_to_response_us": 29848.3,
+      "during_export": false
+    },
+    {
+      "edge_ns": 22646700000,
+      "response_ns": 22678681050,
+      "edge_to_response_us": 31981.05,
+      "during_export": false
+    },
+    {
+      "edge_ns": 22819549000,
+      "response_ns": 22849805625,
+      "edge_to_response_us": 30256.625,
+      "during_export": false
+    },
+    {
+      "edge_ns": 23002467000,
+      "response_ns": 23031745675,
+      "edge_to_response_us": 29278.675,
+      "during_export": false
+    },
+    {
+      "edge_ns": 23171445000,
+      "response_ns": 23200681550,
+      "edge_to_response_us": 29236.55,
+      "during_export": false
+    },
+    {
+      "edge_ns": 23325474000,
+      "response_ns": 23354663550,
+      "edge_to_response_us": 29189.55,
+      "during_export": false
+    },
+    {
+      "edge_ns": 23463594000,
+      "response_ns": 23493705450,
+      "edge_to_response_us": 30111.45,
+      "during_export": false
+    },
+    {
+      "edge_ns": 23674831000,
+      "response_ns": 23704633200,
+      "edge_to_response_us": 29802.2,
+      "during_export": false
+    },
+    {
+      "edge_ns": 23819281000,
+      "response_ns": 23849383825,
+      "edge_to_response_us": 30102.825,
+      "during_export": false
+    },
+    {
+      "edge_ns": 24040722000,
+      "response_ns": 24070625125,
+      "edge_to_response_us": 29903.125,
+      "during_export": false
+    },
+    {
+      "edge_ns": 24166174025,
+      "response_ns": 24195681175,
+      "edge_to_response_us": 29507.15,
+      "during_export": false
+    },
+    {
+      "edge_ns": 24342688000,
+      "response_ns": 24372644925,
+      "edge_to_response_us": 29956.925,
+      "during_export": false
+    },
+    {
+      "edge_ns": 24507367000,
+      "response_ns": 24538674525,
+      "edge_to_response_us": 31307.525,
+      "during_export": false
+    },
+    {
+      "edge_ns": 24719005000,
+      "response_ns": 24748930000,
+      "edge_to_response_us": 29925.0,
+      "during_export": false
+    },
+    {
+      "edge_ns": 24923266025,
+      "response_ns": 24952666200,
+      "edge_to_response_us": 29400.175,
+      "during_export": false
+    },
+    {
+      "edge_ns": 25125727000,
+      "response_ns": 25155626025,
+      "edge_to_response_us": 29899.025,
+      "during_export": false
+    },
+    {
+      "edge_ns": 25317726000,
+      "response_ns": 25348957675,
+      "edge_to_response_us": 31231.675,
+      "during_export": false
+    },
+    {
+      "edge_ns": 25541221000,
+      "response_ns": 25570697675,
+      "edge_to_response_us": 29476.675,
+      "during_export": false
+    },
+    {
+      "edge_ns": 25709530000,
+      "response_ns": 25739616175,
+      "edge_to_response_us": 30086.175,
+      "during_export": false
+    },
+    {
+      "edge_ns": 25903918000,
+      "response_ns": 25933575175,
+      "edge_to_response_us": 29657.175,
+      "during_export": false
+    },
+    {
+      "edge_ns": 26070151000,
+      "response_ns": 26099643600,
+      "edge_to_response_us": 29492.6,
+      "during_export": false
+    },
+    {
+      "edge_ns": 26228537000,
+      "response_ns": 26258573400,
+      "edge_to_response_us": 30036.4,
+      "during_export": false
+    },
+    {
+      "edge_ns": 26447269000,
+      "response_ns": 26478706750,
+      "edge_to_response_us": 31437.75,
+      "during_export": false
+    },
+    {
+      "edge_ns": 26669353000,
+      "response_ns": 26698577500,
+      "edge_to_response_us": 29224.5,
+      "during_export": false
+    },
+    {
+      "edge_ns": 26894115000,
+      "response_ns": 26923602325,
+      "edge_to_response_us": 29487.325,
+      "during_export": false
+    },
+    {
+      "edge_ns": 27079961000,
+      "response_ns": 27109581575,
+      "edge_to_response_us": 29620.575,
+      "during_export": false
+    },
+    {
+      "edge_ns": 27276321000,
+      "response_ns": 27305703350,
+      "edge_to_response_us": 29382.35,
+      "during_export": false
+    },
+    {
+      "edge_ns": 27414959000,
+      "response_ns": 27445662500,
+      "edge_to_response_us": 30703.5,
+      "during_export": false
+    },
+    {
+      "edge_ns": 27560979000,
+      "response_ns": 27590599600,
+      "edge_to_response_us": 29620.6,
+      "during_export": false
+    },
+    {
+      "edge_ns": 27702496000,
+      "response_ns": 27732579600,
+      "edge_to_response_us": 30083.6,
+      "during_export": false
+    },
+    {
+      "edge_ns": 27878600000,
+      "response_ns": 27908893925,
+      "edge_to_response_us": 30293.925,
+      "during_export": false
+    },
+    {
+      "edge_ns": 28021596000,
+      "response_ns": 28051586675,
+      "edge_to_response_us": 29990.675,
+      "during_export": false
+    },
+    {
+      "edge_ns": 28172675000,
+      "response_ns": 28202579275,
+      "edge_to_response_us": 29904.275,
+      "during_export": false
+    },
+    {
+      "edge_ns": 28396963000,
+      "response_ns": 28428926275,
+      "edge_to_response_us": 31963.275,
+      "during_export": false
+    },
+    {
+      "edge_ns": 28535833000,
+      "response_ns": 28565676250,
+      "edge_to_response_us": 29843.25,
+      "during_export": false
+    },
+    {
+      "edge_ns": 28750588000,
+      "response_ns": 28780561000,
+      "edge_to_response_us": 29973.0,
+      "during_export": false
+    },
+    {
+      "edge_ns": 28902515000,
+      "response_ns": 28932569025,
+      "edge_to_response_us": 30054.025,
+      "during_export": false
+    },
+    {
+      "edge_ns": 29087318000,
+      "response_ns": 29118542025,
+      "edge_to_response_us": 31224.025,
+      "during_export": false
+    },
+    {
+      "edge_ns": 31880028525,
+      "response_ns": 31909515525,
+      "edge_to_response_us": 29487.0,
+      "during_export": false
+    },
+    {
+      "edge_ns": 32042862525,
+      "response_ns": 32075562275,
+      "edge_to_response_us": 32699.75,
+      "during_export": false
+    },
+    {
+      "edge_ns": 32264419525,
+      "response_ns": 32294999900,
+      "edge_to_response_us": 30580.375,
+      "during_export": false
+    },
+    {
+      "edge_ns": 32478101525,
+      "response_ns": 32509166275,
+      "edge_to_response_us": 31064.75,
+      "during_export": true
+    },
+    {
+      "edge_ns": 32693838525,
+      "response_ns": 32733565425,
+      "edge_to_response_us": 39726.9,
+      "during_export": true
+    },
+    {
+      "edge_ns": 32908826525,
+      "response_ns": 32938527950,
+      "edge_to_response_us": 29701.425,
+      "during_export": true
+    },
+    {
+      "edge_ns": 33106921525,
+      "response_ns": 33138478900,
+      "edge_to_response_us": 31557.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 33249337525,
+      "response_ns": 33279670950,
+      "edge_to_response_us": 30333.425,
+      "during_export": true
+    },
+    {
+      "edge_ns": 33448044525,
+      "response_ns": 33479696300,
+      "edge_to_response_us": 31651.775,
+      "during_export": true
+    },
+    {
+      "edge_ns": 33582902525,
+      "response_ns": 33612418025,
+      "edge_to_response_us": 29515.5,
+      "during_export": true
+    },
+    {
+      "edge_ns": 33795547550,
+      "response_ns": 33830548400,
+      "edge_to_response_us": 35000.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 33971099525,
+      "response_ns": 34002488900,
+      "edge_to_response_us": 31389.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 34137459525,
+      "response_ns": 34169103275,
+      "edge_to_response_us": 31643.75,
+      "during_export": false
+    },
+    {
+      "edge_ns": 34340065525,
+      "response_ns": 34369400625,
+      "edge_to_response_us": 29335.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 34547184525,
+      "response_ns": 34578518375,
+      "edge_to_response_us": 31333.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 34719770525,
+      "response_ns": 34752822450,
+      "edge_to_response_us": 33051.925,
+      "during_export": true
+    },
+    {
+      "edge_ns": 34891502525,
+      "response_ns": 34923571175,
+      "edge_to_response_us": 32068.65,
+      "during_export": true
+    },
+    {
+      "edge_ns": 35077175525,
+      "response_ns": 35121878425,
+      "edge_to_response_us": 44702.9,
+      "during_export": true
+    },
+    {
+      "edge_ns": 35254956525,
+      "response_ns": 35288463925,
+      "edge_to_response_us": 33507.4,
+      "during_export": true
+    },
+    {
+      "edge_ns": 35410702525,
+      "response_ns": 35440449525,
+      "edge_to_response_us": 29747.0,
+      "during_export": true
+    },
+    {
+      "edge_ns": 35560153525,
+      "response_ns": 35589443225,
+      "edge_to_response_us": 29289.7,
+      "during_export": false
+    },
+    {
+      "edge_ns": 35726688525,
+      "response_ns": 35757534825,
+      "edge_to_response_us": 30846.3,
+      "during_export": true
+    },
+    {
+      "edge_ns": 35862918525,
+      "response_ns": 35892459000,
+      "edge_to_response_us": 29540.475,
+      "during_export": true
+    },
+    {
+      "edge_ns": 36007017525,
+      "response_ns": 36047341550,
+      "edge_to_response_us": 40324.025,
+      "during_export": true
+    },
+    {
+      "edge_ns": 36195004525,
+      "response_ns": 36229017575,
+      "edge_to_response_us": 34013.05,
+      "during_export": true
+    },
+    {
+      "edge_ns": 36394936525,
+      "response_ns": 36425508975,
+      "edge_to_response_us": 30572.45,
+      "during_export": true
+    },
+    {
+      "edge_ns": 36810218525,
+      "response_ns": 36840455775,
+      "edge_to_response_us": 30237.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 37189601525,
+      "response_ns": 37222173625,
+      "edge_to_response_us": 32572.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 37381875525,
+      "response_ns": 37412781075,
+      "edge_to_response_us": 30905.55,
+      "during_export": true
+    },
+    {
+      "edge_ns": 37551227525,
+      "response_ns": 37580424050,
+      "edge_to_response_us": 29196.525,
+      "during_export": true
+    },
+    {
+      "edge_ns": 37682828525,
+      "response_ns": 37721794550,
+      "edge_to_response_us": 38966.025,
+      "during_export": true
+    },
+    {
+      "edge_ns": 37905848550,
+      "response_ns": 37935402725,
+      "edge_to_response_us": 29554.175,
+      "during_export": true
+    },
+    {
+      "edge_ns": 38114288525,
+      "response_ns": 38145843625,
+      "edge_to_response_us": 31555.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 38304702550,
+      "response_ns": 38337401800,
+      "edge_to_response_us": 32699.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 38520510525,
+      "response_ns": 38555536725,
+      "edge_to_response_us": 35026.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 38680958525,
+      "response_ns": 38724352150,
+      "edge_to_response_us": 43393.625,
+      "during_export": true
+    },
+    {
+      "edge_ns": 38877205525,
+      "response_ns": 38908955025,
+      "edge_to_response_us": 31749.5,
+      "during_export": false
+    },
+    {
+      "edge_ns": 39016690525,
+      "response_ns": 39049550275,
+      "edge_to_response_us": 32859.75,
+      "during_export": true
+    },
+    {
+      "edge_ns": 39240419525,
+      "response_ns": 39270537600,
+      "edge_to_response_us": 30118.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 39429517525,
+      "response_ns": 39469204025,
+      "edge_to_response_us": 39686.5,
+      "during_export": true
+    },
+    {
+      "edge_ns": 39573504525,
+      "response_ns": 39609035175,
+      "edge_to_response_us": 35530.65,
+      "during_export": true
+    },
+    {
+      "edge_ns": 39777954525,
+      "response_ns": 39808960875,
+      "edge_to_response_us": 31006.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 39915941525,
+      "response_ns": 39948891350,
+      "edge_to_response_us": 32949.825,
+      "during_export": true
+    },
+    {
+      "edge_ns": 40113641525,
+      "response_ns": 40143389950,
+      "edge_to_response_us": 29748.425,
+      "during_export": false
+    },
+    {
+      "edge_ns": 40290564525,
+      "response_ns": 40323083725,
+      "edge_to_response_us": 32519.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 40456079525,
+      "response_ns": 40488385600,
+      "edge_to_response_us": 32306.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 40642005525,
+      "response_ns": 40676521425,
+      "edge_to_response_us": 34515.9,
+      "during_export": true
+    },
+    {
+      "edge_ns": 40793031550,
+      "response_ns": 40824703175,
+      "edge_to_response_us": 31671.625,
+      "during_export": true
+    },
+    {
+      "edge_ns": 40948996525,
+      "response_ns": 40978346500,
+      "edge_to_response_us": 29349.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 41163310525,
+      "response_ns": 41195991375,
+      "edge_to_response_us": 32680.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 41316406525,
+      "response_ns": 41346293975,
+      "edge_to_response_us": 29887.45,
+      "during_export": true
+    },
+    {
+      "edge_ns": 41480273525,
+      "response_ns": 41513023050,
+      "edge_to_response_us": 32749.525,
+      "during_export": true
+    },
+    {
+      "edge_ns": 41701715525,
+      "response_ns": 41731262325,
+      "edge_to_response_us": 29546.8,
+      "during_export": true
+    },
+    {
+      "edge_ns": 41922611525,
+      "response_ns": 41952328550,
+      "edge_to_response_us": 29717.025,
+      "during_export": true
+    },
+    {
+      "edge_ns": 42070726525,
+      "response_ns": 42100839225,
+      "edge_to_response_us": 30112.7,
+      "during_export": true
+    },
+    {
+      "edge_ns": 42246475525,
+      "response_ns": 42276460400,
+      "edge_to_response_us": 29984.875,
+      "during_export": true
+    },
+    {
+      "edge_ns": 42419324525,
+      "response_ns": 42451272200,
+      "edge_to_response_us": 31947.675,
+      "during_export": true
+    },
+    {
+      "edge_ns": 42771220525,
+      "response_ns": 42801309850,
+      "edge_to_response_us": 30089.325,
+      "during_export": true
+    },
+    {
+      "edge_ns": 42925249525,
+      "response_ns": 42958616675,
+      "edge_to_response_us": 33367.15,
+      "during_export": true
+    },
+    {
+      "edge_ns": 43063369525,
+      "response_ns": 43096302650,
+      "edge_to_response_us": 32933.125,
+      "during_export": true
+    },
+    {
+      "edge_ns": 43274606525,
+      "response_ns": 43304213325,
+      "edge_to_response_us": 29606.8,
+      "during_export": true
+    },
+    {
+      "edge_ns": 43419056525,
+      "response_ns": 43448305950,
+      "edge_to_response_us": 29249.425,
+      "during_export": true
+    },
+    {
+      "edge_ns": 43640497525,
+      "response_ns": 43679313075,
+      "edge_to_response_us": 38815.55,
+      "during_export": true
+    },
+    {
+      "edge_ns": 43765949550,
+      "response_ns": 43801447250,
+      "edge_to_response_us": 35497.7,
+      "during_export": true
+    },
+    {
+      "edge_ns": 43942463525,
+      "response_ns": 43972308875,
+      "edge_to_response_us": 29845.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 44107142525,
+      "response_ns": 44142307400,
+      "edge_to_response_us": 35164.875,
+      "during_export": true
+    },
+    {
+      "edge_ns": 44318780525,
+      "response_ns": 44348904375,
+      "edge_to_response_us": 30123.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 44523041525,
+      "response_ns": 44552221625,
+      "edge_to_response_us": 29180.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 44725502550,
+      "response_ns": 44755276325,
+      "edge_to_response_us": 29773.775,
+      "during_export": true
+    },
+    {
+      "edge_ns": 44917501525,
+      "response_ns": 44950195975,
+      "edge_to_response_us": 32694.45,
+      "during_export": true
+    },
+    {
+      "edge_ns": 45140996525,
+      "response_ns": 45170252975,
+      "edge_to_response_us": 29256.45,
+      "during_export": true
+    },
+    {
+      "edge_ns": 45309305525,
+      "response_ns": 45340156850,
+      "edge_to_response_us": 30851.325,
+      "during_export": true
+    },
+    {
+      "edge_ns": 45503693525,
+      "response_ns": 45533351125,
+      "edge_to_response_us": 29657.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 45669926525,
+      "response_ns": 45699903400,
+      "edge_to_response_us": 29976.875,
+      "during_export": true
+    },
+    {
+      "edge_ns": 45828312525,
+      "response_ns": 45861275500,
+      "edge_to_response_us": 32962.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 46047044525,
+      "response_ns": 46088709600,
+      "edge_to_response_us": 41665.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 46269128525,
+      "response_ns": 46299152350,
+      "edge_to_response_us": 30023.825,
+      "during_export": true
+    },
+    {
+      "edge_ns": 46493890525,
+      "response_ns": 46536960625,
+      "edge_to_response_us": 43070.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 46679736525,
+      "response_ns": 46709333600,
+      "edge_to_response_us": 29597.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 46876096525,
+      "response_ns": 46908856375,
+      "edge_to_response_us": 32759.85,
+      "during_export": false
+    },
+    {
+      "edge_ns": 47014734525,
+      "response_ns": 47049468625,
+      "edge_to_response_us": 34734.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 47160754525,
+      "response_ns": 47190219700,
+      "edge_to_response_us": 29465.175,
+      "during_export": true
+    },
+    {
+      "edge_ns": 47302271525,
+      "response_ns": 47332243125,
+      "edge_to_response_us": 29971.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 47478375525,
+      "response_ns": 47516745650,
+      "edge_to_response_us": 38370.125,
+      "during_export": true
+    },
+    {
+      "edge_ns": 47621371525,
+      "response_ns": 47655368475,
+      "edge_to_response_us": 33996.95,
+      "during_export": true
+    },
+    {
+      "edge_ns": 47772450550,
+      "response_ns": 47802152500,
+      "edge_to_response_us": 29701.95,
+      "during_export": true
+    },
+    {
+      "edge_ns": 47996738525,
+      "response_ns": 48030076750,
+      "edge_to_response_us": 33338.225,
+      "during_export": true
+    },
+    {
+      "edge_ns": 48135608525,
+      "response_ns": 48166285100,
+      "edge_to_response_us": 30676.575,
+      "during_export": true
+    },
+    {
+      "edge_ns": 48350363525,
+      "response_ns": 48381299650,
+      "edge_to_response_us": 30936.125,
+      "during_export": true
+    },
+    {
+      "edge_ns": 48502290525,
+      "response_ns": 48532197375,
+      "edge_to_response_us": 29906.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 48687093525,
+      "response_ns": 48724349875,
+      "edge_to_response_us": 37256.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 48867444550,
+      "response_ns": 48898332650,
+      "edge_to_response_us": 30888.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 48994824525,
+      "response_ns": 49024180125,
+      "edge_to_response_us": 29355.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 49190849525,
+      "response_ns": 49222215325,
+      "edge_to_response_us": 31365.8,
+      "during_export": false
+    },
+    {
+      "edge_ns": 49372665525,
+      "response_ns": 49402200750,
+      "edge_to_response_us": 29535.225,
+      "during_export": true
+    },
+    {
+      "edge_ns": 49585649525,
+      "response_ns": 49615325800,
+      "edge_to_response_us": 29676.275,
+      "during_export": true
+    },
+    {
+      "edge_ns": 49799465525,
+      "response_ns": 49829147325,
+      "edge_to_response_us": 29681.8,
+      "during_export": true
+    },
+    {
+      "edge_ns": 49957505525,
+      "response_ns": 49987172875,
+      "edge_to_response_us": 29667.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 50137122525,
+      "response_ns": 50168840000,
+      "edge_to_response_us": 31717.475,
+      "during_export": true
+    },
+    {
+      "edge_ns": 50319169525,
+      "response_ns": 50351984100,
+      "edge_to_response_us": 32814.575,
+      "during_export": false
+    },
+    {
+      "edge_ns": 50485086525,
+      "response_ns": 50515301275,
+      "edge_to_response_us": 30214.75,
+      "during_export": true
+    },
+    {
+      "edge_ns": 50696974525,
+      "response_ns": 50727722700,
+      "edge_to_response_us": 30748.175,
+      "during_export": true
+    },
+    {
+      "edge_ns": 50829692525,
+      "response_ns": 50863119100,
+      "edge_to_response_us": 33426.575,
+      "during_export": true
+    },
+    {
+      "edge_ns": 51192684525,
+      "response_ns": 51222101875,
+      "edge_to_response_us": 29417.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 51378964525,
+      "response_ns": 51413063300,
+      "edge_to_response_us": 34098.775,
+      "during_export": true
+    },
+    {
+      "edge_ns": 51541806525,
+      "response_ns": 51571059225,
+      "edge_to_response_us": 29252.7,
+      "during_export": true
+    },
+    {
+      "edge_ns": 51676547525,
+      "response_ns": 51713058450,
+      "edge_to_response_us": 36510.925,
+      "during_export": true
+    },
+    {
+      "edge_ns": 52031638525,
+      "response_ns": 52061118875,
+      "edge_to_response_us": 29480.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 52217165525,
+      "response_ns": 52250736400,
+      "edge_to_response_us": 33570.875,
+      "during_export": true
+    },
+    {
+      "edge_ns": 52352307525,
+      "response_ns": 52383927450,
+      "edge_to_response_us": 31619.925,
+      "during_export": true
+    },
+    {
+      "edge_ns": 52513389525,
+      "response_ns": 52544956900,
+      "edge_to_response_us": 31567.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 52736337550,
+      "response_ns": 52766106325,
+      "edge_to_response_us": 29768.775,
+      "during_export": true
+    },
+    {
+      "edge_ns": 52955304525,
+      "response_ns": 52985264800,
+      "edge_to_response_us": 29960.275,
+      "during_export": true
+    },
+    {
+      "edge_ns": 53157341525,
+      "response_ns": 53187137400,
+      "edge_to_response_us": 29795.875,
+      "during_export": true
+    },
+    {
+      "edge_ns": 53283455525,
+      "response_ns": 53320368500,
+      "edge_to_response_us": 36912.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 53441721525,
+      "response_ns": 53476245500,
+      "edge_to_response_us": 34523.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 53603099525,
+      "response_ns": 53635832300,
+      "edge_to_response_us": 32732.775,
+      "during_export": true
+    },
+    {
+      "edge_ns": 53802614525,
+      "response_ns": 53834019350,
+      "edge_to_response_us": 31404.825,
+      "during_export": true
+    },
+    {
+      "edge_ns": 54024601525,
+      "response_ns": 54054782075,
+      "edge_to_response_us": 30180.55,
+      "during_export": true
+    },
+    {
+      "edge_ns": 54229338525,
+      "response_ns": 54259095250,
+      "edge_to_response_us": 29756.725,
+      "during_export": true
+    },
+    {
+      "edge_ns": 54425543525,
+      "response_ns": 54455064825,
+      "edge_to_response_us": 29521.3,
+      "during_export": true
+    },
+    {
+      "edge_ns": 54598719525,
+      "response_ns": 54628074950,
+      "edge_to_response_us": 29355.425,
+      "during_export": true
+    },
+    {
+      "edge_ns": 54780764525,
+      "response_ns": 54814199975,
+      "edge_to_response_us": 33435.45,
+      "during_export": true
+    },
+    {
+      "edge_ns": 54922570525,
+      "response_ns": 54952217150,
+      "edge_to_response_us": 29646.625,
+      "during_export": false
+    },
+    {
+      "edge_ns": 55107200525,
+      "response_ns": 55138199325,
+      "edge_to_response_us": 30998.8,
+      "during_export": true
+    },
+    {
+      "edge_ns": 55296487525,
+      "response_ns": 55328620775,
+      "edge_to_response_us": 32133.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 55448672525,
+      "response_ns": 55491505375,
+      "edge_to_response_us": 42832.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 55659580525,
+      "response_ns": 55689017850,
+      "edge_to_response_us": 29437.325,
+      "during_export": true
+    },
+    {
+      "edge_ns": 55815140525,
+      "response_ns": 55849163425,
+      "edge_to_response_us": 34022.9,
+      "during_export": true
+    },
+    {
+      "edge_ns": 55964721525,
+      "response_ns": 55999990000,
+      "edge_to_response_us": 35268.475,
+      "during_export": true
+    },
+    {
+      "edge_ns": 56119917525,
+      "response_ns": 56150193400,
+      "edge_to_response_us": 30275.875,
+      "during_export": false
+    },
+    {
+      "edge_ns": 56263784525,
+      "response_ns": 56293013600,
+      "edge_to_response_us": 29229.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 56463199525,
+      "response_ns": 56492994750,
+      "edge_to_response_us": 29795.225,
+      "during_export": true
+    },
+    {
+      "edge_ns": 56654529525,
+      "response_ns": 56688654375,
+      "edge_to_response_us": 34124.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 56839644525,
+      "response_ns": 56869025200,
+      "edge_to_response_us": 29380.675,
+      "during_export": true
+    },
+    {
+      "edge_ns": 57056437525,
+      "response_ns": 57088632925,
+      "edge_to_response_us": 32195.4,
+      "during_export": true
+    },
+    {
+      "edge_ns": 57259322525,
+      "response_ns": 57289173375,
+      "edge_to_response_us": 29850.85,
+      "during_export": false
+    },
+    {
+      "edge_ns": 57433158525,
+      "response_ns": 57466165250,
+      "edge_to_response_us": 33006.725,
+      "during_export": true
+    },
+    {
+      "edge_ns": 57589551525,
+      "response_ns": 57624717100,
+      "edge_to_response_us": 35165.575,
+      "during_export": true
+    },
+    {
+      "edge_ns": 57789541525,
+      "response_ns": 57818950725,
+      "edge_to_response_us": 29409.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 57983095525,
+      "response_ns": 58020955075,
+      "edge_to_response_us": 37859.55,
+      "during_export": true
+    },
+    {
+      "edge_ns": 58156266525,
+      "response_ns": 58186148800,
+      "edge_to_response_us": 29882.275,
+      "during_export": true
+    },
+    {
+      "edge_ns": 58312232525,
+      "response_ns": 58341976475,
+      "edge_to_response_us": 29743.95,
+      "during_export": true
+    },
+    {
+      "edge_ns": 58457017525,
+      "response_ns": 58499071800,
+      "edge_to_response_us": 42054.275,
+      "during_export": true
+    },
+    {
+      "edge_ns": 58593303525,
+      "response_ns": 58636487725,
+      "edge_to_response_us": 43184.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 58775635525,
+      "response_ns": 58812988350,
+      "edge_to_response_us": 37352.825,
+      "during_export": true
+    },
+    {
+      "edge_ns": 58995827525,
+      "response_ns": 59025995700,
+      "edge_to_response_us": 30168.175,
+      "during_export": true
+    },
+    {
+      "edge_ns": 59133618525,
+      "response_ns": 59165965150,
+      "edge_to_response_us": 32346.625,
+      "during_export": true
+    },
+    {
+      "edge_ns": 59280112525,
+      "response_ns": 59311264725,
+      "edge_to_response_us": 31152.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 59494010525,
+      "response_ns": 59529928850,
+      "edge_to_response_us": 35918.325,
+      "during_export": false
+    },
+    {
+      "edge_ns": 59706421525,
+      "response_ns": 59746908700,
+      "edge_to_response_us": 40487.175,
+      "during_export": true
+    },
+    {
+      "edge_ns": 59921680525,
+      "response_ns": 59951107650,
+      "edge_to_response_us": 29427.125,
+      "during_export": true
+    },
+    {
+      "edge_ns": 60100113525,
+      "response_ns": 60132041600,
+      "edge_to_response_us": 31928.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 60293245525,
+      "response_ns": 60322955125,
+      "edge_to_response_us": 29709.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 60497876525,
+      "response_ns": 60529386500,
+      "edge_to_response_us": 31509.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 60696029525,
+      "response_ns": 60728362750,
+      "edge_to_response_us": 32333.225,
+      "during_export": false
+    },
+    {
+      "edge_ns": 60833246525,
+      "response_ns": 60866614400,
+      "edge_to_response_us": 33367.875,
+      "during_export": true
+    },
+    {
+      "edge_ns": 61041188525,
+      "response_ns": 61075942000,
+      "edge_to_response_us": 34753.475,
+      "during_export": true
+    },
+    {
+      "edge_ns": 61226614525,
+      "response_ns": 61260872225,
+      "edge_to_response_us": 34257.7,
+      "during_export": true
+    },
+    {
+      "edge_ns": 61410355525,
+      "response_ns": 61441091475,
+      "edge_to_response_us": 30735.95,
+      "during_export": true
+    },
+    {
+      "edge_ns": 61569474525,
+      "response_ns": 61599004700,
+      "edge_to_response_us": 29530.175,
+      "during_export": true
+    },
+    {
+      "edge_ns": 61779404525,
+      "response_ns": 61808839475,
+      "edge_to_response_us": 29434.95,
+      "during_export": false
+    },
+    {
+      "edge_ns": 61961050525,
+      "response_ns": 61992368250,
+      "edge_to_response_us": 31317.725,
+      "during_export": true
+    },
+    {
+      "edge_ns": 62105534525,
+      "response_ns": 62134820575,
+      "edge_to_response_us": 29286.05,
+      "during_export": true
+    },
+    {
+      "edge_ns": 62243835525,
+      "response_ns": 62283098250,
+      "edge_to_response_us": 39262.725,
+      "during_export": true
+    },
+    {
+      "edge_ns": 62382996525,
+      "response_ns": 62412886200,
+      "edge_to_response_us": 29889.675,
+      "during_export": true
+    },
+    {
+      "edge_ns": 62546400525,
+      "response_ns": 62580680150,
+      "edge_to_response_us": 34279.625,
+      "during_export": true
+    },
+    {
+      "edge_ns": 62760639525,
+      "response_ns": 62792153400,
+      "edge_to_response_us": 31513.875,
+      "during_export": true
+    },
+    {
+      "edge_ns": 62962873525,
+      "response_ns": 62994136525,
+      "edge_to_response_us": 31263.0,
+      "during_export": true
+    },
+    {
+      "edge_ns": 63164669525,
+      "response_ns": 63196307050,
+      "edge_to_response_us": 31637.525,
+      "during_export": true
+    },
+    {
+      "edge_ns": 63319113525,
+      "response_ns": 63348927500,
+      "edge_to_response_us": 29813.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 63518281525,
+      "response_ns": 63547901500,
+      "edge_to_response_us": 29619.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 63652683525,
+      "response_ns": 63683167900,
+      "edge_to_response_us": 30484.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 63874142525,
+      "response_ns": 63904027900,
+      "edge_to_response_us": 29885.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 64098820525,
+      "response_ns": 64128857500,
+      "edge_to_response_us": 30036.975,
+      "during_export": false
+    },
+    {
+      "edge_ns": 64290008525,
+      "response_ns": 64319973275,
+      "edge_to_response_us": 29964.75,
+      "during_export": true
+    },
+    {
+      "edge_ns": 64458434525,
+      "response_ns": 64492552875,
+      "edge_to_response_us": 34118.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 64622954525,
+      "response_ns": 64653011600,
+      "edge_to_response_us": 30057.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 64810400525,
+      "response_ns": 64839851575,
+      "edge_to_response_us": 29451.05,
+      "during_export": true
+    },
+    {
+      "edge_ns": 65028627525,
+      "response_ns": 65058919950,
+      "edge_to_response_us": 30292.425,
+      "during_export": true
+    },
+    {
+      "edge_ns": 65207020525,
+      "response_ns": 65236852400,
+      "edge_to_response_us": 29831.875,
+      "during_export": false
+    },
+    {
+      "edge_ns": 65362733525,
+      "response_ns": 65392894050,
+      "edge_to_response_us": 30160.525,
+      "during_export": true
+    },
+    {
+      "edge_ns": 65488851525,
+      "response_ns": 65519813950,
+      "edge_to_response_us": 30962.425,
+      "during_export": true
+    },
+    {
+      "edge_ns": 65710642525,
+      "response_ns": 65741089950,
+      "edge_to_response_us": 30447.425,
+      "during_export": true
+    },
+    {
+      "edge_ns": 65848461525,
+      "response_ns": 65879770725,
+      "edge_to_response_us": 31309.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 66068118525,
+      "response_ns": 66097842375,
+      "edge_to_response_us": 29723.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 66221535525,
+      "response_ns": 66250745000,
+      "edge_to_response_us": 29209.475,
+      "during_export": true
+    },
+    {
+      "edge_ns": 66435158525,
+      "response_ns": 66464982500,
+      "edge_to_response_us": 29823.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 66626439525,
+      "response_ns": 66658094875,
+      "edge_to_response_us": 31655.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 66849033525,
+      "response_ns": 66879664900,
+      "edge_to_response_us": 30631.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 67057443525,
+      "response_ns": 67088505775,
+      "edge_to_response_us": 31062.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 67185728525,
+      "response_ns": 67215817075,
+      "edge_to_response_us": 30088.55,
+      "during_export": true
+    },
+    {
+      "edge_ns": 67399944525,
+      "response_ns": 67433798950,
+      "edge_to_response_us": 33854.425,
+      "during_export": true
+    },
+    {
+      "edge_ns": 67621724525,
+      "response_ns": 67655860025,
+      "edge_to_response_us": 34135.5,
+      "during_export": true
+    },
+    {
+      "edge_ns": 67801480525,
+      "response_ns": 67830876775,
+      "edge_to_response_us": 29396.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 67976406525,
+      "response_ns": 68005862250,
+      "edge_to_response_us": 29455.725,
+      "during_export": true
+    },
+    {
+      "edge_ns": 68151323525,
+      "response_ns": 68182955175,
+      "edge_to_response_us": 31631.65,
+      "during_export": true
+    },
+    {
+      "edge_ns": 68332570525,
+      "response_ns": 68365237925,
+      "edge_to_response_us": 32667.4,
+      "during_export": true
+    },
+    {
+      "edge_ns": 68506131525,
+      "response_ns": 68535921850,
+      "edge_to_response_us": 29790.325,
+      "during_export": true
+    },
+    {
+      "edge_ns": 68668519525,
+      "response_ns": 68700433025,
+      "edge_to_response_us": 31913.5,
+      "during_export": true
+    },
+    {
+      "edge_ns": 68793704525,
+      "response_ns": 68827799275,
+      "edge_to_response_us": 34094.75,
+      "during_export": true
+    },
+    {
+      "edge_ns": 68964933550,
+      "response_ns": 68994744000,
+      "edge_to_response_us": 29810.45,
+      "during_export": true
+    },
+    {
+      "edge_ns": 69100401525,
+      "response_ns": 69137677375,
+      "edge_to_response_us": 37275.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 69318678525,
+      "response_ns": 69348671350,
+      "edge_to_response_us": 29992.825,
+      "during_export": true
+    },
+    {
+      "edge_ns": 69537520525,
+      "response_ns": 69567739750,
+      "edge_to_response_us": 30219.225,
+      "during_export": true
+    },
+    {
+      "edge_ns": 69726959525,
+      "response_ns": 69759752625,
+      "edge_to_response_us": 32793.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 69908071525,
+      "response_ns": 69938735100,
+      "edge_to_response_us": 30663.575,
+      "during_export": true
+    },
+    {
+      "edge_ns": 70035116550,
+      "response_ns": 70064909075,
+      "edge_to_response_us": 29792.525,
+      "during_export": true
+    },
+    {
+      "edge_ns": 70213906525,
+      "response_ns": 70246268750,
+      "edge_to_response_us": 32362.225,
+      "during_export": true
+    },
+    {
+      "edge_ns": 70368468525,
+      "response_ns": 70400214500,
+      "edge_to_response_us": 31745.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 70582283525,
+      "response_ns": 70611734375,
+      "edge_to_response_us": 29450.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 70773784525,
+      "response_ns": 70803886875,
+      "edge_to_response_us": 30102.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 70934158525,
+      "response_ns": 70963686250,
+      "edge_to_response_us": 29527.725,
+      "during_export": true
+    },
+    {
+      "edge_ns": 71110208525,
+      "response_ns": 71139723150,
+      "edge_to_response_us": 29514.625,
+      "during_export": true
+    },
+    {
+      "edge_ns": 71306009525,
+      "response_ns": 71335881125,
+      "edge_to_response_us": 29871.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 71467181525,
+      "response_ns": 71508810875,
+      "edge_to_response_us": 41629.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 71653006525,
+      "response_ns": 71685445650,
+      "edge_to_response_us": 32439.125,
+      "during_export": true
+    },
+    {
+      "edge_ns": 71809823525,
+      "response_ns": 71839673600,
+      "edge_to_response_us": 29850.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 71974053525,
+      "response_ns": 72008369275,
+      "edge_to_response_us": 34315.75,
+      "during_export": true
+    },
+    {
+      "edge_ns": 72162854525,
+      "response_ns": 72192674600,
+      "edge_to_response_us": 29820.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 72327243525,
+      "response_ns": 72356644075,
+      "edge_to_response_us": 29400.55,
+      "during_export": true
+    },
+    {
+      "edge_ns": 72470903525,
+      "response_ns": 72500654800,
+      "edge_to_response_us": 29751.275,
+      "during_export": true
+    },
+    {
+      "edge_ns": 72652500525,
+      "response_ns": 72681708375,
+      "edge_to_response_us": 29207.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 72847128525,
+      "response_ns": 72877741100,
+      "edge_to_response_us": 30612.575,
+      "during_export": true
+    },
+    {
+      "edge_ns": 73027229525,
+      "response_ns": 73063153150,
+      "edge_to_response_us": 35923.625,
+      "during_export": true
+    },
+    {
+      "edge_ns": 73169373525,
+      "response_ns": 73200831375,
+      "edge_to_response_us": 31457.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 73347645525,
+      "response_ns": 73382701150,
+      "edge_to_response_us": 35055.625,
+      "during_export": true
+    },
+    {
+      "edge_ns": 73507641525,
+      "response_ns": 73539842850,
+      "edge_to_response_us": 32201.325,
+      "during_export": true
+    },
+    {
+      "edge_ns": 73693188525,
+      "response_ns": 73722612775,
+      "edge_to_response_us": 29424.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 73830414525,
+      "response_ns": 73860602775,
+      "edge_to_response_us": 30188.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 74021239525,
+      "response_ns": 74050816650,
+      "edge_to_response_us": 29577.125,
+      "during_export": true
+    },
+    {
+      "edge_ns": 74198131525,
+      "response_ns": 74227742400,
+      "edge_to_response_us": 29610.875,
+      "during_export": true
+    },
+    {
+      "edge_ns": 74388500525,
+      "response_ns": 74418703900,
+      "edge_to_response_us": 30203.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 74566165525,
+      "response_ns": 74597598500,
+      "edge_to_response_us": 31432.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 74719875550,
+      "response_ns": 74749639150,
+      "edge_to_response_us": 29763.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 74902046525,
+      "response_ns": 74931790750,
+      "edge_to_response_us": 29744.225,
+      "during_export": true
+    },
+    {
+      "edge_ns": 75027646525,
+      "response_ns": 75057801725,
+      "edge_to_response_us": 30155.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 75199321525,
+      "response_ns": 75229651300,
+      "edge_to_response_us": 30329.775,
+      "during_export": true
+    },
+    {
+      "edge_ns": 75344543525,
+      "response_ns": 75374705650,
+      "edge_to_response_us": 30162.125,
+      "during_export": true
+    },
+    {
+      "edge_ns": 75485948525,
+      "response_ns": 75529861475,
+      "edge_to_response_us": 43912.95,
+      "during_export": true
+    },
+    {
+      "edge_ns": 75614718525,
+      "response_ns": 75647349150,
+      "edge_to_response_us": 32630.625,
+      "during_export": false
+    },
+    {
+      "edge_ns": 75771083525,
+      "response_ns": 75800572750,
+      "edge_to_response_us": 29489.225,
+      "during_export": true
+    },
+    {
+      "edge_ns": 75939965525,
+      "response_ns": 75969635150,
+      "edge_to_response_us": 29669.625,
+      "during_export": true
+    },
+    {
+      "edge_ns": 76137921525,
+      "response_ns": 76169747900,
+      "edge_to_response_us": 31826.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 76294968525,
+      "response_ns": 76324584150,
+      "edge_to_response_us": 29615.625,
+      "during_export": true
+    },
+    {
+      "edge_ns": 76453378525,
+      "response_ns": 76492597450,
+      "edge_to_response_us": 39218.925,
+      "during_export": true
+    },
+    {
+      "edge_ns": 76661082525,
+      "response_ns": 76697813125,
+      "edge_to_response_us": 36730.6,
+      "during_export": false
+    },
+    {
+      "edge_ns": 76864957525,
+      "response_ns": 76894533325,
+      "edge_to_response_us": 29575.8,
+      "during_export": true
+    },
+    {
+      "edge_ns": 77086219525,
+      "response_ns": 77117733850,
+      "edge_to_response_us": 31514.325,
+      "during_export": true
+    },
+    {
+      "edge_ns": 77307635525,
+      "response_ns": 77340179800,
+      "edge_to_response_us": 32544.275,
+      "during_export": true
+    },
+    {
+      "edge_ns": 77461631525,
+      "response_ns": 77491714500,
+      "edge_to_response_us": 30082.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 77651278525,
+      "response_ns": 77680607375,
+      "edge_to_response_us": 29328.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 77851563525,
+      "response_ns": 77888566425,
+      "edge_to_response_us": 37002.9,
+      "during_export": false
+    },
+    {
+      "edge_ns": 77989943525,
+      "response_ns": 78019641750,
+      "edge_to_response_us": 29698.225,
+      "during_export": true
+    },
+    {
+      "edge_ns": 78120564550,
+      "response_ns": 78150600825,
+      "edge_to_response_us": 30036.275,
+      "during_export": true
+    },
+    {
+      "edge_ns": 78294216525,
+      "response_ns": 78323567775,
+      "edge_to_response_us": 29351.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 78517440525,
+      "response_ns": 78548278725,
+      "edge_to_response_us": 30838.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 78720310525,
+      "response_ns": 78749568500,
+      "edge_to_response_us": 29257.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 78937493525,
+      "response_ns": 78970359900,
+      "edge_to_response_us": 32866.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 79084119525,
+      "response_ns": 79113504350,
+      "edge_to_response_us": 29384.825,
+      "during_export": false
+    },
+    {
+      "edge_ns": 79272462525,
+      "response_ns": 79302559575,
+      "edge_to_response_us": 30097.05,
+      "during_export": true
+    },
+    {
+      "edge_ns": 79428075525,
+      "response_ns": 79457544350,
+      "edge_to_response_us": 29468.825,
+      "during_export": true
+    },
+    {
+      "edge_ns": 79618802550,
+      "response_ns": 79648537750,
+      "edge_to_response_us": 29735.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 79784345550,
+      "response_ns": 79813535475,
+      "edge_to_response_us": 29189.925,
+      "during_export": true
+    },
+    {
+      "edge_ns": 79983228525,
+      "response_ns": 80012532750,
+      "edge_to_response_us": 29304.225,
+      "during_export": true
+    },
+    {
+      "edge_ns": 80115456525,
+      "response_ns": 80148161375,
+      "edge_to_response_us": 32704.85,
+      "during_export": true
+    },
+    {
+      "edge_ns": 80336433525,
+      "response_ns": 80368096875,
+      "edge_to_response_us": 31663.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 80537534525,
+      "response_ns": 80568087825,
+      "edge_to_response_us": 30553.3,
+      "during_export": true
+    },
+    {
+      "edge_ns": 80702582525,
+      "response_ns": 80740786725,
+      "edge_to_response_us": 38204.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 80875739525,
+      "response_ns": 80908177775,
+      "edge_to_response_us": 32438.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 81014503525,
+      "response_ns": 81049514850,
+      "edge_to_response_us": 35011.325,
+      "during_export": true
+    },
+    {
+      "edge_ns": 81231467525,
+      "response_ns": 81262529775,
+      "edge_to_response_us": 31062.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 81432381525,
+      "response_ns": 81464657525,
+      "edge_to_response_us": 32276.0,
+      "during_export": true
+    },
+    {
+      "edge_ns": 81650611525,
+      "response_ns": 81687978650,
+      "edge_to_response_us": 37367.125,
+      "during_export": true
+    },
+    {
+      "edge_ns": 81839024525,
+      "response_ns": 81877481450,
+      "edge_to_response_us": 38456.925,
+      "during_export": true
+    },
+    {
+      "edge_ns": 81968457525,
+      "response_ns": 81998588800,
+      "edge_to_response_us": 30131.275,
+      "during_export": true
+    },
+    {
+      "edge_ns": 82165025525,
+      "response_ns": 82194427000,
+      "edge_to_response_us": 29401.475,
+      "during_export": true
+    },
+    {
+      "edge_ns": 82311508525,
+      "response_ns": 82343601150,
+      "edge_to_response_us": 32092.625,
+      "during_export": true
+    },
+    {
+      "edge_ns": 82495747525,
+      "response_ns": 82525463725,
+      "edge_to_response_us": 29716.2,
+      "during_export": false
+    },
+    {
+      "edge_ns": 82659977525,
+      "response_ns": 82692697200,
+      "edge_to_response_us": 32719.675,
+      "during_export": true
+    },
+    {
+      "edge_ns": 82842609525,
+      "response_ns": 82883836500,
+      "edge_to_response_us": 41226.975,
+      "during_export": true
+    },
+    {
+      "edge_ns": 83053523525,
+      "response_ns": 83083393125,
+      "edge_to_response_us": 29869.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 83187956525,
+      "response_ns": 83217874900,
+      "edge_to_response_us": 29918.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 83340264525,
+      "response_ns": 83370441125,
+      "edge_to_response_us": 30176.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 83542122525,
+      "response_ns": 83573853225,
+      "edge_to_response_us": 31730.7,
+      "during_export": true
+    },
+    {
+      "edge_ns": 83741263525,
+      "response_ns": 83771472250,
+      "edge_to_response_us": 30208.725,
+      "during_export": true
+    },
+    {
+      "edge_ns": 83867851550,
+      "response_ns": 83902084900,
+      "edge_to_response_us": 34233.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 84180768525,
+      "response_ns": 84213492600,
+      "edge_to_response_us": 32724.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 84324318525,
+      "response_ns": 84354533600,
+      "edge_to_response_us": 30215.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 84494436525,
+      "response_ns": 84524438425,
+      "edge_to_response_us": 30001.9,
+      "during_export": true
+    },
+    {
+      "edge_ns": 84680027525,
+      "response_ns": 84709391725,
+      "edge_to_response_us": 29364.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 84865178525,
+      "response_ns": 84894444975,
+      "edge_to_response_us": 29266.45,
+      "during_export": false
+    },
+    {
+      "edge_ns": 85071697525,
+      "response_ns": 85105517650,
+      "edge_to_response_us": 33820.125,
+      "during_export": true
+    },
+    {
+      "edge_ns": 85229106525,
+      "response_ns": 85258512900,
+      "edge_to_response_us": 29406.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 85412363525,
+      "response_ns": 85448616025,
+      "edge_to_response_us": 36252.5,
+      "during_export": true
+    },
+    {
+      "edge_ns": 85573043525,
+      "response_ns": 85602423550,
+      "edge_to_response_us": 29380.025,
+      "during_export": true
+    },
+    {
+      "edge_ns": 85787208525,
+      "response_ns": 85817485000,
+      "edge_to_response_us": 30276.475,
+      "during_export": true
+    },
+    {
+      "edge_ns": 86004300525,
+      "response_ns": 86037834125,
+      "edge_to_response_us": 33533.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 86135758525,
+      "response_ns": 86167957325,
+      "edge_to_response_us": 32198.8,
+      "during_export": true
+    },
+    {
+      "edge_ns": 86344747525,
+      "response_ns": 86377388575,
+      "edge_to_response_us": 32641.05,
+      "during_export": true
+    },
+    {
+      "edge_ns": 86566499525,
+      "response_ns": 86597452100,
+      "edge_to_response_us": 30952.575,
+      "during_export": true
+    },
+    {
+      "edge_ns": 86785414525,
+      "response_ns": 86817314350,
+      "edge_to_response_us": 31899.825,
+      "during_export": true
+    },
+    {
+      "edge_ns": 87161409525,
+      "response_ns": 87191550725,
+      "edge_to_response_us": 30141.2,
+      "during_export": true
+    },
+    {
+      "edge_ns": 87345361525,
+      "response_ns": 87375711250,
+      "edge_to_response_us": 30349.725,
+      "during_export": true
+    },
+    {
+      "edge_ns": 87554083525,
+      "response_ns": 87583393625,
+      "edge_to_response_us": 29310.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 87729108525,
+      "response_ns": 87758309900,
+      "edge_to_response_us": 29201.375,
+      "during_export": true
+    },
+    {
+      "edge_ns": 87939019550,
+      "response_ns": 87968396825,
+      "edge_to_response_us": 29377.275,
+      "during_export": true
+    },
+    {
+      "edge_ns": 88159845525,
+      "response_ns": 88192307625,
+      "edge_to_response_us": 32462.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 88331937525,
+      "response_ns": 88361515100,
+      "edge_to_response_us": 29577.575,
+      "during_export": true
+    },
+    {
+      "edge_ns": 88537850525,
+      "response_ns": 88568017025,
+      "edge_to_response_us": 30166.5,
+      "during_export": true
+    },
+    {
+      "edge_ns": 88708678525,
+      "response_ns": 88738514250,
+      "edge_to_response_us": 29835.725,
+      "during_export": true
+    },
+    {
+      "edge_ns": 88916788525,
+      "response_ns": 88948043125,
+      "edge_to_response_us": 31254.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 89122445525,
+      "response_ns": 89153766600,
+      "edge_to_response_us": 31321.075,
+      "during_export": true
+    },
+    {
+      "edge_ns": 89327574525,
+      "response_ns": 89357400550,
+      "edge_to_response_us": 29826.025,
+      "during_export": true
+    },
+    {
+      "edge_ns": 89535339525,
+      "response_ns": 89574809325,
+      "edge_to_response_us": 39469.8,
+      "during_export": true
+    },
+    {
+      "edge_ns": 89726673525,
+      "response_ns": 89756313125,
+      "edge_to_response_us": 29639.6,
+      "during_export": true
+    },
+    {
+      "edge_ns": 89924088525,
+      "response_ns": 89955995075,
+      "edge_to_response_us": 31906.55,
+      "during_export": true
+    },
+    {
+      "edge_ns": 90060700525,
+      "response_ns": 90090305025,
+      "edge_to_response_us": 29604.5,
+      "during_export": true
+    },
+    {
+      "edge_ns": 90254267525,
+      "response_ns": 90284257850,
+      "edge_to_response_us": 29990.325,
+      "during_export": true
+    },
+    {
+      "edge_ns": 90607111525,
+      "response_ns": 90637398775,
+      "edge_to_response_us": 30287.25,
+      "during_export": true
+    },
+    {
+      "edge_ns": 90829816525,
+      "response_ns": 90859304625,
+      "edge_to_response_us": 29488.1,
+      "during_export": true
+    },
+    {
+      "edge_ns": 90986669525,
+      "response_ns": 91016461550,
+      "edge_to_response_us": 29792.025,
+      "during_export": true
+    },
+    {
+      "edge_ns": 91136659525,
+      "response_ns": 91170181050,
+      "edge_to_response_us": 33521.525,
+      "during_export": true
+    },
+    {
+      "edge_ns": 91298561525,
+      "response_ns": 91331521000,
+      "edge_to_response_us": 32959.475,
+      "during_export": true
+    },
+    {
+      "edge_ns": 91497016550,
+      "response_ns": 91527780850,
+      "edge_to_response_us": 30764.3,
+      "during_export": false
+    },
+    {
+      "edge_ns": 91644147525,
+      "response_ns": 91678220225,
+      "edge_to_response_us": 34072.7,
+      "during_export": true
+    },
+    {
+      "edge_ns": 91798517525,
+      "response_ns": 91828220275,
+      "edge_to_response_us": 29702.75,
+      "during_export": true
+    },
+    {
+      "edge_ns": 92013774525,
+      "response_ns": 92048463875,
+      "edge_to_response_us": 34689.35,
+      "during_export": true
+    },
+    {
+      "edge_ns": 92214339525,
+      "response_ns": 92250236275,
+      "edge_to_response_us": 35896.75,
+      "during_export": true
+    },
+    {
+      "edge_ns": 92362096525,
+      "response_ns": 92392364975,
+      "edge_to_response_us": 30268.45,
+      "during_export": true
+    },
+    {
+      "edge_ns": 92581733525,
+      "response_ns": 92611432500,
+      "edge_to_response_us": 29698.975,
+      "during_export": true
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+[
+  {
+    "after_seconds": 0.5,
+    "text": "rig off"
+  },
+  {
+    "after_seconds": 0.7,
+    "text": "load 20"
+  },
+  {
+    "after_seconds": 0.9,
+    "text": "quiet off"
+  },
+  {
+    "after_seconds": 1,
+    "text": "calibrate"
+  },
+  {
+    "after_seconds": 3,
+    "text": "start"
+  },
+  {
+    "after_seconds": 6,
+    "text": "imuaddr 0x69"
+  },
+  {
+    "after_seconds": 9,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 12,
+    "text": "imuaddr 0x68"
+  },
+  {
+    "after_seconds": 13,
+    "text": "start"
+  },
+  {
+    "after_seconds": 14,
+    "text": "calibrate"
+  },
+  {
+    "after_seconds": 16,
+    "text": "start"
+  },
+  {
+    "after_seconds": 18,
+    "text": "abort"
+  },
+  {
+    "after_seconds": 20,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 24,
+    "text": "export"
+  }
+]

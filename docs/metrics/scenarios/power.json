@@ -1,0 +1,86 @@
+[
+  {
+    "after_seconds": 0.5,
+    "text": "rig off"
+  },
+  {
+    "after_seconds": 0.7,
+    "text": "load 20"
+  },
+  {
+    "after_seconds": 0.9,
+    "text": "quiet off"
+  },
+  {
+    "after_seconds": 1,
+    "text": "calibrate"
+  },
+  {
+    "after_seconds": 3,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3.5,
+    "text": "abort"
+  },
+  {
+    "after_seconds": 5,
+    "text": "cut body"
+  },
+  {
+    "after_seconds": 5.2,
+    "text": "start"
+  },
+  {
+    "after_seconds": 5.5,
+    "text": "abort"
+  },
+  {
+    "after_seconds": 6.5,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 7,
+    "text": "recover"
+  },
+  {
+    "after_seconds": 8,
+    "text": "export"
+  },
+  {
+    "after_seconds": 10,
+    "text": "cut commit"
+  },
+  {
+    "after_seconds": 10.2,
+    "text": "start"
+  },
+  {
+    "after_seconds": 10.5,
+    "text": "abort"
+  },
+  {
+    "after_seconds": 11.5,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 12,
+    "text": "recover"
+  },
+  {
+    "after_seconds": 13,
+    "text": "export"
+  },
+  {
+    "after_seconds": 16,
+    "text": "reset"
+  },
+  {
+    "after_seconds": 19,
+    "text": "status"
+  },
+  {
+    "after_seconds": 20,
+    "text": "export"
+  }
+]

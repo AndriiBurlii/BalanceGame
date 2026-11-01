@@ -1,0 +1,192 @@
+t_ms=188839 state=result game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=188866 state=result game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+history=2 overwritten=0 tx_dropped=0 adc_ok=1 imu_ok=1
+t_ms=189039 state=result game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=189239 state=result game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=189439 state=result game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+rig=off fixture=simulation
+t_ms=189639 state=result game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+load_imu_ms=20 diagnostic=1
+t_ms=189839 state=result game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+quiet=0
+command=calibrate accepted=1 bus=0
+t_ms=190039 state=calibrating game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=190239 state=calibrating game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=190439 state=calibrating game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=190639 state=calibrating game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=190839 state=calibrating game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+calibration=ready count=50 baseline_mdeg=0
+t_ms=191039 state=ready game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=191239 state=ready game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=191439 state=ready game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=191639 state=ready game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=191839 state=ready game=2 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+command=start accepted=1
+t_ms=192039 state=countdown game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=192239 state=countdown game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=192439 state=countdown game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+command=abort accepted=1
+result game=3 outcome=aborted completed=0 tolerance_mdeg=6004 duration_ms=599 reason=user
+persist game=3 queued=1 pending=1
+persist game=3 committed=1
+t_ms=192639 state=result game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=192839 state=result game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=193039 state=result game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=193239 state=result game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=193439 state=result game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=193639 state=result game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=193839 state=result game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+cut=armed phase=2 model_power=1
+t_ms=194039 state=result game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+command=start accepted=1
+t_ms=194239 state=countdown game=4 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=194439 state=countdown game=4 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+command=abort accepted=1
+result game=4 outcome=aborted completed=0 tolerance_mdeg=6004 duration_ms=399 reason=user
+persist game=4 queued=1 pending=1
+power=model_cut phase=2 t_us=194603787
+storage=fault new_start_blocked=1 queued=1
+t_ms=194639 state=result game=4 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=194839 state=result game=4 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=195039 state=result game=4 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=195239 state=result game=4 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=195439 state=result game=4 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+MEASURE t_ms=195465 t_us=195659619 window_us=83066539 task_us=33714086 active_permille=405 polling_cpu=1000 stack=1228 heap_peak=0
+EVENT command_n=28 command_avg_us=843 command_max_us=2438 button_n=0 button_avg_us=0 button_max_us=0 rx_lost=0 tx_dropped=0
+STORE available=0 phase=4 queued=1 durable=3 rejected=0 failures=1 lost=0 cursor=96
+STAT name=adc n=1660 min_us=84 avg_us=97 max_us=155 jitter_min_us=-5042 jitter_max_us=5643 missed=0 late_max_us=6000 deadline_misses=0
+STAT name=imu n=12653 min_us=2277 avg_us=2308 max_us=3430 jitter_min_us=-6415 jitter_max_us=5986171 missed=15627 late_max_us=5986000 deadline_misses=10075
+STAT name=button n=0 min_us=0 avg_us=0 max_us=0 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=command n=28 min_us=352 avg_us=3631 max_us=12139 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=game n=62183 min_us=37 avg_us=43 max_us=240 jitter_min_us=-814 jitter_max_us=65525 missed=20822 late_max_us=14000 deadline_misses=12974
+STAT name=store n=77 min_us=56 avg_us=335 max_us=2661 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=export n=3 min_us=627 avg_us=2444 max_us=3353 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=status n=415 min_us=3639 avg_us=3665 max_us=5222 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=retry n=5 min_us=173 avg_us=173 max_us=174 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=loop n=713169 min_us=43 avg_us=98 max_us=20119 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+stats=end
+t_ms=195639 state=result game=4 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=195839 state=result game=4 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+storage=recovered ok=1 history=3 rejected=1
+t_ms=196102 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=196239 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=196439 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=196639 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=196839 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+export=begin count=3 overwritten=0
+score game=1 outcome=invalid completed=0 tolerance_mdeg=6004 duration_ms=3000 reason=bus
+score game=2 outcome=aborted completed=0 tolerance_mdeg=6004 duration_ms=1994 reason=user
+score game=3 outcome=aborted completed=0 tolerance_mdeg=6004 duration_ms=599 reason=user
+export=end count=3
+t_ms=197039 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=197239 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=197439 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=197639 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=197839 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=198039 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=198239 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=198439 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=198639 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=198839 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+cut=armed phase=3 model_power=1
+t_ms=199039 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+command=start accepted=0
+t_ms=199239 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=199439 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+command=abort accepted=0
+t_ms=199639 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=199839 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=200039 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=200239 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=200439 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+MEASURE t_ms=200465 t_us=200725522 window_us=88132443 task_us=34814647 active_permille=395 polling_cpu=1000 stack=1228 heap_peak=0
+EVENT command_n=34 command_avg_us=713 command_max_us=2438 button_n=0 button_avg_us=0 button_max_us=0 rx_lost=0 tx_dropped=0
+STORE available=1 phase=0 queued=0 durable=3 rejected=1 failures=0 lost=0 cursor=128
+STAT name=adc n=1756 min_us=84 avg_us=97 max_us=230 jitter_min_us=-18222 jitter_max_us=280107 missed=4 late_max_us=218000 deadline_misses=1
+STAT name=imu n=12891 min_us=2277 avg_us=2308 max_us=3430 jitter_min_us=-10690 jitter_max_us=5986171 missed=15639 late_max_us=5986000 deadline_misses=10076
+STAT name=button n=0 min_us=0 avg_us=0 max_us=0 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=command n=34 min_us=352 avg_us=10421 max_us=236950 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=game n=66378 min_us=37 avg_us=43 max_us=240 jitter_min_us=-814 jitter_max_us=302485 missed=21627 late_max_us=236000 deadline_misses=13246
+STAT name=store n=77 min_us=56 avg_us=335 max_us=2661 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=export n=7 min_us=627 avg_us=2591 max_us=3423 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=status n=440 min_us=3639 avg_us=3672 max_us=5222 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=retry n=5 min_us=173 avg_us=173 max_us=174 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+STAT name=loop n=768384 min_us=43 avg_us=96 max_us=242407 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0
+stats=end
+t_ms=200639 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=200839 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+command=recover accepted=0
+t_ms=201039 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=201239 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=201439 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=201639 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=201839 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+export=begin count=3 overwritten=0
+score game=1 outcome=invalid completed=0 tolerance_mdeg=6004 duration_ms=3000 reason=bus
+score game=2 outcome=aborted completed=0 tolerance_mdeg=6004 duration_ms=1994 reason=user
+score game=3 outcome=aborted completed=0 tolerance_mdeg=6004 duration_ms=599 reason=user
+export=end count=3
+t_ms=202039 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=202239 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=202439 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=202639 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=202839 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=203039 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=203239 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=203439 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=203639 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=203839 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=204039 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=204239 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=204439 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=204639 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=204839 state=fault game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+  BalanceGame build=8c18e6c37d99 state=uncalibrated storage=SPI_NOR ready=1 restored=3 t_ms=241 t_us=241669
+selftest imu=1 bus=0 adc=1 raw=2050 gpio=0 uart=1
+t_ms=443 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=641 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=843 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=1043 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=1241 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=1443 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=1643 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=1843 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=2043 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=2243 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=2441 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=2643 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=2841 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=3043 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=3241 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=3263 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+history=3 overwritten=0 tx_dropped=0 adc_ok=1 imu_ok=1
+t_ms=3443 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=3643 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=3843 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=4043 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=4243 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+export=begin count=3 overwritten=0
+score game=1 outcome=invalid completed=0 tolerance_mdeg=6004 duration_ms=3000 reason=bus
+score game=2 outcome=aborted completed=0 tolerance_mdeg=6004 duration_ms=1994 reason=user
+score game=3 outcome=aborted completed=0 tolerance_mdeg=6004 duration_ms=599 reason=user
+export=end count=3
+t_ms=4443 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=4643 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=4843 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=5041 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=5243 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=5441 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=5643 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=5843 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=6043 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=6241 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=6443 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=6643 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=6843 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=7043 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=7243 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=7443 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=7643 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=7841 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=8043 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050
+t_ms=8243 state=uncalibrated game=3 round=1 target_mdeg=0 roll_mdeg=0 valid=1 tol_mdeg=6004 hold_ms=0 left_ms=20000 adc=2050

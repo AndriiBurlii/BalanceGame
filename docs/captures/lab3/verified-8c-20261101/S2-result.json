@@ -1,0 +1,53 @@
+{
+  "recorded": "2026-11-01T11:38:00.413304+02:00",
+  "gui_stopped": true,
+  "window_closed": true,
+  "window_menu_verified_absent": true,
+  "port_4504_free": true,
+  "collector_stopped": true,
+  "s2_mcu_interval_ms": 3634000,
+  "session_reason": "schedule_complete",
+  "vcd": {
+    "vcd_sha256": "a3f479b53de8447da20171f05959138a515cc5463d5b3bc4758e80f007fa22e7",
+    "vcd_duration_s": 3796.573754375,
+    "uart_lines": 20139,
+    "timestamps": 19105,
+    "first_ms": 239,
+    "last_ms": 3796439,
+    "regressions": 0,
+    "boot": [
+      {
+        "time_ns": 243440525,
+        "text": "BalanceGame build=8c18e6c37d99 state=uncalibrated storage=SPI_NOR ready=1 restored=0 t_ms=239 t_us=239196"
+      }
+    ],
+    "s2_start_ms": 129639,
+    "s2_end_ms": 3763639,
+    "s2_decoded_first_ms": 129639,
+    "s2_decoded_last_ms": 3763639,
+    "s2_decoded_interval_ms": 3634000,
+    "s2_decoded_max_gap_ms": 203,
+    "imu_pulses": 189820,
+    "adc_pulses": 75929,
+    "complete_coverage": true
+  },
+  "raw_sha256": "6affc2e23e8717248444b3ff2f4c45dd52e21b0f4a49aa71677b09023c58ac34",
+  "commits": 121,
+  "end_stats": [
+    "MEASURE t_ms=3739662 t_us=3740639521 window_us=3607906654 task_us=635290351 active_permille=176 polling_cpu=1000 stack=1212 heap_peak=0",
+    "EVENT command_n=253 command_avg_us=1297 command_max_us=65670 button_n=0 button_avg_us=0 button_max_us=0 rx_lost=0 tx_dropped=0",
+    "STORE available=1 phase=0 queued=0 durable=120 rejected=0 failures=0 lost=0 cursor=3840",
+    "STAT name=adc n=72140 min_us=85 avg_us=91 max_us=218 jitter_min_us=-8027 jitter_max_us=74488 missed=0 late_max_us=8000 deadline_misses=0",
+    "STAT name=imu n=180349 min_us=2270 avg_us=2314 max_us=2686 jitter_min_us=-6370 jitter_max_us=70043 missed=0 late_max_us=6000 deadline_misses=0",
+    "STAT name=button n=0 min_us=0 avg_us=0 max_us=0 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0",
+    "STAT name=command n=253 min_us=768 avg_us=3380 max_us=6183 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0",
+    "STAT name=game n=3241244 min_us=38 avg_us=43 max_us=65631 jitter_min_us=-815 jitter_max_us=72009 missed=365751 late_max_us=11000 deadline_misses=198938",
+    "STAT name=store n=1259 min_us=55 avg_us=607 max_us=2708 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0",
+    "STAT name=export n=329 min_us=627 avg_us=3422 max_us=3587 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0",
+    "STAT name=status n=18035 min_us=3641 avg_us=3775 max_us=5535 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0",
+    "STAT name=retry n=0 min_us=0 avg_us=0 max_us=0 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0",
+    "STAT name=loop n=43591832 min_us=43 avg_us=64 max_us=65992 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0"
+  ],
+  "timing_note": "At final stats t_us=3740639521 while t_ms=3739662, approximately 977.5 ms apart; maxima near 65 ms. MCU interval is independently confirmed by VCD, but high-resolution timing metrics require investigation; no all-FR claim.",
+  "model_scope": "simulated NOR, not physical flash"
+}

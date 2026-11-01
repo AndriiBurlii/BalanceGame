@@ -1,0 +1,9 @@
+ALGORITHM balance_superloop
+WHILE "Прошивка працює" DO
+CALL "ADC 50 мс, IMU 20 мс, retry 1 с"
+CALL "Кнопка, UART-команди, game tick 1 мс"
+CALL "Крок NOR: start, WIP, verify або commit"
+CALL "Один score export, status 200 мс, stats"
+STEP "LED та вимір часу циклу"
+END WHILE
+END ALGORITHM

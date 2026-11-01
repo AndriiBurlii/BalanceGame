@@ -1,0 +1,89 @@
+{
+  "started_at": "2026-11-01T11:49:02.548715+02:00",
+  "ended_at": "2026-11-01T11:49:21.625498+02:00",
+  "port": 4504,
+  "wall_seconds": 19.076814792,
+  "mcu_start_ms": 8356,
+  "mcu_end_ms": 7242,
+  "reset_count": 1,
+  "reset_pending": false,
+  "end_reason": "schedule_complete",
+  "sent": [
+    {
+      "mcu_observed_ms": 9041,
+      "relative_mcu_seconds": 0.685,
+      "wall_seconds": 1.100346208,
+      "text": "rig off"
+    },
+    {
+      "mcu_observed_ms": 9241,
+      "relative_mcu_seconds": 0.885,
+      "wall_seconds": 1.302709833,
+      "text": "load 20"
+    },
+    {
+      "mcu_observed_ms": 9439,
+      "relative_mcu_seconds": 1.083,
+      "wall_seconds": 1.500329042,
+      "text": "calibrate"
+    },
+    {
+      "mcu_observed_ms": 11439,
+      "relative_mcu_seconds": 3.083,
+      "wall_seconds": 3.500103917,
+      "text": "start"
+    },
+    {
+      "mcu_observed_ms": 12039,
+      "relative_mcu_seconds": 3.683,
+      "wall_seconds": 4.100377375,
+      "text": "abort"
+    },
+    {
+      "mcu_observed_ms": 13439,
+      "relative_mcu_seconds": 5.083,
+      "wall_seconds": 5.499793833,
+      "text": "cut commit"
+    },
+    {
+      "mcu_observed_ms": 13639,
+      "relative_mcu_seconds": 5.283,
+      "wall_seconds": 5.7006745830000005,
+      "text": "start"
+    },
+    {
+      "mcu_observed_ms": 14239,
+      "relative_mcu_seconds": 5.883,
+      "wall_seconds": 6.301613125,
+      "text": "abort"
+    },
+    {
+      "mcu_observed_ms": 16039,
+      "relative_mcu_seconds": 7.683,
+      "wall_seconds": 8.099295332999999,
+      "text": "recover"
+    },
+    {
+      "mcu_observed_ms": 17439,
+      "relative_mcu_seconds": 9.083,
+      "wall_seconds": 9.500074083,
+      "text": "export"
+    },
+    {
+      "mcu_observed_ms": 19439,
+      "relative_mcu_seconds": 11.083,
+      "wall_seconds": 11.496575208,
+      "text": "reset"
+    },
+    {
+      "mcu_observed_ms": 3242,
+      "relative_mcu_seconds": 14.085,
+      "wall_seconds": 14.770088416999998,
+      "text": "export"
+    }
+  ],
+  "remaining": [],
+  "schedule_sha256": "48c861718dc89e243cac817d5f598db132e434acc0be017f47be2e32ec4899f1",
+  "log_sha256": "1e297a86f33ccc66a47935a534bb75cfa711b81a317970878d9fa9ce699022a6",
+  "timing_scope": "Schedule clock is observed MCU t_ms; host time only records test transport duration"
+}

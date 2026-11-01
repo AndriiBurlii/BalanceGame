@@ -1,0 +1,24 @@
+{
+  "vcd_sha256": "a3f479b53de8447da20171f05959138a515cc5463d5b3bc4758e80f007fa22e7",
+  "vcd_duration_s": 3796.573754375,
+  "uart_lines": 20139,
+  "timestamps": 19105,
+  "first_ms": 239,
+  "last_ms": 3796439,
+  "regressions": 0,
+  "boot": [
+    {
+      "time_ns": 243440525,
+      "text": "BalanceGame build=8c18e6c37d99 state=uncalibrated storage=SPI_NOR ready=1 restored=0 t_ms=239 t_us=239196"
+    }
+  ],
+  "s2_start_ms": 129639,
+  "s2_end_ms": 3763639,
+  "s2_decoded_first_ms": 129639,
+  "s2_decoded_last_ms": 3763639,
+  "s2_decoded_interval_ms": 3634000,
+  "s2_decoded_max_gap_ms": 203,
+  "imu_pulses": 189820,
+  "adc_pulses": 75929,
+  "complete_coverage": true
+}

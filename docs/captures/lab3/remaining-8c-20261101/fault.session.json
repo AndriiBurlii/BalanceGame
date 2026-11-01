@@ -1,0 +1,101 @@
+{
+  "started_at": "2026-11-01T11:47:03.425532+02:00",
+  "ended_at": "2026-11-01T11:47:37.130527+02:00",
+  "port": 4504,
+  "wall_seconds": 33.704037625,
+  "mcu_start_ms": 150639,
+  "mcu_end_ms": 178639,
+  "reset_count": 0,
+  "reset_pending": false,
+  "end_reason": "schedule_complete",
+  "sent": [
+    {
+      "mcu_observed_ms": 151239,
+      "relative_mcu_seconds": 0.6,
+      "wall_seconds": 1.000370375,
+      "text": "rig off"
+    },
+    {
+      "mcu_observed_ms": 151439,
+      "relative_mcu_seconds": 0.8,
+      "wall_seconds": 1.200418417,
+      "text": "load 20"
+    },
+    {
+      "mcu_observed_ms": 151639,
+      "relative_mcu_seconds": 1.0,
+      "wall_seconds": 1.399060083,
+      "text": "quiet off"
+    },
+    {
+      "mcu_observed_ms": 151639,
+      "relative_mcu_seconds": 1.0,
+      "wall_seconds": 1.408134458,
+      "text": "calibrate"
+    },
+    {
+      "mcu_observed_ms": 153639,
+      "relative_mcu_seconds": 3.0,
+      "wall_seconds": 3.400325292,
+      "text": "start"
+    },
+    {
+      "mcu_observed_ms": 156639,
+      "relative_mcu_seconds": 6.0,
+      "wall_seconds": 6.399572417,
+      "text": "imuaddr 0x69"
+    },
+    {
+      "mcu_observed_ms": 159639,
+      "relative_mcu_seconds": 9.0,
+      "wall_seconds": 9.400302208,
+      "text": "stats"
+    },
+    {
+      "mcu_observed_ms": 162639,
+      "relative_mcu_seconds": 12.0,
+      "wall_seconds": 12.401517125,
+      "text": "imuaddr 0x68"
+    },
+    {
+      "mcu_observed_ms": 163639,
+      "relative_mcu_seconds": 13.0,
+      "wall_seconds": 13.400908042000001,
+      "text": "start"
+    },
+    {
+      "mcu_observed_ms": 164639,
+      "relative_mcu_seconds": 14.0,
+      "wall_seconds": 14.406488958,
+      "text": "calibrate"
+    },
+    {
+      "mcu_observed_ms": 166639,
+      "relative_mcu_seconds": 16.0,
+      "wall_seconds": 16.401850375,
+      "text": "start"
+    },
+    {
+      "mcu_observed_ms": 168639,
+      "relative_mcu_seconds": 18.0,
+      "wall_seconds": 18.3996015,
+      "text": "abort"
+    },
+    {
+      "mcu_observed_ms": 170639,
+      "relative_mcu_seconds": 20.0,
+      "wall_seconds": 20.400654625,
+      "text": "stats"
+    },
+    {
+      "mcu_observed_ms": 174639,
+      "relative_mcu_seconds": 24.0,
+      "wall_seconds": 24.400184375,
+      "text": "export"
+    }
+  ],
+  "remaining": [],
+  "schedule_sha256": "91d475a3ba8cd3621c1d3c9f4ad13b975b83eecca7b4bfbe8b0ea87843f7fc30",
+  "log_sha256": "2117c1d0d15297e0a6535de5039a097aa1b058185f714630b990e863125ce6ef",
+  "timing_scope": "Schedule clock is observed MCU t_ms; host time only records test transport duration"
+}

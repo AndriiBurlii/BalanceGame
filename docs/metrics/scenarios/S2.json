@@ -1,0 +1,1050 @@
+[
+  {
+    "after_seconds": 0.5,
+    "text": "rig off"
+  },
+  {
+    "after_seconds": 0.7,
+    "text": "load 20"
+  },
+  {
+    "after_seconds": 0.9,
+    "text": "quiet off"
+  },
+  {
+    "after_seconds": 1,
+    "text": "calibrate"
+  },
+  {
+    "after_seconds": 3,
+    "text": "stats reset"
+  },
+  {
+    "after_seconds": 5,
+    "text": "start"
+  },
+  {
+    "after_seconds": 29,
+    "text": "status"
+  },
+  {
+    "after_seconds": 30,
+    "text": "export"
+  },
+  {
+    "after_seconds": 35,
+    "text": "start"
+  },
+  {
+    "after_seconds": 59,
+    "text": "status"
+  },
+  {
+    "after_seconds": 65,
+    "text": "start"
+  },
+  {
+    "after_seconds": 89,
+    "text": "status"
+  },
+  {
+    "after_seconds": 95,
+    "text": "start"
+  },
+  {
+    "after_seconds": 119,
+    "text": "status"
+  },
+  {
+    "after_seconds": 125,
+    "text": "start"
+  },
+  {
+    "after_seconds": 149,
+    "text": "status"
+  },
+  {
+    "after_seconds": 155,
+    "text": "start"
+  },
+  {
+    "after_seconds": 179,
+    "text": "status"
+  },
+  {
+    "after_seconds": 185,
+    "text": "start"
+  },
+  {
+    "after_seconds": 209,
+    "text": "status"
+  },
+  {
+    "after_seconds": 215,
+    "text": "start"
+  },
+  {
+    "after_seconds": 239,
+    "text": "status"
+  },
+  {
+    "after_seconds": 245,
+    "text": "start"
+  },
+  {
+    "after_seconds": 269,
+    "text": "status"
+  },
+  {
+    "after_seconds": 275,
+    "text": "start"
+  },
+  {
+    "after_seconds": 299,
+    "text": "status"
+  },
+  {
+    "after_seconds": 305,
+    "text": "start"
+  },
+  {
+    "after_seconds": 329,
+    "text": "status"
+  },
+  {
+    "after_seconds": 330,
+    "text": "export"
+  },
+  {
+    "after_seconds": 335,
+    "text": "start"
+  },
+  {
+    "after_seconds": 359,
+    "text": "status"
+  },
+  {
+    "after_seconds": 365,
+    "text": "start"
+  },
+  {
+    "after_seconds": 389,
+    "text": "status"
+  },
+  {
+    "after_seconds": 395,
+    "text": "start"
+  },
+  {
+    "after_seconds": 419,
+    "text": "status"
+  },
+  {
+    "after_seconds": 425,
+    "text": "start"
+  },
+  {
+    "after_seconds": 449,
+    "text": "status"
+  },
+  {
+    "after_seconds": 455,
+    "text": "start"
+  },
+  {
+    "after_seconds": 479,
+    "text": "status"
+  },
+  {
+    "after_seconds": 485,
+    "text": "start"
+  },
+  {
+    "after_seconds": 509,
+    "text": "status"
+  },
+  {
+    "after_seconds": 515,
+    "text": "start"
+  },
+  {
+    "after_seconds": 539,
+    "text": "status"
+  },
+  {
+    "after_seconds": 545,
+    "text": "start"
+  },
+  {
+    "after_seconds": 569,
+    "text": "status"
+  },
+  {
+    "after_seconds": 575,
+    "text": "start"
+  },
+  {
+    "after_seconds": 599,
+    "text": "status"
+  },
+  {
+    "after_seconds": 605,
+    "text": "start"
+  },
+  {
+    "after_seconds": 629,
+    "text": "status"
+  },
+  {
+    "after_seconds": 630,
+    "text": "export"
+  },
+  {
+    "after_seconds": 635,
+    "text": "start"
+  },
+  {
+    "after_seconds": 659,
+    "text": "status"
+  },
+  {
+    "after_seconds": 665,
+    "text": "start"
+  },
+  {
+    "after_seconds": 689,
+    "text": "status"
+  },
+  {
+    "after_seconds": 695,
+    "text": "start"
+  },
+  {
+    "after_seconds": 719,
+    "text": "status"
+  },
+  {
+    "after_seconds": 725,
+    "text": "start"
+  },
+  {
+    "after_seconds": 749,
+    "text": "status"
+  },
+  {
+    "after_seconds": 755,
+    "text": "start"
+  },
+  {
+    "after_seconds": 779,
+    "text": "status"
+  },
+  {
+    "after_seconds": 785,
+    "text": "start"
+  },
+  {
+    "after_seconds": 809,
+    "text": "status"
+  },
+  {
+    "after_seconds": 815,
+    "text": "start"
+  },
+  {
+    "after_seconds": 839,
+    "text": "status"
+  },
+  {
+    "after_seconds": 845,
+    "text": "start"
+  },
+  {
+    "after_seconds": 869,
+    "text": "status"
+  },
+  {
+    "after_seconds": 875,
+    "text": "start"
+  },
+  {
+    "after_seconds": 899,
+    "text": "status"
+  },
+  {
+    "after_seconds": 905,
+    "text": "start"
+  },
+  {
+    "after_seconds": 929,
+    "text": "status"
+  },
+  {
+    "after_seconds": 930,
+    "text": "export"
+  },
+  {
+    "after_seconds": 935,
+    "text": "start"
+  },
+  {
+    "after_seconds": 959,
+    "text": "status"
+  },
+  {
+    "after_seconds": 965,
+    "text": "start"
+  },
+  {
+    "after_seconds": 989,
+    "text": "status"
+  },
+  {
+    "after_seconds": 995,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1019,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1025,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1049,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1055,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1079,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1085,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1109,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1115,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1139,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1145,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1169,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1175,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1199,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1205,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1229,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1230,
+    "text": "export"
+  },
+  {
+    "after_seconds": 1235,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1259,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1265,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1289,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1295,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1319,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1325,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1349,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1355,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1379,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1385,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1409,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1415,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1439,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1445,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1469,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1475,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1499,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1505,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1529,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1530,
+    "text": "export"
+  },
+  {
+    "after_seconds": 1535,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1559,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1565,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1589,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1595,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1619,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1625,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1649,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1655,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1679,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1685,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1709,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1715,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1739,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1745,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1769,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1775,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1799,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1805,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1829,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1830,
+    "text": "export"
+  },
+  {
+    "after_seconds": 1835,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1859,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1865,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1889,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1895,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1919,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1925,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1949,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1955,
+    "text": "start"
+  },
+  {
+    "after_seconds": 1979,
+    "text": "status"
+  },
+  {
+    "after_seconds": 1985,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2009,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2015,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2039,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2045,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2069,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2075,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2099,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2105,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2129,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2130,
+    "text": "export"
+  },
+  {
+    "after_seconds": 2135,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2159,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2165,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2189,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2195,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2219,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2225,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2249,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2255,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2279,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2285,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2309,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2315,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2339,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2345,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2369,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2375,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2399,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2405,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2429,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2430,
+    "text": "export"
+  },
+  {
+    "after_seconds": 2435,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2459,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2465,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2489,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2495,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2519,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2525,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2549,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2555,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2579,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2585,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2609,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2615,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2639,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2645,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2669,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2675,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2699,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2705,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2729,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2730,
+    "text": "export"
+  },
+  {
+    "after_seconds": 2735,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2759,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2765,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2789,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2795,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2819,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2825,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2849,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2855,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2879,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2885,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2909,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2915,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2939,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2945,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2969,
+    "text": "status"
+  },
+  {
+    "after_seconds": 2975,
+    "text": "start"
+  },
+  {
+    "after_seconds": 2999,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3005,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3029,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3030,
+    "text": "export"
+  },
+  {
+    "after_seconds": 3035,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3059,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3065,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3089,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3095,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3119,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3125,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3149,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3155,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3179,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3185,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3209,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3215,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3239,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3245,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3269,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3275,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3299,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3305,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3329,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3330,
+    "text": "export"
+  },
+  {
+    "after_seconds": 3335,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3359,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3365,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3389,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3395,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3419,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3425,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3449,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3455,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3479,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3485,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3509,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3515,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3539,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3545,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3569,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3575,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3599,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3605,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3610,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 3614,
+    "text": "export"
+  },
+  {
+    "after_seconds": 3629,
+    "text": "status"
+  },
+  {
+    "after_seconds": 3630,
+    "text": "export"
+  }
+]

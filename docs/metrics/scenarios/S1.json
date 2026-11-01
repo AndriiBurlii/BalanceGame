@@ -1,0 +1,26 @@
+[
+  {
+    "after_seconds": 0.5,
+    "text": "rig off"
+  },
+  {
+    "after_seconds": 0.7,
+    "text": "load 20"
+  },
+  {
+    "after_seconds": 0.9,
+    "text": "quiet off"
+  },
+  {
+    "after_seconds": 1.5,
+    "text": "stats reset"
+  },
+  {
+    "after_seconds": 92,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 96,
+    "text": "status"
+  }
+]
