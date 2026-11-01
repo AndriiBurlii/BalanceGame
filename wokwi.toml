@@ -4,3 +4,11 @@ firmware = 'firmware/build/firmware.hex'
 elf = 'firmware/build/firmware.elf'
 vcdFile = 'wokwi.vcd'
 rfc2217ServerPort = 4504
+
+[[chip]]
+name = 'bg-nor'
+binary = 'sim/bg-nor.chip.wasm'
+
+[[chip]]
+name = 'bg-buttons'
+binary = 'sim/bg-buttons.chip.wasm'

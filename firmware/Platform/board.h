@@ -1,6 +1,7 @@
 #ifndef PROJECT_BOARD_H
 #define PROJECT_BOARD_H
 #include "mpu6050.h"
+#include "score_store.h"
 #include <stdbool.h>
 #include <stdint.h>
 void board_init(void);
@@ -15,4 +16,18 @@ int board_get_char(void);
 bool board_rx_overflow(void);
 int board_put_char(int value);
 bool board_tx_overflow(void);
+void board_lab3_init(void);
+uint32_t board_micros(void);
+uint32_t board_rx_time(void);
+uint32_t board_button_time(void);
+uint32_t board_rx_losses(void);
+void board_probe(unsigned channel, bool on);
+ScoreMedia board_score_media(void);
+uint32_t board_nor_trace(void);
+void board_flash_power(bool on);
+void board_fixture(bool on);
+void board_reboot(void);
+void board_stack_paint(void);
+unsigned board_stack_used(void);
+unsigned board_heap_peak(void);
 #endif

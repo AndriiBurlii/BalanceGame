@@ -43,7 +43,7 @@
       "top": -100,
       "left": 520,
       "attrs": {
-        "channelNames": "SCL,SDA,UART_TX,BUTTON,ADC_MARK,HOLD_LED,UART_RX,IMU_MARK",
+        "channelNames": "STORE,NOR_BUSY,UART_TX,BUTTON,ADC_MARK,RESPONSE,UART_RX,IMU_MARK",
         "bufferSize": "4000000",
         "triggerMode": "off"
       }
@@ -59,6 +59,20 @@
       }
     },
     {
+      "type": "chip-bg-nor",
+      "id": "scores",
+      "top": 290,
+      "left": 300,
+      "attrs": {}
+    },
+    {
+      "type": "chip-bg-buttons",
+      "id": "fixture",
+      "top": 190,
+      "left": 510,
+      "attrs": {}
+    },
+    {
       "type": "wokwi-potentiometer",
       "id": "difficulty",
       "top": 50,
@@ -69,6 +83,66 @@
     }
   ],
   "connections": [
+    [
+      "nucleo:PB3",
+      "scores:SCK",
+      "purple",
+      []
+    ],
+    [
+      "nucleo:PB4",
+      "scores:MISO",
+      "blue",
+      []
+    ],
+    [
+      "nucleo:PB5",
+      "scores:MOSI",
+      "green",
+      []
+    ],
+    [
+      "nucleo:PA8",
+      "scores:CS",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:PA7",
+      "scores:PWR",
+      "red",
+      []
+    ],
+    [
+      "nucleo:3V3.1",
+      "scores:VCC",
+      "red",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "scores:GND",
+      "black",
+      []
+    ],
+    [
+      "nucleo:PA9",
+      "fixture:GATE",
+      "gray",
+      []
+    ],
+    [
+      "fixture:BUTTON",
+      "nucleo:PA1",
+      "orange",
+      []
+    ],
+    [
+      "nucleo:GND.1",
+      "fixture:GND",
+      "black",
+      []
+    ],
     [
       "$serialMonitor:TX",
       "nucleo:PA3",
@@ -136,13 +210,13 @@
       []
     ],
     [
-      "nucleo:PB8",
+      "nucleo:PB1",
       "logic:D0",
       "green",
       []
     ],
     [
-      "nucleo:PB9",
+      "scores:BUSY",
       "logic:D1",
       "green",
       []
@@ -166,7 +240,7 @@
       []
     ],
     [
-      "nucleo:PA5",
+      "nucleo:PA6",
       "logic:D5",
       "green",
       []

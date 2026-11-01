@@ -18,11 +18,11 @@ gcov = os.environ.get('GCOV', 'gcov')
 flags = ['-std=c11', '-O0', '-g', '-Wall', '-Wextra', '-Werror']
 includes = [f'-I{root / part}' for part in ['firmware/Devices', 'firmware/App', 'firmware/Platform']]
 portable = ['firmware/Devices/mpu6050.c', 'firmware/App/game.c', 'firmware/App/pose.c',
-            'firmware/App/history.c', 'firmware/App/button.c']
-suites = ['test_game', 'test_pose', 'test_driver', 'test_runtime']
+            'firmware/App/history.c', 'firmware/App/button.c', 'firmware/App/score_store.c']
+suites = ['test_game', 'test_pose', 'test_driver', 'test_runtime', 'test_store']
 objects = []
 instrumented = []
-for relative in portable + ['firmware/Platform/runtime.c']:
+for relative in portable + ['firmware/Platform/runtime.c', 'firmware/Platform/perf.c']:
     source = root / relative
     target = output / (source.stem + '.o')
     coverage = ['--coverage'] if relative in portable else []

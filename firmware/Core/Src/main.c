@@ -78,6 +78,7 @@ int __io_putchar(int ch)
   */
 int main(void)
 {
+  board_stack_paint();
   /* USER CODE BEGIN 1 */
 
   /* USER CODE END 1 */
