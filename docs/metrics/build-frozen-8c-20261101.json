@@ -7,5 +7,11 @@
   "original_and_independent_hex_sha256": "ed686d6ea84470de4c9458a4918d6ecea72a5bc42eab700674446575721bd947",
   "original_and_independent_bin_sha256": "b052cfb6cbfedf9869b00f4dd1da3b06c294fec0d2e9873b9102ac2f42baa06c",
   "host_tests": "make test sanitize PASS; host only",
-  "interpretation": "independent build matches measured ELF/HEX/BIN; build success is not MCU behavior evidence"
+  "interpretation": "independent build matches measured ELF/HEX/BIN; build success is not MCU behavior evidence",
+  "independent_chip_build": {
+    "method": "make -C sim in isolated copy using balancegame-lab3-chip-tools:local",
+    "bg-nor.chip.wasm": "4852bc303279f81f6aaeb79f8ae19ac76a0ed1e06a5cd9e1eb452870dd31a6be",
+    "bg-buttons.chip.wasm": "064e4587d611fe7e544671942cade1ebc57b808721e5155cfcd7741cb4a60e45",
+    "result": "both generated SHA256 match measured models"
+  }
 }
