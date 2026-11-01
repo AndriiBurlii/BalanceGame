@@ -1,0 +1,82 @@
+[
+  {
+    "after_seconds": 0.5,
+    "text": "rig off"
+  },
+  {
+    "after_seconds": 0.7,
+    "text": "load 20"
+  },
+  {
+    "after_seconds": 0.9,
+    "text": "quiet off"
+  },
+  {
+    "after_seconds": 1,
+    "text": "calibrate"
+  },
+  {
+    "after_seconds": 3,
+    "text": "load 20"
+  },
+  {
+    "after_seconds": 3.5,
+    "text": "stats reset"
+  },
+  {
+    "after_seconds": 24,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 28,
+    "text": "load 10"
+  },
+  {
+    "after_seconds": 28.5,
+    "text": "stats reset"
+  },
+  {
+    "after_seconds": 49,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 53,
+    "text": "load 5"
+  },
+  {
+    "after_seconds": 53.5,
+    "text": "stats reset"
+  },
+  {
+    "after_seconds": 74,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 78,
+    "text": "load 2"
+  },
+  {
+    "after_seconds": 78.5,
+    "text": "stats reset"
+  },
+  {
+    "after_seconds": 99,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 103,
+    "text": "load 1"
+  },
+  {
+    "after_seconds": 103.5,
+    "text": "stats reset"
+  },
+  {
+    "after_seconds": 124,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 129,
+    "text": "load 20"
+  }
+]

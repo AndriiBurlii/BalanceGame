@@ -1,0 +1,10 @@
+{
+  "gpio_intervals_n": 180403,
+  "min_us": 8638.65,
+  "median_us": 19994.6,
+  "max_us": 33633.3,
+  "over_40000_us": 0,
+  "firmware_imu_jitter_max_us": 70043,
+  "firmware_reported_imu_max_period_us": 90043,
+  "interpretation": "GPIO period and firmware period use different marker positions, so allow task duration; a 70 ms reported jitter needs comparison to captured maximum, not treated as pass automatically."
+}

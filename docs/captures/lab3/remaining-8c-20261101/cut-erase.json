@@ -1,0 +1,42 @@
+[
+  {
+    "after_seconds": 0.5,
+    "text": "rig off"
+  },
+  {
+    "after_seconds": 0.7,
+    "text": "load 20"
+  },
+  {
+    "after_seconds": 1,
+    "text": "calibrate"
+  },
+  {
+    "after_seconds": 3,
+    "text": "cut erase"
+  },
+  {
+    "after_seconds": 3.2,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3.7,
+    "text": "abort"
+  },
+  {
+    "after_seconds": 5.5,
+    "text": "recover"
+  },
+  {
+    "after_seconds": 7,
+    "text": "export"
+  },
+  {
+    "after_seconds": 9,
+    "text": "reset"
+  },
+  {
+    "after_seconds": 12,
+    "text": "export"
+  }
+]

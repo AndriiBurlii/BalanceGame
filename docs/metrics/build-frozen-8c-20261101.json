@@ -1,0 +1,11 @@
+{
+  "source_id": "8c18e6c37d99",
+  "verified_at": "2026-11-01T12:01:20.858223+02:00",
+  "environment": "Docker Linux aarch64; image balancegame-build:local; ARM GCC 10.3.1",
+  "original_elf_sha256": "97fd48b7c59fbe65eb6ebf6388b03f0680c087b05a4b8a4961a1118a3cc6266a",
+  "independent_build_elf_sha256": "97fd48b7c59fbe65eb6ebf6388b03f0680c087b05a4b8a4961a1118a3cc6266a",
+  "original_and_independent_hex_sha256": "ed686d6ea84470de4c9458a4918d6ecea72a5bc42eab700674446575721bd947",
+  "original_and_independent_bin_sha256": "b052cfb6cbfedf9869b00f4dd1da3b06c294fec0d2e9873b9102ac2f42baa06c",
+  "host_tests": "make test sanitize PASS; host only",
+  "interpretation": "independent build matches measured ELF/HEX/BIN; build success is not MCU behavior evidence"
+}

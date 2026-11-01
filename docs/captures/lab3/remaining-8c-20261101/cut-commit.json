@@ -1,0 +1,50 @@
+[
+  {
+    "after_seconds": 0.5,
+    "text": "rig off"
+  },
+  {
+    "after_seconds": 0.7,
+    "text": "load 20"
+  },
+  {
+    "after_seconds": 1,
+    "text": "calibrate"
+  },
+  {
+    "after_seconds": 3,
+    "text": "start"
+  },
+  {
+    "after_seconds": 3.5,
+    "text": "abort"
+  },
+  {
+    "after_seconds": 5,
+    "text": "cut commit"
+  },
+  {
+    "after_seconds": 5.2,
+    "text": "start"
+  },
+  {
+    "after_seconds": 5.7,
+    "text": "abort"
+  },
+  {
+    "after_seconds": 7.5,
+    "text": "recover"
+  },
+  {
+    "after_seconds": 9,
+    "text": "export"
+  },
+  {
+    "after_seconds": 11,
+    "text": "reset"
+  },
+  {
+    "after_seconds": 14,
+    "text": "export"
+  }
+]

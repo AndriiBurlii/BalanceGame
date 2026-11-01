@@ -1,0 +1,53 @@
+{
+  "started_at": "2026-10-30T09:05:30.270298+02:00",
+  "ended_at": "2026-10-30T09:07:11.088105+02:00",
+  "port": 4504,
+  "wall_seconds": 100.81686537499999,
+  "mcu_start_ms": 12218,
+  "mcu_end_ms": 112239,
+  "reset_count": 0,
+  "reset_pending": false,
+  "end_reason": "schedule_complete",
+  "sent": [
+    {
+      "mcu_observed_ms": 12841,
+      "relative_mcu_seconds": 0.623,
+      "wall_seconds": 1.059426833,
+      "text": "rig off"
+    },
+    {
+      "mcu_observed_ms": 13039,
+      "relative_mcu_seconds": 0.821,
+      "wall_seconds": 1.258236292,
+      "text": "load 20"
+    },
+    {
+      "mcu_observed_ms": 13239,
+      "relative_mcu_seconds": 1.021,
+      "wall_seconds": 1.460634167,
+      "text": "quiet off"
+    },
+    {
+      "mcu_observed_ms": 13839,
+      "relative_mcu_seconds": 1.621,
+      "wall_seconds": 2.057838625,
+      "text": "stats reset"
+    },
+    {
+      "mcu_observed_ms": 104239,
+      "relative_mcu_seconds": 92.021,
+      "wall_seconds": 92.514776208,
+      "text": "stats"
+    },
+    {
+      "mcu_observed_ms": 108239,
+      "relative_mcu_seconds": 96.021,
+      "wall_seconds": 96.515851167,
+      "text": "status"
+    }
+  ],
+  "remaining": [],
+  "schedule_sha256": "820d3800217acc97adea5d7dae098118b4960cac64f196310cbfafe0c0d29339",
+  "log_sha256": "bf282386d4d9fde8ee7ae5e6e9e61906d77240730737b751a2b5ce1c6776e88a",
+  "timing_scope": "Schedule clock is observed MCU t_ms; host time only records test transport duration"
+}

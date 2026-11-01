@@ -1,0 +1,77 @@
+{
+  "started_at": "2026-11-01T11:50:27.979172+02:00",
+  "ended_at": "2026-11-01T11:50:49.933936+02:00",
+  "port": 4504,
+  "wall_seconds": 21.954815791,
+  "mcu_start_ms": 7239,
+  "mcu_end_ms": 7239,
+  "reset_count": 1,
+  "reset_pending": false,
+  "end_reason": "schedule_complete",
+  "sent": [
+    {
+      "mcu_observed_ms": 7841,
+      "relative_mcu_seconds": 0.602,
+      "wall_seconds": 0.987911833,
+      "text": "rig off"
+    },
+    {
+      "mcu_observed_ms": 8039,
+      "relative_mcu_seconds": 0.8,
+      "wall_seconds": 1.1840923749999999,
+      "text": "load 20"
+    },
+    {
+      "mcu_observed_ms": 8239,
+      "relative_mcu_seconds": 1.0,
+      "wall_seconds": 1.3854787499999999,
+      "text": "calibrate"
+    },
+    {
+      "mcu_observed_ms": 10239,
+      "relative_mcu_seconds": 3.0,
+      "wall_seconds": 3.3838746250000002,
+      "text": "cut erase"
+    },
+    {
+      "mcu_observed_ms": 10439,
+      "relative_mcu_seconds": 3.2,
+      "wall_seconds": 3.585383791,
+      "text": "start"
+    },
+    {
+      "mcu_observed_ms": 11039,
+      "relative_mcu_seconds": 3.8,
+      "wall_seconds": 4.184337208,
+      "text": "abort"
+    },
+    {
+      "mcu_observed_ms": 12839,
+      "relative_mcu_seconds": 5.6,
+      "wall_seconds": 5.984697790999999,
+      "text": "recover"
+    },
+    {
+      "mcu_observed_ms": 14239,
+      "relative_mcu_seconds": 7.0,
+      "wall_seconds": 7.383186374999999,
+      "text": "export"
+    },
+    {
+      "mcu_observed_ms": 16239,
+      "relative_mcu_seconds": 9.0,
+      "wall_seconds": 9.384110458,
+      "text": "reset"
+    },
+    {
+      "mcu_observed_ms": 3241,
+      "relative_mcu_seconds": 12.002,
+      "wall_seconds": 12.655973000000001,
+      "text": "export"
+    }
+  ],
+  "remaining": [],
+  "schedule_sha256": "7acaf5af1cc5baa1afaa3108bbc1954461b619a17415352ba50b511d818f19e5",
+  "log_sha256": "4198c6162535e9c1257d3be0a7f47ae18513d4fdecc885f7ce3be3df30c3fd11",
+  "timing_scope": "Schedule clock is observed MCU t_ms; host time only records test transport duration"
+}
