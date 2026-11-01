@@ -37,6 +37,9 @@ BUILD_DIR = build
 # C sources
 C_SOURCES =  \
 Devices/mpu6050.c \
+App/score_store.c \
+Platform/perf.c \
+Platform/board_lab3.c \
 Platform/board.c \
 Platform/runtime.c \
 App/game.c \
@@ -117,7 +120,6 @@ C_DEFS =  \
 -DUSE_HAL_DRIVER \
 -DSTM32C031xx
 BUILD_ID ?= $(shell python3 ../tools/source_id.py)
-C_DEFS += -DBUILD_ID=\"$(BUILD_ID)\"
 
 
 # AS includes
@@ -138,7 +140,7 @@ C_INCLUDES =  \
 # compile gcc flags
 ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -Wextra -fdata-sections -ffunction-sections
 
-CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -Wextra -fdata-sections -ffunction-sections -fstack-usage
+CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -Wextra -fdata-sections -ffunction-sections -fstack-usage -flto
 
 ifeq ($(DEBUG), 1)
 CFLAGS += -g -gdwarf-2
@@ -158,10 +160,20 @@ LDSCRIPT = STM32C031C6Tx_FLASH.ld
 # libraries
 LIBS = -lc -lm -lnosys 
 LIBDIR = 
-LDFLAGS = $(MCU) -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections -Wl,--print-memory-usage
+LDFLAGS = $(MCU) -flto -fstack-usage -save-temps=obj -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections -Wl,--print-memory-usage
 
 # default action: build all
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
+
+.PHONY: FORCE
+FORCE:
+$(BUILD_DIR)/build_id.h: FORCE | $(BUILD_DIR)
+	@printf '#define BUILD_ID "$(BUILD_ID)"\n' > $@.tmp
+	@cmp -s $@.tmp $@ || cp $@.tmp $@
+	@rm $@.tmp
+
+$(BUILD_DIR)/runtime.o: $(BUILD_DIR)/build_id.h
+$(BUILD_DIR)/runtime.o: CFLAGS += -include $(BUILD_DIR)/build_id.h
 
 
 #######################################

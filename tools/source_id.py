@@ -7,7 +7,8 @@ root = Path(__file__).resolve().parents[1]
 def firmware_files():
     paths = [p for p in (root / 'firmware').rglob('*') if p.is_file()
              and 'build' not in p.relative_to(root / 'firmware').parts]
-    return sorted(paths + [root / 'diagram.json', Path(__file__).resolve()])
+    simulation = [p for p in (root / 'sim').glob('*') if p.is_file()]
+    return sorted(paths + simulation + [root / 'diagram.json', root / 'wokwi.toml', Path(__file__).resolve()])
 
 def source_id():
     digest = hashlib.sha256()

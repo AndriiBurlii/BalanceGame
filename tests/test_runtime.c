@@ -1,17 +1,33 @@
 #include "runtime.h"
 #include "board.h"
+#include "perf.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
 static uint32_t clock_ms;
 static uint16_t pot=2048;
+static unsigned read_cost_ms;
+static bool media_missing;
 static bool pressed,led,adc_works=true,rx_overflow,tx_overflow;
 static unsigned tx_space=2047,reads;
 static BusResult bus_failure;
 static char rx[8192],output[400000];
 static size_t rx_head,rx_tail,output_len;
+static uint8_t persistent[12288];
+static uint32_t media_ready;
+static bool read_media(void *c,uint32_t a,uint8_t *p,size_t n){
+    (void)c;assert(a+n<=sizeof(persistent));memcpy(p,persistent+a,n);return true;
+}
+static bool program_media(void *c,uint32_t a,const uint8_t *p,size_t n){
+    (void)c;assert(a+n<=sizeof(persistent));
+    for(size_t i=0;i<n;++i)persistent[a+i]&=p[i];
+    media_ready=clock_ms+3;return true;
+}
+static bool erase_media(void *c,uint32_t a){(void)c;assert(a+4096<=sizeof(persistent));memset(persistent+a,255,4096);media_ready=clock_ms+45;return true;}
+static bool status_media(void *c,uint8_t *p){(void)c;*p=(int32_t)(clock_ms-media_ready)<0?1:0;return true;}
 static BusResult read_bus(void *ctx,uint8_t address,uint8_t reg,uint8_t *data,size_t n) {
     (void)ctx; ++reads;
+    clock_ms+=read_cost_ms;
     if (bus_failure) return bus_failure;
     if (address!=0x68) return BUS_NACK;
     if(reg==0x75){assert(n==1);data[0]=0x68;}
@@ -22,6 +38,18 @@ static BusResult write_bus(void *c,uint8_t a,uint8_t r,const uint8_t *d,size_t n
     (void)c;(void)a;(void)r;(void)d;(void)n;return bus_failure;
 }
 void board_init(void) {}
+uint32_t board_micros(void){return clock_ms*1000u;}
+uint32_t board_rx_time(void){return board_micros();}
+uint32_t board_button_time(void){return board_micros()-30000u;}
+uint32_t board_rx_losses(void){return 0;}
+void board_probe(unsigned n,bool on){(void)n;(void)on;}
+ScoreMedia board_score_media(void){return media_missing?(ScoreMedia){0}:(ScoreMedia){0,read_media,program_media,erase_media,status_media};}
+uint32_t board_nor_trace(void){return 0;}
+void board_flash_power(bool on){(void)on;}
+void board_fixture(bool on){(void)on;}
+void board_reboot(void){}
+unsigned board_stack_used(void){return 0;}
+unsigned board_heap_peak(void){return 0;}
 SensorBus board_sensor_bus(void){return (SensorBus){0,read_bus,write_bus};}
 bool board_read_pot(uint16_t *value){*value=pot;return adc_works;}
 bool board_button(void){return pressed;}
@@ -35,7 +63,7 @@ bool board_tx_overflow(void){bool v=tx_overflow;tx_overflow=false;return v;}
 int board_put_char(int ch){
     assert(output_len+1<sizeof(output));output[output_len++]=(char)ch;output[output_len]=0;return ch;
 }
-static void queue_bytes(const char *s,size_t n){assert(rx_head+n<sizeof(rx));memcpy(rx+rx_head,s,n);rx_head+=n;}
+static void queue_bytes(const char *s,size_t n){if(rx_head==rx_tail)rx_head=rx_tail=0;assert(rx_head+n<sizeof(rx));memcpy(rx+rx_head,s,n);rx_head+=n;}
 static void send(const char *s){queue_bytes(s,strlen(s));runtime_poll();}
 static void advance(unsigned duration){for(unsigned i=0;i<duration;++i){++clock_ms;runtime_poll();}}
 static void calibrate(void){
@@ -45,7 +73,7 @@ static void calibrate(void){
 static void reset(void){
     clock_ms=0;rx_head=rx_tail=output_len=0;output[0]=0;
     pressed=led=rx_overflow=tx_overflow=false;adc_works=true;bus_failure=BUS_OK;
-    pot=2048;tx_space=2047;runtime_init();
+    pot=2048;tx_space=2047;read_cost_ms=0;media_missing=false;memset(persistent,255,sizeof(persistent));media_ready=0;runtime_init();
 }
 int main(void){
     reset();assert(strstr(output,"BalanceGame build="));
@@ -96,6 +124,29 @@ int main(void){
     send("calibrate\n");assert(runtime_game()->state==GAME_FAULT);
     bus_failure=BUS_OK;reset();
     assert(runtime_game()->state==GAME_UNCALIBRATED && runtime_game()->number==0);
+    calibrate();send("quiet on\nstart\n");advance(70);send("abort\n");advance(70);
+    runtime_init();assert(runtime_game()->number==1 && runtime_game()->state==GAME_UNCALIBRATED);
+    send("export\n");advance(5);assert(strstr(output,"score game=1 outcome=aborted"));
+    reset();calibrate();send("quiet on\n");
+    uint32_t hour_started=clock_ms;
+    uint32_t imu_before=perf_stats[PERF_IMU].count;
+    for(unsigned second=0;second<3600;++second){
+        if(second%30==0)send("start\n");
+        advance(1000);
+    }
+    assert(clock_ms-hour_started==3600000 && runtime_game()->number==120);
+    assert(perf_stats[PERF_IMU].count-imu_before==180000);
+    assert(runtime_game()->state==GAME_RESULT && runtime_game()->result.outcome==GAME_LOST);
+    runtime_init();assert(runtime_game()->number==120);
+    assert(strstr(output,"restored=32"));
+    puts("runtime host: accelerated 3600-second logical schedule, 180000 IMU releases, 120 persisted lost games, reboot restored last 32; not MCU time PASS");
+    reset();calibrate();send("quiet on\nload 1\nstats reset\n");read_cost_ms=3;advance(100);
+    assert(perf_stats[PERF_IMU].missed>0 && perf_stats[PERF_IMU].max>=3000);
+    printf("runtime host injected 3ms bus / 1ms release: imu n=%u max_us=%u missed=%u jitter_max_us=%d; not hardware timings PASS\n",
+        perf_stats[PERF_IMU].count,perf_stats[PERF_IMU].max,perf_stats[PERF_IMU].missed,perf_stats[PERF_IMU].jitter_max);
+    reset();media_missing=true;runtime_init();calibrate();send("start\n");
+    assert(runtime_game()->state==GAME_READY);
+    media_missing=false;send("recover\nstart\n");assert(runtime_game()->state==GAME_COUNTDOWN);
     puts("runtime: concurrent inputs, commands, bounded export, faults/retry, reset PASS");
     return 0;
 }
