@@ -41,6 +41,7 @@ App/score_store.c \
 Platform/perf.c \
 Platform/board_lab3.c \
 Platform/board.c \
+Platform/tx_stream.c \
 Platform/runtime.c \
 App/game.c \
 App/pose.c \

@@ -1,0 +1,28 @@
+{
+  "elf_sha256": "4bb2abefc34fb5890a118ee75c20dbf7a86778fa4826a08a38efafbfad292ba1",
+  "uart_start_ms": 9643,
+  "uart_end_ms": 3643643,
+  "uart_elapsed_ms": 3634000,
+  "uart_backward_jumps": 0,
+  "uart_max_gap_ms": 201,
+  "session_end_reason": "schedule_complete",
+  "session_reported_resets": 0,
+  "uart_results": 121,
+  "vcd_sha256": "147016c2f873c67663147a5db09c59a824b6558ed928bc59ef65e2f4fd48ae46",
+  "vcd_span_ms": 4075084.66495,
+  "vcd_time_regressions": 0,
+  "vcd_rises_by_signal": {
+    "STORE": 121,
+    "NOR_BUSY": 243,
+    "UART_TX": 7967816,
+    "BUTTON": 0,
+    "ADC_MARK": 81499,
+    "RESPONSE": 0,
+    "UART_RX": 5308,
+    "IMU_MARK": 203746
+  },
+  "vcd_imu_first_ms": 266.1203,
+  "vcd_imu_last_ms": 4075083.238275,
+  "vcd_imu_max_gap_ms": 26.90275,
+  "note": "VCD covers simulator start to stop, longer than UART collection. UART and VCD clocks are simulation-derived, not physical-hardware evidence."
+}

@@ -1,5 +1,6 @@
 #include "board.h"
 #include "main.h"
+#include "tx_stream.h"
 
 extern UART_HandleTypeDef huart2;
 static ADC_HandleTypeDef adc;
@@ -10,9 +11,8 @@ static volatile bool rx_overflow;
 static uint8_t rx_byte, rx_ring[256];
 static uint32_t rx_times[256], last_rx_time;
 static volatile uint32_t rx_losses;
-static volatile uint16_t tx_head, tx_tail;
-static volatile bool tx_busy, tx_overflow;
-static uint8_t tx_ring[2048];
+static TxStream tx_stream;
+
 static uint32_t bus_started;
 
 static void delay_us(uint32_t us) {
@@ -26,99 +26,107 @@ static void delay_us(uint32_t us) {
         previous = current;
     }
 }
-static BusResult wait_i2c(uint32_t flag) {
-    for (;;) {
-        uint32_t status = I2C1->ISR;
-        if (status & I2C_ISR_NACKF) return BUS_NACK;
-        if (status & (I2C_ISR_BERR | I2C_ISR_ARLO | I2C_ISR_OVR)) return BUS_ERROR;
-        if (status & flag) return BUS_OK;
-        if ((uint32_t)(HAL_GetTick() - bus_started) >= 10u) return BUS_TIMEOUT;
+/* The synchronous register exchange owns one deadline, including both STARTs.
+ * The peripheral model requires paced TX; RX is clocked by the peripheral. */
+typedef enum { TX_REGISTER, TX_DATA, TX_STOP, RX_BEGIN, RX_DATA, RX_STOP, BUS_DONE } BusPhase;
+static BusResult bus_transfer(void *context, uint8_t address, uint8_t reg,
+                              uint8_t *bytes, size_t count, int read) {
+    (void)context;
+    if (!bytes || !count || address > 127u || count > (read ? 255u : 254u)) return BUS_ERROR;
+    const uint32_t clear = I2C_ICR_STOPCF | I2C_ICR_NACKCF | I2C_ICR_BERRCF |
+                           I2C_ICR_ARLOCF | I2C_ICR_OVRCF;
+    bus_started = HAL_GetTick();
+    I2C1->ICR = clear;
+    I2C1->CR2 = ((uint32_t)address << 1) | ((uint32_t)(read ? 1u : count + 1u) << 16) |
+                I2C_CR2_AUTOEND | I2C_CR2_START;
+    delay_us(120);
+    BusPhase phase = TX_REGISTER;
+    BusResult result = BUS_OK;
+    size_t index = 0;
+    while (phase != BUS_DONE) {
+        uint32_t flags = I2C1->ISR;
+        if (flags & I2C_ISR_NACKF) { result = BUS_NACK; break; }
+        if (flags & (I2C_ISR_BERR | I2C_ISR_ARLO | I2C_ISR_OVR)) { result = BUS_ERROR; break; }
+        if ((uint32_t)(HAL_GetTick() - bus_started) >= 10u) { result = BUS_TIMEOUT; break; }
+        switch (phase) {
+        case TX_REGISTER:
+            if (flags & I2C_ISR_TXIS) {
+                I2C1->TXDR = reg; delay_us(120);
+                phase = read ? TX_STOP : TX_DATA;
+            }
+            break;
+        case TX_DATA:
+            if (flags & I2C_ISR_TXIS) {
+                I2C1->TXDR = bytes[index++]; delay_us(120);
+                if (index == count) phase = TX_STOP;
+            }
+            break;
+        case TX_STOP:
+            if (flags & I2C_ISR_STOPF) {
+                I2C1->ICR = clear; delay_us(120);
+                phase = read ? RX_BEGIN : BUS_DONE;
+            }
+            break;
+        case RX_BEGIN:
+            I2C1->CR2 = ((uint32_t)address << 1) | ((uint32_t)count << 16) |
+                        I2C_CR2_RD_WRN | I2C_CR2_AUTOEND | I2C_CR2_START;
+            index = 0; phase = RX_DATA;
+            break;
+        case RX_DATA:
+            if (flags & I2C_ISR_RXNE) {
+                bytes[index++] = (uint8_t)I2C1->RXDR;
+                if (index == count) phase = RX_STOP;
+            }
+            break;
+        case RX_STOP:
+            if (flags & I2C_ISR_STOPF) { delay_us(120); phase = BUS_DONE; }
+            break;
+        case BUS_DONE: break;
+        }
     }
-}
-static void clear_i2c(void) {
-    I2C1->ICR = I2C_ICR_STOPCF | I2C_ICR_NACKCF | I2C_ICR_BERRCF | I2C_ICR_ARLOCF | I2C_ICR_OVRCF;
-}
-static BusResult finish_i2c(BusResult result) {
     if (result != BUS_OK || (I2C1->ISR & I2C_ISR_BUSY)) {
         I2C1->CR2 |= I2C_CR2_STOP;
         I2C1->CR1 &= ~I2C_CR1_PE;
         I2C1->CR1 |= I2C_CR1_PE;
     }
-    clear_i2c();
+    I2C1->ICR = clear;
     I2C1->CR2 = 0;
     return result;
 }
-/* AUTOEND retains the MPU pointer across STOP. Whole CR2 writes avoid partial
- * model transactions; a TX settle interval is bounded by the same deadline. */
-static BusResult write_phase(uint8_t address, const uint8_t *data, size_t length) {
-    clear_i2c();
-    I2C1->CR2 = ((uint32_t)address << 1) | ((uint32_t)length << 16) | I2C_CR2_AUTOEND | I2C_CR2_START;
-    delay_us(120);
-    for (size_t index = 0; index < length; ++index) {
-        BusResult result = wait_i2c(I2C_ISR_TXIS);
-        if (result != BUS_OK) return result;
-        I2C1->TXDR = data[index];
-        delay_us(120);
-    }
-    BusResult result = wait_i2c(I2C_ISR_STOPF);
-    if (result == BUS_OK) { clear_i2c(); delay_us(120); }
-    return result;
-}
-static BusResult bus_read(void *context, uint8_t address, uint8_t reg, uint8_t *data, size_t length) {
-    (void)context;
-    if (!data || !length || length > 255 || address > 127) return BUS_ERROR;
-    bus_started = HAL_GetTick();
-    BusResult result = write_phase(address, &reg, 1);
-    if (result != BUS_OK) return finish_i2c(result);
-    I2C1->CR2 = ((uint32_t)address << 1) | ((uint32_t)length << 16) | I2C_CR2_RD_WRN | I2C_CR2_AUTOEND | I2C_CR2_START;
-    for (size_t index = 0; index < length; ++index) {
-        result = wait_i2c(I2C_ISR_RXNE);
-        if (result != BUS_OK) return finish_i2c(result);
-        data[index] = (uint8_t)I2C1->RXDR;
-    }
-    result = wait_i2c(I2C_ISR_STOPF);
-    if (result == BUS_OK) delay_us(120);
-    return finish_i2c(result);
-}
-static BusResult bus_write(void *context, uint8_t address, uint8_t reg, const uint8_t *data, size_t length) {
-    (void)context;
-    if (!data || !length || length > 254 || address > 127) return BUS_ERROR;
-    uint8_t bytes[255]; bytes[0] = reg;
-    for (size_t index = 0; index < length; ++index) bytes[index + 1] = data[index];
-    bus_started = HAL_GetTick();
-    return finish_i2c(write_phase(address, bytes, length + 1));
-}
-SensorBus board_sensor_bus(void) { return (SensorBus){NULL, bus_read, bus_write}; }
+SensorBus board_sensor_bus(void) { return (SensorBus){NULL, bus_transfer}; }
 
-static void transmit_next(void) {
-    if (tx_head == tx_tail) { tx_busy = false; return; }
-    tx_busy = HAL_UART_Transmit_IT(&huart2, &tx_ring[tx_tail], 1) == HAL_OK;
-    if (!tx_busy) tx_overflow = true;
+/* Called with interrupts masked (or from the UART ISR). A record is only
+ * visible after it has been fully copied into the stream. */
+static bool uart_begin(void *context, const uint8_t *data, size_t count) {
+    (void)context;
+    return HAL_UART_Transmit_IT(&huart2, (uint8_t *)data, (uint16_t)count) == HAL_OK;
 }
-int board_put_char(int value) {
+static void tx_schedule(void) { tx_stream_kick(&tx_stream, uart_begin, NULL); }
+
+bool board_tx_write(const uint8_t *bytes, size_t length) {
     uint32_t mask = __get_PRIMASK();
     __disable_irq();
-    uint16_t next = (uint16_t)((tx_head + 1u) & 2047u);
-    if (next == tx_tail) {
-        tx_overflow = true;
-        if (!mask) __enable_irq();
-        return -1;
-    }
-    tx_ring[tx_head] = (uint8_t)value; tx_head = next;
-    if (!tx_busy) transmit_next();
+    bool accepted = tx_stream_append(&tx_stream, bytes, length);
+    if (accepted) tx_schedule();
     if (!mask) __enable_irq();
-    return value;
+    return accepted;
 }
+/* Preserve the C library's legacy character hook, while application records
+ * use board_tx_write as one indivisible admission. */
+int board_put_char(int value) {
+    uint8_t byte = (uint8_t)value;
+    return board_tx_write(&byte, 1) ? value : -1;
+}
+void board_tx_service(void) {
+    uint32_t mask = __get_PRIMASK();
+    __disable_irq(); tx_schedule();
+    if (!mask) __enable_irq();
+}
+uint32_t board_tx_errors(void) { return tx_stream.start_errors; }
 void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart) {
     if (uart != &huart2) return;
-    tx_tail = (uint16_t)((tx_tail + 1u) & 2047u);
-    transmit_next();
-}
-bool board_tx_overflow(void) {
-    uint32_t mask = __get_PRIMASK();
-    __disable_irq(); bool value = tx_overflow; tx_overflow = false;
-    if (!mask) __enable_irq();
-    return value;
+    tx_stream_complete(&tx_stream);
+    tx_schedule();
 }
 void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart) {
     if (uart != &huart2) return;
@@ -146,7 +154,11 @@ bool board_rx_overflow(void) {
 bool board_button(void) { return HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_SET; }
 uint32_t board_millis(void) { return HAL_GetTick(); }
 unsigned board_tx_space(void) {
-    return (unsigned)((tx_tail - tx_head - 1u) & 2047u);
+    uint32_t mask = __get_PRIMASK();
+    __disable_irq();
+    unsigned available = (unsigned)tx_stream_space(&tx_stream);
+    if (!mask) __enable_irq();
+    return available;
 }
 void board_imu_marker(bool on) {
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, on ? GPIO_PIN_SET : GPIO_PIN_RESET);
