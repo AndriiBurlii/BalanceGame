@@ -8,9 +8,10 @@ static uint32_t clock_ms;
 static uint16_t pot=2048;
 static unsigned read_cost_ms;
 static bool media_missing;
-static bool pressed,led,adc_works=true,rx_overflow,tx_overflow;
+static bool pressed,led,adc_works=true,rx_overflow;
 static unsigned tx_space=2047,reads;
 static BusResult bus_failure;
+static uint8_t imu_registers[256];
 static char rx[8192],output[400000];
 static size_t rx_head,rx_tail,output_len;
 static uint8_t persistent[12288];
@@ -25,18 +26,18 @@ static bool program_media(void *c,uint32_t a,const uint8_t *p,size_t n){
 }
 static bool erase_media(void *c,uint32_t a){(void)c;assert(a+4096<=sizeof(persistent));memset(persistent+a,255,4096);media_ready=clock_ms+45;return true;}
 static bool status_media(void *c,uint8_t *p){(void)c;*p=(int32_t)(clock_ms-media_ready)<0?1:0;return true;}
-static BusResult read_bus(void *ctx,uint8_t address,uint8_t reg,uint8_t *data,size_t n) {
-    (void)ctx; ++reads;
-    clock_ms+=read_cost_ms;
+static BusResult transfer_bus(void *ctx,uint8_t address,uint8_t reg,uint8_t *data,size_t n,int read) {
+    (void)ctx;
+    if (read) { ++reads; clock_ms+=read_cost_ms; }
     if (bus_failure) return bus_failure;
     if (address!=0x68) return BUS_NACK;
-    if(reg==0x75){assert(n==1);data[0]=0x68;}
-    else {assert(reg==0x3b && n==14);memset(data,0,n);data[4]=0x40;}
+    if (!read) { assert(n==1); imu_registers[reg]=*data; }
+    else if(reg==0x75){assert(n==1);data[0]=0x68;}
+    else if(reg==0x3b) {assert(n==14);memset(data,0,n);data[4]=0x40;}
+    else {assert(n==1);data[0]=imu_registers[reg];}
     return BUS_OK;
 }
-static BusResult write_bus(void *c,uint8_t a,uint8_t r,const uint8_t *d,size_t n) {
-    (void)c;(void)a;(void)r;(void)d;(void)n;return bus_failure;
-}
+
 void board_init(void) {}
 uint32_t board_micros(void){return clock_ms*1000u;}
 uint32_t board_rx_time(void){return board_micros();}
@@ -50,7 +51,7 @@ void board_fixture(bool on){(void)on;}
 void board_reboot(void){}
 unsigned board_stack_used(void){return 0;}
 unsigned board_heap_peak(void){return 0;}
-SensorBus board_sensor_bus(void){return (SensorBus){0,read_bus,write_bus};}
+SensorBus board_sensor_bus(void){return (SensorBus){0,transfer_bus};}
 bool board_read_pot(uint16_t *value){*value=pot;return adc_works;}
 bool board_button(void){return pressed;}
 uint32_t board_millis(void){return clock_ms;}
@@ -59,10 +60,14 @@ void board_imu_marker(bool on){(void)on;}
 void board_led(bool on){led=on;}
 int board_get_char(void){return rx_tail==rx_head?-1:(unsigned char)rx[rx_tail++];}
 bool board_rx_overflow(void){bool v=rx_overflow;rx_overflow=false;return v;}
-bool board_tx_overflow(void){bool v=tx_overflow;tx_overflow=false;return v;}
-int board_put_char(int ch){
-    assert(output_len+1<sizeof(output));output[output_len++]=(char)ch;output[output_len]=0;return ch;
+void board_tx_service(void) {}
+uint32_t board_tx_errors(void) { return 0; }
+bool board_tx_write(const uint8_t *bytes, size_t count) {
+    if (count>tx_space) return false;
+    assert(output_len+count<sizeof(output));
+    memcpy(output+output_len,bytes,count);output_len+=count;output[output_len]=0;return true;
 }
+
 static void queue_bytes(const char *s,size_t n){if(rx_head==rx_tail)rx_head=rx_tail=0;assert(rx_head+n<sizeof(rx));memcpy(rx+rx_head,s,n);rx_head+=n;}
 static void send(const char *s){queue_bytes(s,strlen(s));runtime_poll();}
 static void advance(unsigned duration){for(unsigned i=0;i<duration;++i){++clock_ms;runtime_poll();}}
@@ -72,7 +77,7 @@ static void calibrate(void){
 }
 static void reset(void){
     clock_ms=0;rx_head=rx_tail=output_len=0;output[0]=0;
-    pressed=led=rx_overflow=tx_overflow=false;adc_works=true;bus_failure=BUS_OK;
+    pressed=led=rx_overflow=false;adc_works=true;bus_failure=BUS_OK;
     pot=2048;tx_space=2047;read_cost_ms=0;media_missing=false;memset(persistent,255,sizeof(persistent));media_ready=0;runtime_init();
 }
 int main(void){
@@ -117,9 +122,13 @@ int main(void){
     queue_bytes("sta\0rt\n",7);runtime_poll();
     assert(runtime_game()->state!=GAME_COUNTDOWN);
     rx_overflow=true;send("start\n");assert(runtime_game()->state!=GAME_COUNTDOWN);
-    tx_space=0;send("status\n");tx_space=2047;tx_overflow=true;runtime_poll();
+    tx_space=0;send("status\n");tx_space=2047;runtime_poll();
     send("status\n");assert(strstr(output,"tx_dropped="));
-    reset();send("export\n");advance(1);assert(strstr(output,"export=end count=0"));
+    reset();
+    tx_space=0;send("export\n");tx_space=2047;advance(2);
+    assert(!strstr(output,"export=end")); /* rejected start cannot emit a dangling end */
+    send("export\n");advance(1);
+    assert(strstr(output,"export=begin count=0") && strstr(output,"export=end count=0"));
     bus_failure=BUS_NACK;runtime_init();assert(runtime_game()->state==GAME_FAULT);
     send("calibrate\n");assert(runtime_game()->state==GAME_FAULT);
     bus_failure=BUS_OK;reset();

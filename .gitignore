@@ -10,3 +10,7 @@ tests/build/
 *.gcno
 *.gcov
 __pycache__/
+
+# Local authoring exports and preparation files
+**/report-source/
+/firmware/build-*/

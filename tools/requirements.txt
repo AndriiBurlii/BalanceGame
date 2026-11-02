@@ -1,0 +1,4 @@
+# Capture tooling: public upstream packages; see tools/README.md.
+pyserial==3.5
+pyvcd==0.4.1
+gcovr==7.2

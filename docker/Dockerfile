@@ -5,11 +5,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     libc6-dev \
     python3 \
+    python3-pip \
     make \
     gcc-arm-none-eabi \
     binutils-arm-none-eabi \
     libnewlib-arm-none-eabi \
     ca-certificates \
+    && python3 -m pip install --no-cache-dir gcovr==7.2 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /workspace

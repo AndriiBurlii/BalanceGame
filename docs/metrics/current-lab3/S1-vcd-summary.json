@@ -1,0 +1,17 @@
+{
+  "vcd_sha256": "de6e1345d0b708c35a42a1a8801233feca1a5e477e61aa07631b4e7d36c63478",
+  "start_uart": {
+    "time_ns": 8934919950,
+    "text": "stats=reset t_ms=8931"
+  },
+  "end_uart": {
+    "time_ns": 72272281900,
+    "text": "MEASURE t_ms=72267 t_us=72266430 window_us=63334923 task_us=10448498 active_permille=164 polling_cpu=1000 stack=1144 heap_peak=0"
+  },
+  "window_vcd_ms": 63337.36195,
+  "rises": 3167,
+  "interval_min_ms": 19.250225,
+  "interval_max_ms": 20.74045,
+  "interval_mean_ms": 19.99961487681617,
+  "limits": "UART anchors are delayed by serialization; t_us not independently validated."
+}

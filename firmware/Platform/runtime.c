@@ -42,10 +42,11 @@ static bool line(const char *format, ...) {
     va_start(args, format);
     int count = vsnprintf(text, sizeof(text), format, args);
     va_end(args);
-    if (count < 0 || (unsigned)count + 2 >= sizeof(text) ||
-        board_tx_space() < (unsigned)count + 2) { ++dropped_lines; return false; }
-    for (int i = 0; i < count; ++i) (void)board_put_char(text[i]);
-    (void)board_put_char('\r'); (void)board_put_char('\n');
+    if (count < 0 || (unsigned)count + 2 >= sizeof(text)) { ++dropped_lines; return false; }
+    text[count] = '\r'; text[count + 1] = '\n';
+    if (!board_tx_write((const uint8_t *)text, (size_t)count + 2)) {
+        ++dropped_lines; return false;
+    }
     return true;
 }
 static void print_result(const char *prefix, const GameResult *r) {
@@ -139,21 +140,22 @@ static void execute(uint32_t now) {
     else if (!strcmp(command, "abort")) accepted = game_abort(&game, now);
     else if (!strcmp(command, "status")) {
         status(now);
-        (void)line("history=%u overwritten=%lu tx_dropped=%lu adc_ok=%u imu_ok=%u",
+        (void)line("history=%u overwritten=%lu tx_dropped=%lu adc_ok=%u imu_ok=%u tx_errors=%lu",
                    history.count, (unsigned long)history.overwritten,
-                   (unsigned long)dropped_lines, adc_ok, imu_ok);
+                   (unsigned long)dropped_lines, adc_ok, imu_ok, (unsigned long)board_tx_errors());
         return;
     } else if (!strcmp(command, "export")) {
         if (exporting) { (void)line("export=busy"); return; }
         history_snapshot(&history, &snapshot);
-        exporting = true; export_position = 0;
-        (void)line("export=begin count=%u overwritten=%lu", snapshot.count,
-                   (unsigned long)snapshot.overwritten);
+        if (line("export=begin count=%u overwritten=%lu", snapshot.count,
+                 (unsigned long)snapshot.overwritten)) {
+            export_position = 0; exporting = true;
+        }
         return;
     } else if (!strcmp(command, "probe")) {
         uint8_t id = 0;
         SensorBus bus = board_sensor_bus();
-        BusResult result = bus.read(bus.context, imu.address, 0x75, &id, 1);
+        BusResult result = bus.transfer(bus.context, imu.address, 0x75, &id, 1, 1);
         (void)line("probe address=0x%02x id=0x%02x bus=%u", imu.address, id, result);
         if (result != BUS_OK || id != 0x68) game_bus_fault(&game, now);
         return;
@@ -331,7 +333,7 @@ void runtime_poll(void) {
         board_led((bringup_ticks-- % 2) != 0);
         if (!bringup_ticks) board_led(false);
     } else if (!bringup_ticks) board_led(game.holding && game.state == GAME_ROUND);
-    if (board_tx_overflow()) ++dropped_lines;
+    board_tx_service();
     perf_record(PERF_LOOP, loop_start, board_micros());
 }
 const Game *runtime_game(void) { return &game; }

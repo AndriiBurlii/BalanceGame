@@ -11,14 +11,16 @@ typedef struct {
     bool read;
 } Exchange;
 static const Exchange startup[] = {
-    {0x75,0x68,true}, {0x6b,1,false}, {0x19,9,false},
-    {0x1a,3,false}, {0x1b,0,false}, {0x1c,0,false}
+    {0x75,0x68,true}, {0x6b,1,false}, {0x6b,1,true},
+    {0x19,9,false}, {0x19,9,true}, {0x1a,3,false}, {0x1a,3,true},
+    {0x1b,0,false}, {0x1b,0,true}, {0x1c,0,false}, {0x1c,0,true}
 };
 typedef struct {
     unsigned cursor, rejected_exchange;
     uint8_t identity;
     BusResult failure;
     bool sampling;
+    int corrupt_read;
     uint8_t frame[14];
 } Wire;
 static void word(uint8_t *bytes, int16_t value) {
@@ -38,36 +40,39 @@ static BusResult transact(Wire *w,uint8_t address,uint8_t reg,bool reading,uint8
     Exchange expected=startup[position];
     assert(reading==expected.read && reg==expected.reg && count==1);
     if (position==w->rejected_exchange) return w->failure;
-    if (reading) *data=w->identity;
+    if (reading) *data=reg==0x75 ? w->identity : (position==(unsigned)w->corrupt_read ? (uint8_t)(expected.value ^ (reg==0x1b || reg==0x1c ? 8u : 1u)) : expected.value);
     else assert(*data==expected.value);
     return BUS_OK;
 }
-static BusResult read_wire(void *ctx,uint8_t address,uint8_t reg,uint8_t *data,size_t count) {
-    return transact(ctx,address,reg,true,data,count);
+static BusResult transfer_wire(void *ctx,uint8_t address,uint8_t reg,uint8_t *data,size_t count,int reading) {
+    return transact(ctx,address,reg,reading != 0,data,count);
 }
-static BusResult write_wire(void *ctx,uint8_t address,uint8_t reg,const uint8_t *data,size_t count) {
-    uint8_t copy=*data;
-    return transact(ctx,address,reg,false,&copy,count);
-}
+
 static Mpu6050 connect(Wire *wire) {
     *wire=(Wire){.rejected_exchange=99,.identity=0x68};
-    Mpu6050 device={{wire,read_wire,write_wire},0x68};
+    Mpu6050 device={{wire,transfer_wire},0x68};
     assert(mpu6050_init(&device)==BUS_OK);
-    assert(wire->cursor==6);
+    assert(wire->cursor==11);
     wire->sampling=true;
     return device;
 }
 static void startup_failures(void) {
-    for (unsigned exchange=0;exchange<6;++exchange) {
+    for (unsigned exchange=0;exchange<11;++exchange) {
         for (BusResult reason=BUS_NACK;reason<=BUS_ERROR;++reason) {
             Wire wire={.rejected_exchange=exchange,.identity=0x68,.failure=reason};
-            Mpu6050 device={{&wire,read_wire,write_wire},0x68};
+            Mpu6050 device={{&wire,transfer_wire},0x68};
             assert(mpu6050_init(&device)==reason);
             assert(wire.cursor==exchange+1); /* no commands after failure */
         }
     }
+    for (unsigned position=2; position<=10; position+=2) {
+        Wire wire={.rejected_exchange=99,.identity=0x68,.corrupt_read=(int)position};
+        Mpu6050 device={{&wire,transfer_wire},0x68};
+        assert(mpu6050_init(&device)==BUS_ERROR && wire.cursor==position+1);
+    }
+    assert(mpu6050_init(NULL)==BUS_ERROR);
     Wire wire={.rejected_exchange=99,.identity=0xff};
-    Mpu6050 device={{&wire,read_wire,write_wire},0x68};
+    Mpu6050 device={{&wire,transfer_wire},0x68};
     assert(mpu6050_init(&device)==BUS_ERROR && wire.cursor==1);
 }
 static void game_transport(bool fail_before_win) {
@@ -120,6 +125,15 @@ static void units_and_output_preservation(void) {
         assert(!memcmp(&before,&observed,sizeof(before)));
     }
 }
+static void signed_boundaries(void) {
+    uint8_t frame[14]={0}; ImuSample sample;
+    word(frame,-32768); word(frame+2,32767); word(frame+4,-1);
+    word(frame+6,-32768); word(frame+8,-32768); word(frame+10,32767);
+    mpu6050_decode(frame,&sample);
+    assert(sample.accel_mg[0]==-2000 && sample.accel_mg[1]==1999 && sample.accel_mg[2]==0);
+    assert(sample.gyro_mdps[0]==-250137 && sample.gyro_mdps[1]==250129);
+    assert(sample.temperature_mc==-59846);
+}
 static void captured_positive_roll(void) {
     Wire wire; Mpu6050 device=connect(&wire);
     memcpy(wire.frame,wokwi_positive_roll,sizeof(wire.frame));
@@ -132,7 +146,7 @@ static void captured_positive_roll(void) {
     assert(pose_roll(sample.accel_mg,&roll) && roll==14036);
 }
 int main(void) {
-    startup_failures();units_and_output_preservation();
+    startup_failures();units_and_output_preservation();signed_boundaries();
     game_transport(false);game_transport(true);
     captured_positive_roll();
     puts("driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic scenarios and own Wokwi captured positive-roll frame");

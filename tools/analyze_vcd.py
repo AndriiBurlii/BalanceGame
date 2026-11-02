@@ -1,140 +1,129 @@
 #!/usr/bin/env python3
-"""Inspect real scalar captures and retain the source hash and absolute times."""
+"""Inspect BalanceGame captures using PyVCD; retain timing and source identity.
+
+PyVCD 0.4.1 (MIT), https://github.com/westerndigitalcorporation/pyvcd.
+UART/I2C interpretation and the measurement summaries are local to this tool.
+"""
 import argparse
 from array import array
 from bisect import bisect_right
+from collections import deque
 import gzip
 import hashlib
 import heapq
 import json
 from pathlib import Path
-import re
 import statistics
+from vcd import VCDWriter
+from vcd.reader import TokenKind, tokenize
 
 
 def read_vcd(path):
-    traces, symbols, header, now = {}, {}, [], 0
-    opener = gzip.open if path.suffix == '.gz' else open
-    with opener(path, 'rt') as source:
-        for line in source:
-            line = line.strip()
-            header.append(line)
-            match = re.match(r'\$var\s+\w+\s+1\s+(\S+)\s+(\S+)', line)
-            if match:
-                symbol, name = match.groups()
-                symbols[symbol] = name
-                traces[name] = (array('Q'), array('B'))
-            if '$enddefinitions' in line:
-                break
-        if not any(re.search(r'\$timescale\s+1\s*ns\s+\$end', line) for line in header):
-            raise ValueError('Only observed 1 ns scalar VCD captures are supported')
-        for line in source:
-            line = line.strip()
-            if line.startswith('#'):
-                now = int(line[1:])
-            elif line and line[0] in '01' and line[1:] in symbols:
-                times, values = traces[symbols[line[1:]]]
-                value = int(line[0])
+    """Read one-bit channels in a 1 ns VCD, rejecting unknown logic values."""
+    traces, names, now, scale_ok = {}, {}, 0, False
+    opener = gzip.open if Path(path).suffix == '.gz' else open
+    with opener(path, 'rb') as source:
+        for token in tokenize(source):
+            if token.kind is TokenKind.TIMESCALE:
+                scale_ok = token.timescale.magnitude.value == 1 and token.timescale.unit.value == 'ns'
+            elif token.kind is TokenKind.VAR and token.var.size == 1:
+                names[token.var.id_code] = token.var.reference
+                traces[token.var.reference] = (array('Q'), array('B'))
+            elif token.kind is TokenKind.CHANGE_TIME:
+                now = token.time_change
+            elif token.kind is TokenKind.CHANGE_SCALAR and token.scalar_change.id_code in names:
+                change = token.scalar_change
+                if change.value not in ('0', '1'):
+                    raise ValueError(f'Unknown signal value {change.value} at {now} ns')
+                times, values = traces[names[change.id_code]]
+                value = int(change.value)
                 if times and times[-1] == now:
                     values[-1] = value
-                elif not times or values[-1] != value:
-                    times.append(now)
-                    values.append(value)
+                elif not values or values[-1] != value:
+                    times.append(now); values.append(value)
+    if not scale_ok: raise ValueError('Only 1 ns VCD captures are supported')
     return traces, now
 
 
 def at(trace, time):
-    times, values = trace
-    index = bisect_right(times, time) - 1
-    if index < 0:
-        raise ValueError('Capture has no observed initial state for requested sample')
-    return values[index]
+    index = bisect_right(trace[0], time) - 1
+    if index < 0: raise ValueError('No signal value at requested time')
+    return trace[1][index]
 
 
 def uart(trace, baud=115200):
-    bit = 1e9 / baud
-    result, until, previous = [], -1, 1
-    for time, value in zip(*trace):
-        if previous and not value and time >= until and time + 10 * bit <= trace[0][-1]:
-            if at(trace, time + .5 * bit) == 0 and at(trace, time + 9.5 * bit) == 1:
-                byte = sum(at(trace, time + (1.5 + index) * bit) << index for index in range(8))
-                result.append({'time_ns': time, 'byte': byte})
-                until = time + 9.75 * bit
-        previous = value
-    lines, buffer, started = [], bytearray(), None
-    for item in result:
-        if started is None:
-            started = item['time_ns']
-        if item['byte'] == 10:
-            lines.append({'time_ns': started, 'text': buffer.decode('ascii', 'replace').rstrip('\r')})
-            buffer.clear()
-            started = None
-        else:
-            buffer.append(item['byte'])
-    return lines
+    """Decode 8N1 at bit centres. Timestamps mark starts of complete lines."""
+    times, values = trace
+    bit_ns = 1e9 / baud
+    ready_at = 0
+    line, line_start, result = bytearray(), None, []
+    for index in range(1, len(times)):
+        start = times[index]
+        if values[index-1] != 1 or values[index] != 0 or start < ready_at:
+            continue
+        if start + 10 * bit_ns > times[-1]: break
+        if at(trace, start + bit_ns * 0.5) or not at(trace, start + bit_ns * 9.5):
+            continue
+        byte = 0
+        for bit in range(8): byte |= at(trace, start + bit_ns * (bit + 1.5)) << bit
+        ready_at = start + bit_ns * 9.75
+        if line_start is None: line_start = start
+        if byte == 10:
+            result.append({'time_ns': line_start, 'text': line.decode('ascii', 'replace').rstrip('\r')})
+            line.clear(); line_start = None
+        else: line.append(byte)
+    return result
 
 
 def i2c(scl, sda):
-    edges = heapq.merge(((t, 0, v) for t, v in zip(*scl)), ((t, 1, v) for t, v in zip(*sda)))
-    clock, data, active, bits, transactions, current = 1, 1, False, [], [], None
-    for time, channel, value in edges:
-        if channel:
-            if clock and value != data:
-                if not value:
+    """Report addressed frames and ACK bits from observed edges, not intentions."""
+    events = heapq.merge(((t, 0, v) for t, v in zip(*scl)),
+                         ((t, 1, v) for t, v in zip(*sda)))
+    clock = data = 1
+    bits, current, result = deque(), None, []
+    for time, signal, level in events:
+        if signal == 1:
+            if clock and level != data:
+                if level == 0:
                     if current is not None:
-                        current['end_ns'] = time
-                        current['end'] = 'RESTART'
-                        transactions.append(current)
+                        current.update(end_ns=time, end='RESTART'); result.append(current)
                     current = {'start_ns': time, 'bytes': [], 'acks': [], 'byte_end_ns': []}
-                    active, bits = True, []
-                else:
-                    if current is not None:
-                        current['end_ns'], current['end'] = time, 'STOP'
-                        transactions.append(current)
-                    current, active, bits = None, False, []
-            data = value
+                    bits.clear()
+                elif current is not None:
+                    current.update(end_ns=time, end='STOP'); result.append(current); current = None
+            data = level
         else:
-            if active and not clock and value:
+            if current is not None and not clock and level:
                 bits.append(data)
                 if len(bits) == 9:
-                    current['bytes'].append(sum(bits[index] << (7-index) for index in range(8)))
-                    current['acks'].append(not bool(bits[8]))
+                    octet = 0
+                    for _ in range(8): octet = (octet << 1) | bits.popleft()
+                    current['bytes'].append(octet); current['acks'].append(bits.popleft() == 0)
                     current['byte_end_ns'].append(time)
-                    bits = []
-            clock = value
-    return transactions
+            clock = level
+    return result
 
 
 def pulses(trace):
-    rising, result = None, []
+    started, result = None, []
     for time, value in zip(*trace):
-        if value:
-            rising = time
-        elif rising is not None:
-            result.append({'start_ns': rising, 'width_ns': time-rising})
-            rising = None
+        if value: started = time
+        elif started is not None:
+            result.append({'start_ns': started, 'width_ns': time-started}); started = None
     return result
 
 
 def clip(traces, source, output, start, end):
-    if not 0 <= start < end:
-        raise ValueError('Invalid interval')
-    symbols = {name: chr(33+index) for index, name in enumerate(traces)}
-    lines = ['$version Observed VCD window $end', '$timescale 1ns $end', '$scope module logic $end']
-    lines += [f'$var wire 1 {symbols[name]} {name} $end' for name in traces]
-    lines += ['$upscope $end', '$enddefinitions $end', '#0']
-    lines += [f'{at(trace, start)}{symbols[name]}' for name, trace in traces.items()]
-    events = sorted((time-start, symbols[name], value) for name, trace in traces.items()
-                    for time, value in zip(*trace) if start < time <= end)
-    previous = None
-    for time, symbol, value in events:
-        if time != previous:
-            lines.append(f'#{time}')
-            previous = time
-        lines.append(f'{value}{symbol}')
-    lines.append(f'#{end-start}')
+    if not 0 <= start < end: raise ValueError('Invalid interval')
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text('\n'.join(lines)+'\n')
+    def channel_events(name, trace):
+        return ((t-start, name, value) for t, value in zip(*trace) if start < t <= end)
+    events = heapq.merge(*(channel_events(name, trace) for name, trace in traces.items()))
+    with output.open('w') as target:
+        with VCDWriter(target, timescale='1 ns', comment='Observed capture window') as writer:
+            channels = {name: writer.register_var('logic', name, 'wire', size=1, init=at(trace, start))
+                        for name, trace in traces.items()}
+            for time, name, value in events: writer.change(channels[name], time, value)
     output.with_suffix('.origin.json').write_text(json.dumps({
         'source': source.name, 'source_sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
         'start_ns': start, 'end_ns': end,
@@ -143,34 +132,45 @@ def clip(traces, source, output, start, end):
 
 def analyze(source, output, windows):
     traces, end = read_vcd(source)
-    transactions = i2c(traces['SCL'], traces['SDA'])
     data = {'source': source.name, 'sha256': hashlib.sha256(source.read_bytes()).hexdigest(),
-            'end_ns': end, 'transitions': {name: len(trace[0]) for name, trace in traces.items()},
-            'transactions': transactions}
+            'end_ns': end, 'transitions': {name: len(trace[0]) for name, trace in traces.items()}}
+    if 'SCL' in traces and 'SDA' in traces: data['transactions'] = i2c(traces['SCL'], traces['SDA'])
     for name in ('UART_TX', 'UART_RX'):
-        data[name] = uart(traces[name])
+        if name in traces: data[name] = uart(traces[name])
     for name in ('BUTTON', 'ADC_MARK', 'HOLD_LED', 'IMU_MARK'):
-        data[name+'_pulses'] = pulses(traces[name])
-    rising = [t for t, v in zip(*traces['SCL']) if v]
-    periods = [b-a for a, b in zip(rising, rising[1:]) if 1000 < b-a < 20000]
-    if periods:
-        data['scl_period_median_ns'] = statistics.median(periods)
-    rising = [item['start_ns'] for item in data['ADC_MARK_pulses']]
-    data['adc_period_median_ns'] = statistics.median(b-a for a, b in zip(rising, rising[1:]))
-    data['adc_marker_width_median_ns'] = statistics.median(item['width_ns'] for item in data['ADC_MARK_pulses'])
+        if name in traces: data[name+'_pulses'] = pulses(traces[name])
+    if 'SCL' in traces:
+        rising = [t for t, v in zip(*traces['SCL']) if v]
+        periods = [b-a for a, b in zip(rising, rising[1:]) if 1000 < b-a < 20000]
+        if periods: data['scl_period_median_ns'] = statistics.median(periods)
+    if data.get('ADC_MARK_pulses'):
+        rows = data['ADC_MARK_pulses']
+        if len(rows)>1: data['adc_period_median_ns'] = statistics.median(b['start_ns']-a['start_ns'] for a,b in zip(rows,rows[1:]))
+        data['adc_marker_width_median_ns'] = statistics.median(row['width_ns'] for row in rows)
     output.parent.mkdir(parents=True, exist_ok=True)
     output.with_suffix('.json').write_text(json.dumps(data, indent=2)+'\n')
-    output.with_suffix('.uart.txt').write_text('\n'.join(f"{item['time_ns']/1e6:.6f} ms {item['text']}" for item in data['UART_TX'])+'\n')
-    for window in windows:
-        name, start_ms, end_ms = window.split(':')
-        clip(traces, source, output.parent/(name+'.vcd'), round(float(start_ms)*1e6), round(float(end_ms)*1e6))
-    print(json.dumps({key: value for key, value in data.items() if not isinstance(value, list)}))
+    output.with_suffix('.uart.txt').write_text('\n'.join(f"{item['time_ns']/1e6:.6f} ms {item['text']}" for item in data.get('UART_TX', []))+'\n')
+    for specification in windows:
+        label, separator, interval = specification.partition(':')
+        if not separator or not label or not label.replace('_', '').replace('-', '').isalnum():
+            raise ValueError('Window name must contain only letters, digits, _ or -')
+        first, last = interval.split(':')
+        start_ns, end_ns = (round(float(value) * 1e6) for value in (first, last))
+        if end_ns > end:
+            raise ValueError('Window extends beyond the capture')
+        destination = output.parent / f'{label}.vcd'
+        clip(traces, source, destination, start_ns, end_ns)
+    print(f'Analyzed {source.name}: {len(traces)} channels, {end} ns')
+
+
+def main():
+    command = argparse.ArgumentParser(description=__doc__)
+    command.add_argument('source', type=Path)
+    command.add_argument('--output', type=Path, required=True)
+    command.add_argument('--window', action='append', default=[], metavar='NAME:START_MS:END_MS')
+    options = command.parse_args()
+    analyze(options.source, options.output, options.window)
 
 
 if __name__ == '__main__':
-    parser = argparse.ArgumentParser()
-    parser.add_argument('source', type=Path)
-    parser.add_argument('--output', type=Path, required=True)
-    parser.add_argument('--window', action='append', default=[], help='name:start_ms:end_ms')
-    args = parser.parse_args()
-    analyze(args.source, args.output, args.window)
+    main()

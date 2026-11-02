@@ -1,0 +1,13 @@
+{
+  "complete_exports_with_expected_rows": 35,
+  "invalid_exports": [],
+  "open_export": null,
+  "imu_faults": 2,
+  "imu_recovered": 2,
+  "commit_lines": 61,
+  "firmware_nor_lines": [
+    "NOR ok=1 trace=020104 sr=00 prefix=42475333 crc32=86ed0081"
+  ],
+  "example_valid_record_crc32": "86ed0081",
+  "crc_scope": "Independent zlib example matches diagnostic invariant; it does not inspect actual model SPI bytes."
+}
