@@ -20,6 +20,6 @@ python3 tools/verify.py
 
 NOR і генератор PA1 у Wokwi — [моделі](sim/README.md), не фізичне обладнання. На ELF `4bb2abefc34fb5890a118ee75c20dbf7a86778fa4826a08a38efafbfad292ba1` S2 охопив 3634 с MCU. S1 коротший за план і виявив пропущені дедлайни; у S3 зафіксовано drops, timeout IMU й один непарний фронт. WCET і корисне CPU не підтверджено: [докази й межі](docs/metrics/current-lab3.md).
 
-[PRD](docs/PRD.md) · [Архітектура](docs/architecture.md) · [Компоненти](docs/hardware-components.md) · [Pinout](docs/pinout.md) · [Тести](docs/test-plan.md) · [ЛР1 PDF](docs/Системне_програмування_Лабораторна_робота_1_ІО-32_Андрій_Бурлій.pdf) · [ЛР2 PDF](docs/lab2/Системне_програмування_Лабораторна_робота_2_ІО-32_Андрій_Бурлій.pdf)
+[PRD](docs/PRD.md) · [Архітектура](docs/architecture.md) · [Компоненти](docs/hardware-components.md) · [Pinout](docs/pinout.md) · [Тести](docs/test-plan.md) · ЛР1 PDF · [ЛР2 PDF](docs/lab2/Системне_програмування_Лабораторна_робота_2_ІО-32_Андрій_Бурлій.pdf)
 
 HAL/CMSIS/Core походять із дозволеного SP-Boilerplate і [stm32-hello-wokwi](https://github.com/wokwi/stm32-hello-wokwi), ліцензії збережено. MPU-драйвер, board-адаптер та універсальні інструменти перевірки продовжують локальну базу; App/game, pose, history, button і тести правил є окремою реалізацією BalanceGame. [Межі наступних робіт](docs/lab-plan.md).

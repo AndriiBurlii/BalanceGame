@@ -2,6 +2,7 @@
 #include "board.h"
 #include "game.h"
 #include "pose.h"
+#include "difficulty.h"
 #include "history.h"
 #include "button.h"
 #include "score_store.h"
@@ -9,6 +10,17 @@
 #include <stdio.h>
 #include <stdarg.h>
 #include <string.h>
+#include "log_format.h"
+#ifdef BALANCE_RTOS
+#include "FreeRTOS.h"
+#include "task.h"
+#include "rtos_app.h"
+#define STORE_LOCK() rtos_lock_store()
+#define STORE_UNLOCK() rtos_unlock_store()
+#else
+#define STORE_LOCK() ((void)0)
+#define STORE_UNLOCK() ((void)0)
+#endif
 
 #ifndef BUILD_ID
 #define BUILD_ID "local"
@@ -20,35 +32,52 @@ static ScoreSnapshot snapshot;
 static GameButton button;
 static Mpu6050 imu;
 static ImuSample sample;
-static uint32_t imu_due, adc_due, status_due, retry_at, adc_at;
-static bool imu_ok, adc_ok, exporting, discard;
+static uint32_t imu_due, adc_due, status_due, retry_at;
+static bool imu_ok, discard;
+static volatile bool exporting;
 static unsigned export_position, command_length, bringup_ticks;
 static uint32_t bringup_at;
-static uint16_t adc_raw;
+static DifficultyInput difficulty;
 static char command[48];
 static uint32_t dropped_lines;
 static ScoreStore store;
 static PerfStat stats_snapshot[PERF_COUNT];
 static unsigned stats_position;
-static bool stats_sending, quiet, response_pin;
+static volatile bool stats_sending;
+static bool quiet, response_pin;
 static uint32_t store_due, game_due, imu_period = 20;
 static uint32_t command_events, command_latency_max, button_events, button_latency_max;
 static uint64_t command_latency_sum, button_latency_sum;
 static unsigned cut_phase;
+static volatile bool imu_pending;
+static uint32_t imu_started_us;
+static void cancel_imu_read(void) {
+    if (imu_pending) { board_imu_cancel(); board_imu_marker(false); imu_pending = false; }
+}
+static void drop_line(void) {
+#ifdef BALANCE_RTOS
+    taskENTER_CRITICAL();
+#endif
+    ++dropped_lines;
+#ifdef BALANCE_RTOS
+    taskEXIT_CRITICAL();
+#endif
+}
 
-static bool line(const char *format, ...) {
+bool runtime_line(const char *format, ...) {
     char text[240];
     va_list args;
     va_start(args, format);
-    int count = vsnprintf(text, sizeof(text), format, args);
+    int count = log_format(text, sizeof(text), format, args);
     va_end(args);
-    if (count < 0 || (unsigned)count + 2 >= sizeof(text)) { ++dropped_lines; return false; }
+    if (count < 0 || (unsigned)count + 2 >= sizeof(text)) { drop_line(); return false; }
     text[count] = '\r'; text[count + 1] = '\n';
     if (!board_tx_write((const uint8_t *)text, (size_t)count + 2)) {
-        ++dropped_lines; return false;
+        drop_line(); return false;
     }
     return true;
 }
+#define line runtime_line
 static void print_result(const char *prefix, const GameResult *r) {
     (void)line("%s game=%lu outcome=%s completed=%u tolerance_mdeg=%ld duration_ms=%lu reason=%s",
         prefix, (unsigned long)r->number, game_outcome_name((GameOutcome)r->outcome),
@@ -58,27 +87,58 @@ static void print_result(const char *prefix, const GameResult *r) {
 static void collect_result(void) {
     if (!game.result_pending) return;
     history_append(&history, game.result);
+    STORE_LOCK();
     bool queued = score_store_submit(&store, &game.result);
+    STORE_UNLOCK();
     print_result("result", &game.result);
     (void)line("persist game=%lu queued=%u pending=%u", (unsigned long)game.result.number, queued, store.queued);
     game.result_pending = false;
 }
+typedef struct { char text[240]; unsigned n; bool overflow; } StatusLine;
+static void status_text(StatusLine *out, const char *s) {
+    while (*s) {
+        if (out->n >= sizeof(out->text)) { out->overflow = true; return; }
+        out->text[out->n++] = *s++;
+    }
+}
+static void status_unsigned(StatusLine *out, uint32_t value) {
+    char digits[10]; unsigned n = 0;
+    do { digits[n++] = (char)('0' + value % 10u); value /= 10u; } while (value);
+    while (n) {
+        if (out->n >= sizeof(out->text)) { out->overflow = true; return; }
+        out->text[out->n++] = digits[--n];
+    }
+}
+static void status_signed(StatusLine *out, int32_t value) {
+    uint32_t magnitude = (uint32_t)value;
+    if (value < 0) { status_text(out, "-"); magnitude = 0u - magnitude; }
+    status_unsigned(out, magnitude);
+}
 static void status(uint32_t now) {
     uint32_t elapsed = game.state == GAME_ROUND ? now - game.round_started : 0;
-    (void)line("t_ms=%lu state=%s game=%lu round=%u target_mdeg=%ld roll_mdeg=%ld valid=%u tol_mdeg=%ld hold_ms=%lu left_ms=%lu adc=%u",
-        (unsigned long)now, game_state_name(game.state), (unsigned long)game.number,
-        game.completed < 3 ? game.completed + 1 : 3, (long)game_target(&game),
-        (long)(game.roll_mdeg - game.baseline_mdeg), game.sample_valid,
-        (long)(game_active(&game) ? game.tolerance_mdeg : pose_tolerance(adc_raw)),
-        (unsigned long)game_hold_ms(&game, now),
-        (unsigned long)(elapsed <= 20000 ? 20000 - elapsed : 0), adc_raw);
+    StatusLine out; out.n = 0; out.overflow = false;
+#define ST(label, value) do { status_text(&out, label); status_unsigned(&out, (uint32_t)(value)); } while (0)
+#define SS(label, value) do { status_text(&out, label); status_signed(&out, (int32_t)(value)); } while (0)
+    ST("t_ms=", now); status_text(&out, " state="); status_text(&out, game_state_name(game.state));
+    ST(" game=", game.number); ST(" round=", game.completed < 3 ? game.completed + 1 : 3);
+    SS(" target_mdeg=", game_target(&game)); SS(" roll_mdeg=", game.roll_mdeg - game.baseline_mdeg);
+    ST(" valid=", game.sample_valid); SS(" tol_mdeg=", game_active(&game) ? game.tolerance_mdeg : pose_tolerance(difficulty.raw));
+    ST(" hold_ms=", game_hold_ms(&game, now)); ST(" left_ms=", elapsed <= 20000 ? 20000 - elapsed : 0);
+    ST(" adc=", difficulty.raw); status_text(&out, "\r\n");
+#undef ST
+#undef SS
+    if (out.overflow || !board_tx_write((const uint8_t *)out.text, out.n)) drop_line();
 }
 static bool start(uint32_t now) {
-    return !bringup_ticks && store.available && store.queued < 4 && adc_ok && now - adc_at <= 100 &&
-           game_start(&game, now, pose_tolerance(adc_raw));
+    int32_t tolerance;
+    STORE_LOCK();
+    bool accepted = !bringup_ticks && store.available && store.queued < 4 &&
+           difficulty_for_start(&difficulty, now, &tolerance) && game_start(&game, now, tolerance);
+    STORE_UNLOCK(); return accepted;
 }
 static void begin_calibration(uint32_t now) {
     if (!game_calibrate_begin(&game)) { (void)line("command=calibrate accepted=0"); return; }
+    cancel_imu_read();
     bringup_ticks = 0;
     BusResult result = mpu6050_init(&imu);
     imu_ok = result == BUS_OK;
@@ -89,22 +149,35 @@ static void begin_calibration(uint32_t now) {
 }
 static void execute(uint32_t now) {
     bool accepted = false;
+#ifdef BALANCE_RTOS
+    if (!strcmp(command, "tasks")) { rtos_report(); return; }
+#endif
     if (!strcmp(command, "rig on") || !strcmp(command, "rig off")) {
         board_fixture(command[5] == 'n'); (void)line("rig=%s fixture=simulation", command + 4); return;
     } else if (!strcmp(command, "nor")) {
+        STORE_LOCK();
         uint32_t trace = board_nor_trace();
         ScoreMedia media = board_score_media(); uint8_t data[32] = {0}, sr = 0xff;
         bool ok = media.read && media.read(media.context, 0, data, sizeof(data)) && media.status(media.context, &sr);
         (void)line("NOR ok=%u trace=%06lx sr=%02x prefix=%02x%02x%02x%02x crc32=%08lx",
             ok, (unsigned long)trace, sr, data[0], data[1], data[2], data[3], (unsigned long)score_crc(data, sizeof(data)));
+        STORE_UNLOCK();
         return;
     } else if (!strcmp(command, "stats reset")) {
+        cancel_imu_read(); imu_due = board_millis();
         perf_reset(board_micros()); command_events = command_latency_max = button_events = button_latency_max = 0;
         command_latency_sum = button_latency_sum = 0;
         (void)line("stats=reset t_ms=%lu", (unsigned long)now); return;
     } else if (!strcmp(command, "stats")) {
         if (stats_sending) { (void)line("stats=busy"); return; }
+        cancel_imu_read(); imu_due = board_millis();
+#ifdef BALANCE_RTOS
+        taskENTER_CRITICAL();
+#endif
         memcpy(stats_snapshot, perf_stats, sizeof(stats_snapshot)); stats_position = 0; stats_sending = true;
+#ifdef BALANCE_RTOS
+        taskEXIT_CRITICAL();
+#endif
         uint32_t window = board_micros() - perf_started_us;
         (void)line("MEASURE t_ms=%lu t_us=%lu window_us=%lu task_us=%lu active_permille=%lu polling_cpu=1000 stack=%u heap_peak=%u",
             (unsigned long)now, (unsigned long)board_micros(), (unsigned long)window,
@@ -129,10 +202,12 @@ static void execute(uint32_t now) {
         cut_phase = command[4] == 'b' ? SCORE_BODY : command[4] == 'c' ? SCORE_COMMIT : SCORE_ERASING;
         (void)line("cut=armed phase=%u model_power=1", cut_phase); return;
     } else if (!strcmp(command, "recover") && !game_active(&game) && !store.available) {
+        STORE_LOCK();
         board_flash_power(true);
         bool ok = score_store_open(&store, board_score_media(), &history);
         if (ok) game.number = store.last_number;
         (void)line("storage=recovered ok=%u history=%u rejected=%lu", ok, history.count, (unsigned long)store.rejected);
+        STORE_UNLOCK();
         return;
     } else if (!strcmp(command, "reset")) { board_reboot(); return; }
     if (!strcmp(command, "calibrate")) { begin_calibration(now); return; }
@@ -142,7 +217,7 @@ static void execute(uint32_t now) {
         status(now);
         (void)line("history=%u overwritten=%lu tx_dropped=%lu adc_ok=%u imu_ok=%u tx_errors=%lu",
                    history.count, (unsigned long)history.overwritten,
-                   (unsigned long)dropped_lines, adc_ok, imu_ok, (unsigned long)board_tx_errors());
+                   (unsigned long)dropped_lines, difficulty.valid, imu_ok, (unsigned long)board_tx_errors());
         return;
     } else if (!strcmp(command, "export")) {
         if (exporting) { (void)line("export=busy"); return; }
@@ -153,6 +228,7 @@ static void execute(uint32_t now) {
         }
         return;
     } else if (!strcmp(command, "probe")) {
+        cancel_imu_read();
         uint8_t id = 0;
         SensorBus bus = board_sensor_bus();
         BusResult result = bus.transfer(bus.context, imu.address, 0x75, &id, 1, 1);
@@ -160,6 +236,7 @@ static void execute(uint32_t now) {
         if (result != BUS_OK || id != 0x68) game_bus_fault(&game, now);
         return;
     } else if (!strcmp(command, "imuaddr 0x68") || !strcmp(command, "imuaddr 0x69")) {
+        cancel_imu_read();
         imu.address = command[11] == '9' ? 0x69 : 0x68;
         BusResult result = mpu6050_init(&imu);
         imu_ok = result == BUS_OK; retry_at = now;
@@ -203,6 +280,7 @@ void runtime_init(void) {
     exporting = discard = false; command_length = export_position = dropped_lines = 0;
     bringup_ticks = 0; memset(&sample, 0, sizeof(sample));
     board_init();
+    imu_pending = false;
     stats_sending = quiet = response_pin = false; cut_phase = 0; imu_period = 20;
     command_events = command_latency_max = button_events = button_latency_max = 0;
     command_latency_sum = button_latency_sum = 0;
@@ -211,15 +289,17 @@ void runtime_init(void) {
     imu = (Mpu6050){board_sensor_bus(), 0x68};
     BusResult result = mpu6050_init(&imu);
     imu_ok = result == BUS_OK;
-    adc_ok = board_read_pot(&adc_raw);
+    uint16_t pot = 0;
+    bool pot_ok = board_read_pot(&pot);
     uint32_t now = board_millis();
-    adc_at = retry_at = imu_due = adc_due = status_due = store_due = game_due = now;
+    difficulty_observe(&difficulty, pot_ok, pot, now);
+    retry_at = imu_due = adc_due = status_due = store_due = game_due = now;
     perf_reset(board_micros());
     board_led(false);
     (void)line("BalanceGame build=%s state=uncalibrated storage=SPI_NOR ready=%u restored=%u t_ms=%lu t_us=%lu", BUILD_ID,
         storage_ok, history.count, (unsigned long)now, (unsigned long)board_micros());
     (void)line("selftest imu=%u bus=%u adc=%u raw=%u gpio=%u uart=1",
-               imu_ok, result, adc_ok, adc_raw, board_button());
+               imu_ok, result, difficulty.valid, difficulty.raw, board_button());
     if (!imu_ok) game_bus_fault(&game, now);
 }
 void runtime_poll(void) {
@@ -229,8 +309,9 @@ void runtime_poll(void) {
         t0 = board_micros();
         perf_release(PERF_ADC, t0, 50000, (now - adc_due - 50) * 1000);
         adc_due += ((now - adc_due) / 50) * 50;
-        adc_ok = board_read_pot(&adc_raw);
-        if (adc_ok) adc_at = board_millis();
+        uint16_t pot = 0;
+        bool pot_ok = board_read_pot(&pot);
+        difficulty_observe(&difficulty, pot_ok, pot, board_millis());
         perf_record(PERF_ADC, t0, board_micros());
     }
     if (!imu_ok && now - retry_at >= 1000) {
@@ -241,12 +322,23 @@ void runtime_poll(void) {
         perf_record(PERF_RETRY, t0, board_micros());
     }
     now = board_millis();
-    if (imu_ok && now - imu_due >= imu_period) {
+    if (imu_ok && !imu_pending && now - imu_due >= imu_period) {
         t0 = board_micros();
         perf_release(PERF_IMU, t0, imu_period * 1000, (now - imu_due - imu_period) * 1000);
         imu_due += ((now - imu_due) / imu_period) * imu_period;
         board_imu_marker(true);
-        BusResult result = mpu6050_read(&imu, &sample);
+        imu_started_us = t0;
+        imu_pending = board_imu_begin(imu.address);
+        if (!imu_pending) {
+            board_imu_marker(false); imu_ok = false; retry_at = now;
+            game_bus_fault(&game, now);
+            (void)line("imu=fault bus=%u", BUS_ERROR);
+        }
+    }
+    if (imu_pending) {
+        uint8_t data[14]; BusResult result;
+        if (board_imu_poll(data, &result)) {
+        imu_pending = false;
         uint32_t measured = board_millis();
         board_imu_marker(false);
         if (result != BUS_OK) {
@@ -254,6 +346,7 @@ void runtime_poll(void) {
             game_bus_fault(&game, measured);
             (void)line("imu=fault bus=%u", result);
         } else {
+            mpu6050_decode(data, &sample);
             int32_t roll = 0;
             bool valid = pose_roll(sample.accel_mg, &roll);
             game_sample(&game, measured, roll, valid);
@@ -265,11 +358,14 @@ void runtime_poll(void) {
                     (long)game.baseline_mdeg);
             }
         }
-        perf_record(PERF_IMU, t0, board_micros());
+        perf_record(PERF_IMU, imu_started_us, board_micros());
+        }
     }
     now = board_millis();
     collect_result();
-    if (button_poll(&button, board_button(), now)) {
+    bool button_level = board_button();
+    now = board_millis();
+    if (button_poll(&button, button_level, now)) {
         t0 = board_micros();
         bool accepted = game_active(&game) ? game_abort(&game, now) : start(now);
         uint32_t reacted = board_micros(), edge = board_button_time();
@@ -291,6 +387,28 @@ void runtime_poll(void) {
         game_tick(&game, now); collect_result();
         perf_record(PERF_GAME, t0, board_micros());
     }
+#ifndef BALANCE_RTOS
+    runtime_background();
+#endif
+    now = board_millis();
+    if (now - status_due >= 200) {
+        status_due += ((now - status_due) / 200) * 200;
+        if (!quiet) { t0 = board_micros(); status(now); perf_record(PERF_STATUS, t0, board_micros()); }
+    }
+    if (bringup_ticks && now - bringup_at >= 1000) {
+        bringup_at = now;
+        (void)line("tick=%u t_ms=%lu led=%u", 5 - bringup_ticks,
+                   (unsigned long)now, bringup_ticks % 2);
+        board_led((bringup_ticks-- % 2) != 0);
+        if (!bringup_ticks) board_led(false);
+    } else if (!bringup_ticks) board_led(game.holding && game.state == GAME_ROUND);
+    board_tx_service();
+    perf_record(PERF_LOOP, loop_start, board_micros());
+}
+bool runtime_imu_pending(void) { return imu_pending; }
+void runtime_background(void) {
+    uint32_t now = board_millis(), t0;
+    STORE_LOCK();
     if (now - store_due >= 1 && store.queued && store.available) {
         store_due = now; t0 = board_micros();
         uint32_t durable_before = store.durable;
@@ -305,6 +423,7 @@ void runtime_poll(void) {
         }
         perf_record(PERF_STORE, t0, board_micros());
     }
+    STORE_UNLOCK();
     if (exporting && board_tx_space() >= 480) {
         t0 = board_micros();
         if (export_position < snapshot.count)
@@ -312,12 +431,7 @@ void runtime_poll(void) {
         else { (void)line("export=end count=%u", snapshot.count); exporting = false; }
         perf_record(PERF_EXPORT, t0, board_micros());
     }
-    now = board_millis();
-    if (now - status_due >= 200) {
-        status_due += ((now - status_due) / 200) * 200;
-        if (!quiet) { t0 = board_micros(); status(now); perf_record(PERF_STATUS, t0, board_micros()); }
-    }
-    if (stats_sending && board_tx_space() >= 700) {
+    if (stats_sending && !imu_pending && board_tx_space() >= 700) {
         PerfStat *s = &stats_snapshot[stats_position];
         (void)line("STAT name=%s n=%lu min_us=%lu avg_us=%lu max_us=%lu jitter_min_us=%ld jitter_max_us=%ld missed=%lu late_max_us=%lu deadline_misses=%lu",
             perf_name((PerfId)stats_position), (unsigned long)s->count, (unsigned long)s->min,
@@ -326,14 +440,6 @@ void runtime_poll(void) {
             (unsigned long)s->late_max, (unsigned long)s->deadline_misses);
         if (++stats_position == PERF_COUNT) { stats_sending = false; (void)line("stats=end"); }
     }
-    if (bringup_ticks && now - bringup_at >= 1000) {
-        bringup_at = now;
-        (void)line("tick=%u t_ms=%lu led=%u", 5 - bringup_ticks,
-                   (unsigned long)now, bringup_ticks % 2);
-        board_led((bringup_ticks-- % 2) != 0);
-        if (!bringup_ticks) board_led(false);
-    } else if (!bringup_ticks) board_led(game.holding && game.state == GAME_ROUND);
     board_tx_service();
-    perf_record(PERF_LOOP, loop_start, board_micros());
 }
 const Game *runtime_game(void) { return &game; }

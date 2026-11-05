@@ -29,14 +29,18 @@ OPT = -Os
 # paths
 #######################################
 # Build path
-BUILD_DIR = build
+BUILD_DIR ?= build-lab4
+RTOS ?= 1
 
 ######################################
 # source
 ######################################
 # C sources
 C_SOURCES =  \
+Platform/log_format.c \
 Devices/mpu6050.c \
+App/difficulty.c \
+Platform/board_pot.c \
 App/score_store.c \
 Platform/perf.c \
 Platform/board_lab3.c \
@@ -75,6 +79,9 @@ Core/Src/system_stm32c0xx.c
 # ASM sources
 ASM_SOURCES =  \
 startup_stm32c031xx.s
+ifeq ($(RTOS),1)
+ASM_SOURCES = startup_stm32c031xx_rtos.s
+endif
 
 
 #######################################
@@ -137,11 +144,28 @@ C_INCLUDES =  \
 -IDrivers/CMSIS/Device/ST/STM32C0xx/Include \
 -IDrivers/CMSIS/Include
 
+ifeq ($(RTOS),1)
+KERNEL = Middlewares/FreeRTOS
+C_SOURCES += Platform/rtos_app.c $(KERNEL)/tasks.c $(KERNEL)/queue.c $(KERNEL)/list.c $(KERNEL)/portable/MemMang/heap_4.c $(KERNEL)/portable/GCC/ARM_CM0/port.c $(KERNEL)/portable/GCC/ARM_CM0/portasm.c
+C_INCLUDES += -I$(KERNEL)/include -I$(KERNEL)/portable/GCC/ARM_CM0
+C_DEFS += -DBALANCE_RTOS $(EXTRA_DEFS)
+LDSCRIPT = STM32C031C6Tx_RTOS.ld
+else
+LDSCRIPT = STM32C031C6Tx_FLASH.ld
+endif
+ifeq ($(DIAG),1)
+C_SOURCES := $(filter-out App/% Devices/% Platform/runtime.c Platform/rtos_app.c Platform/perf.c,$(C_SOURCES)) Diagnostics/kernel_diag.c
+C_INCLUDES := -IDiagnostics $(C_INCLUDES)
+endif
+
 
 # compile gcc flags
 ASFLAGS = $(MCU) $(AS_DEFS) $(AS_INCLUDES) $(OPT) -Wall -Wextra -fdata-sections -ffunction-sections
 
 CFLAGS += $(MCU) $(C_DEFS) $(C_INCLUDES) $(OPT) -Wall -Wextra -fdata-sections -ffunction-sections -fstack-usage -flto
+ifeq ($(RTOS),1)
+CFLAGS += -fno-inline-functions-called-once -fno-inline-small-functions
+endif
 
 ifeq ($(DEBUG), 1)
 CFLAGS += -g -gdwarf-2
@@ -156,12 +180,14 @@ CFLAGS += -MMD -MP -MF"$(@:%.o=%.d)"
 # LDFLAGS
 #######################################
 # link script
-LDSCRIPT = STM32C031C6Tx_FLASH.ld
 
 # libraries
 LIBS = -lc -lm -lnosys 
 LIBDIR = 
 LDFLAGS = $(MCU) -flto -fstack-usage -save-temps=obj -specs=nano.specs -T$(LDSCRIPT) $(LIBDIR) $(LIBS) -Wl,-Map=$(BUILD_DIR)/$(TARGET).map,--cref -Wl,--gc-sections -Wl,--print-memory-usage
+ifeq ($(RTOS),1)
+LDFLAGS += -nostartfiles -fno-inline-functions-called-once -fno-inline-small-functions
+endif
 
 # default action: build all
 all: $(BUILD_DIR)/$(TARGET).elf $(BUILD_DIR)/$(TARGET).hex $(BUILD_DIR)/$(TARGET).bin
@@ -175,6 +201,8 @@ $(BUILD_DIR)/build_id.h: FORCE | $(BUILD_DIR)
 
 $(BUILD_DIR)/runtime.o: $(BUILD_DIR)/build_id.h
 $(BUILD_DIR)/runtime.o: CFLAGS += -include $(BUILD_DIR)/build_id.h
+$(BUILD_DIR)/port.o: CFLAGS += -fno-lto -DSysTick_Handler=xPortSysTickHandler
+$(BUILD_DIR)/portasm.o: CFLAGS += -fno-lto
 
 
 #######################################

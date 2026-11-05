@@ -10,6 +10,11 @@ static inline uint32_t timer_extend_sample(TimerExtend *state, uint32_t ms, uint
     uint32_t delta = (uint16_t)(count - state->count);
     uint32_t coarse = (ms - state->ms) * 1000u;
     int32_t difference = (int32_t)(coarse - delta);
+    /* Reject a counter sample inconsistent with the coarse clock by more
+     * than half a period. In Wokwi TIM3 has occasionally read backwards;
+     * accepting that as a wrap adds almost 65536 us. Keep the previous
+     * sample so that a following coherent read can recover the interval. */
+    if (difference < -32768) return state->us;
     if (difference > 32768)
         delta += ((uint32_t)(difference + 32768) / 65536u) * 65536u;
     state->us += delta;

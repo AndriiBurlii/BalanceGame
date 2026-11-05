@@ -1,14 +1,14 @@
 [wokwi]
 version = 1
-firmware = 'firmware/build/firmware.hex'
-elf = 'firmware/build/firmware.elf'
-vcdFile = 'wokwi.vcd'
-rfc2217ServerPort = 4504
+firmware = "docs/firmware/lab4/firmware.hex"
+elf = "docs/firmware/lab4/firmware.elf"
+vcdFile = 'local/demo/recording.vcd'
+rfc2217ServerPort = 48442
 
 [[chip]]
 name = 'bg-nor'
-binary = 'sim/bg-nor.chip.wasm'
+binary = "sim/lab4-demo/bg-nor.chip.wasm"
 
 [[chip]]
 name = 'bg-buttons'
-binary = 'sim/bg-buttons.chip.wasm'
+binary = "sim/lab4-demo/bg-buttons.chip.wasm"

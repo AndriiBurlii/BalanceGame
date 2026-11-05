@@ -1,11 +1,9 @@
 #include "board.h"
 #include "main.h"
 #include "tx_stream.h"
+#include "bus_pacing.h"
 
 extern UART_HandleTypeDef huart2;
-static ADC_HandleTypeDef adc;
-static bool adc_ready;
-static bool initialize_adc(void);
 static volatile uint16_t rx_head, rx_tail;
 static volatile bool rx_overflow;
 static uint8_t rx_byte, rx_ring[256];
@@ -14,16 +12,26 @@ static volatile uint32_t rx_losses;
 static TxStream tx_stream;
 
 static uint32_t bus_started;
+/* A high-priority, bounded RX ISR prevents UART callbacks from delaying
+ * consumption of consecutive I2C bytes. The super-loop owns the transaction;
+ * only this buffer and index are shared with the ISR. */
+static volatile uint8_t *volatile irq_rx_data;
+static volatile size_t irq_rx_count, irq_rx_index;
+void I2C1_IRQHandler(void) {
+    if (I2C1->ISR & I2C_ISR_RXNE) {
+        uint8_t byte = (uint8_t)I2C1->RXDR;
+        size_t i = irq_rx_index;
+        if (irq_rx_data && i < irq_rx_count) { irq_rx_data[i] = byte; irq_rx_index = i + 1; }
+    }
+}
 
-static void delay_us(uint32_t us) {
-    uint32_t remaining = us * (SystemCoreClock / 1000000u);
-    uint32_t previous = SysTick->VAL;
-    while (remaining) {
-        uint32_t current = SysTick->VAL;
-        uint32_t elapsed = previous >= current ? previous - current : previous + SysTick->LOAD + 1u - current;
-        if (elapsed >= remaining) break;
-        remaining -= elapsed;
-        previous = current;
+/* TIM3 is started by board_lab3_init before any sensor transaction. */
+static void delay_us(uint16_t us) {
+    uint32_t started_ms = HAL_GetTick();
+    uint16_t started_us = (uint16_t)TIM3->CNT;
+    while (!bus_settle_elapsed(started_us, (uint16_t)TIM3->CNT,
+                               (uint32_t)(HAL_GetTick() - started_ms), us)) {
+        /* Preserve the 120-us model settle time and the transaction deadline. */
     }
 }
 /* The synchronous register exchange owns one deadline, including both STARTs.
@@ -68,14 +76,16 @@ static BusResult bus_transfer(void *context, uint8_t address, uint8_t reg,
             }
             break;
         case RX_BEGIN:
+            irq_rx_data = bytes; irq_rx_count = count; irq_rx_index = 0;
+            I2C1->CR1 |= I2C_CR1_RXIE;
             I2C1->CR2 = ((uint32_t)address << 1) | ((uint32_t)count << 16) |
                         I2C_CR2_RD_WRN | I2C_CR2_AUTOEND | I2C_CR2_START;
             index = 0; phase = RX_DATA;
             break;
         case RX_DATA:
-            if (flags & I2C_ISR_RXNE) {
-                bytes[index++] = (uint8_t)I2C1->RXDR;
-                if (index == count) phase = RX_STOP;
+            if (irq_rx_index == count) phase = RX_STOP;
+            else if ((flags & I2C_ISR_STOPF) && !(flags & I2C_ISR_RXNE)) {
+                result = BUS_ERROR; phase = BUS_DONE;
             }
             break;
         case RX_STOP:
@@ -84,6 +94,8 @@ static BusResult bus_transfer(void *context, uint8_t address, uint8_t reg,
         case BUS_DONE: break;
         }
     }
+    I2C1->CR1 &= ~I2C_CR1_RXIE;
+    irq_rx_data = NULL;
     if (result != BUS_OK || (I2C1->ISR & I2C_ISR_BUSY)) {
         I2C1->CR2 |= I2C_CR2_STOP;
         I2C1->CR1 &= ~I2C_CR1_PE;
@@ -94,6 +106,100 @@ static BusResult bus_transfer(void *context, uint8_t address, uint8_t reg,
     return result;
 }
 SensorBus board_sensor_bus(void) { return (SensorBus){NULL, bus_transfer}; }
+
+/* Normal periodic sampling advances in bounded steps; it must not hold the
+ * foreground while the sensor clocks out its 14-byte response. */
+typedef enum { ASYNC_IDLE, ASYNC_REGISTER, ASYNC_STOP, ASYNC_BEGIN_RX,
+               ASYNC_RECEIVE, ASYNC_FINAL_STOP, ASYNC_FINISH } AsyncPhase;
+static struct {
+    AsyncPhase phase;
+    uint8_t address, bytes[14];
+    uint32_t started_ms, ready_us;
+} async_imu;
+static const uint32_t i2c_clear = I2C_ICR_STOPCF | I2C_ICR_NACKCF |
+    I2C_ICR_BERRCF | I2C_ICR_ARLOCF | I2C_ICR_OVRCF;
+
+void board_imu_cancel(void) {
+    if (async_imu.phase == ASYNC_IDLE) return;
+    I2C1->CR1 &= ~I2C_CR1_RXIE;
+    irq_rx_data = NULL;
+    if (I2C1->ISR & I2C_ISR_BUSY) {
+        I2C1->CR2 |= I2C_CR2_STOP;
+        I2C1->CR1 &= ~I2C_CR1_PE;
+        I2C1->CR1 |= I2C_CR1_PE;
+    }
+    I2C1->ICR = i2c_clear;
+    I2C1->CR2 = 0;
+    async_imu.phase = ASYNC_IDLE;
+}
+bool board_imu_begin(uint8_t address) {
+    if (async_imu.phase != ASYNC_IDLE || address > 127u) return false;
+    async_imu.address = address;
+    async_imu.started_ms = HAL_GetTick();
+    I2C1->ICR = i2c_clear;
+    I2C1->CR2 = ((uint32_t)address << 1) | (1u << 16) |
+                I2C_CR2_AUTOEND | I2C_CR2_START;
+    async_imu.ready_us = board_micros() + 120u;
+    async_imu.phase = ASYNC_REGISTER;
+    return true;
+}
+int board_imu_poll(uint8_t data[14], BusResult *result) {
+    if (async_imu.phase == ASYNC_IDLE) { *result = BUS_ERROR; return 1; }
+    uint32_t flags = I2C1->ISR;
+    BusResult error = BUS_OK;
+    if (flags & I2C_ISR_NACKF) error = BUS_NACK;
+    else if (flags & (I2C_ISR_BERR | I2C_ISR_ARLO | I2C_ISR_OVR)) error = BUS_ERROR;
+    /* RX and STOP can finish in hardware while foreground emits a record.
+     * Recognize that completion before checking the foreground deadline. */
+    else if ((async_imu.phase == ASYNC_RECEIVE || async_imu.phase == ASYNC_FINAL_STOP) &&
+             irq_rx_index == sizeof(async_imu.bytes) && (flags & I2C_ISR_STOPF)) {
+        async_imu.ready_us = board_micros() + 120u;
+        async_imu.phase = ASYNC_FINISH;
+    } else if (async_imu.phase != ASYNC_FINISH &&
+               (uint32_t)(HAL_GetTick() - async_imu.started_ms) >= 20u) error = BUS_TIMEOUT;
+    if (error != BUS_OK) { board_imu_cancel(); *result = error; return 1; }
+    if ((int32_t)(board_micros() - async_imu.ready_us) < 0) return 0;
+    switch (async_imu.phase) {
+    case ASYNC_REGISTER:
+        if (flags & I2C_ISR_TXIS) {
+            I2C1->TXDR = 0x3b;
+            async_imu.ready_us = board_micros() + 120u;
+            async_imu.phase = ASYNC_STOP;
+        }
+        break;
+    case ASYNC_STOP:
+        if (flags & I2C_ISR_STOPF) {
+            I2C1->ICR = i2c_clear;
+            async_imu.ready_us = board_micros() + 120u;
+            async_imu.phase = ASYNC_BEGIN_RX;
+        }
+        break;
+    case ASYNC_BEGIN_RX:
+        irq_rx_data = async_imu.bytes; irq_rx_count = sizeof(async_imu.bytes); irq_rx_index = 0;
+        I2C1->CR1 |= I2C_CR1_RXIE;
+        I2C1->CR2 = ((uint32_t)async_imu.address << 1) | (14u << 16) |
+                    I2C_CR2_RD_WRN | I2C_CR2_AUTOEND | I2C_CR2_START;
+        async_imu.phase = ASYNC_RECEIVE;
+        break;
+    case ASYNC_RECEIVE:
+        if (irq_rx_index == sizeof(async_imu.bytes)) async_imu.phase = ASYNC_FINAL_STOP;
+        else if ((flags & I2C_ISR_STOPF) && !(flags & I2C_ISR_RXNE)) {
+            board_imu_cancel(); *result = BUS_ERROR; return 1;
+        }
+        break;
+    case ASYNC_FINAL_STOP:
+        if (flags & I2C_ISR_STOPF) {
+            async_imu.ready_us = board_micros() + 120u;
+            async_imu.phase = ASYNC_FINISH;
+        }
+        break;
+    case ASYNC_FINISH:
+        for (unsigned i = 0; i < sizeof(async_imu.bytes); ++i) data[i] = async_imu.bytes[i];
+        board_imu_cancel(); *result = BUS_OK; return 1;
+    case ASYNC_IDLE: break;
+    }
+    return 0;
+}
 
 /* Called with interrupts masked (or from the UART ISR). A record is only
  * visible after it has been fully copied into the stream. */
@@ -164,20 +270,6 @@ void board_imu_marker(bool on) {
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, on ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }
 void board_led(bool on) { HAL_GPIO_WritePin(GPIOA, GPIO_PIN_5, on ? GPIO_PIN_SET : GPIO_PIN_RESET); }
-bool board_read_pot(uint16_t *value) {
-    if (!adc_ready) adc_ready = initialize_adc();
-    if (!adc_ready) return false;
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_SET);
-    bool ok = HAL_ADC_Start(&adc) == HAL_OK && HAL_ADC_PollForConversion(&adc, 2) == HAL_OK;
-    if (ok) *value = (uint16_t)HAL_ADC_GetValue(&adc);
-    if (HAL_ADC_Stop(&adc) != HAL_OK) ok = false;
-    HAL_GPIO_WritePin(GPIOA, GPIO_PIN_4, GPIO_PIN_RESET);
-    if (!ok) { (void)HAL_ADC_DeInit(&adc); adc_ready = false; }
-    return ok;
-}
-void HAL_ADC_MspInit(ADC_HandleTypeDef *handle) {
-    if (handle->Instance == ADC1) __HAL_RCC_ADC_CLK_ENABLE();
-}
 void board_init(void) {
     GPIO_InitTypeDef gpio = {0};
     __HAL_RCC_GPIOA_CLK_ENABLE(); __HAL_RCC_GPIOB_CLK_ENABLE();
@@ -185,30 +277,10 @@ void board_init(void) {
     gpio.Pin = GPIO_PIN_4; gpio.Mode = GPIO_MODE_OUTPUT_PP; gpio.Pull = GPIO_NOPULL; HAL_GPIO_Init(GPIOA, &gpio);
     gpio.Pin = GPIO_PIN_0; HAL_GPIO_Init(GPIOB, &gpio);
     gpio.Pin = GPIO_PIN_0; gpio.Mode = GPIO_MODE_ANALOG; HAL_GPIO_Init(GPIOA, &gpio);
-    adc_ready = initialize_adc();
     board_lab3_init();
+    HAL_NVIC_SetPriority(I2C1_IRQn, 0, 0); HAL_NVIC_EnableIRQ(I2C1_IRQn);
     HAL_NVIC_SetPriority(USART2_IRQn, 2, 0); HAL_NVIC_EnableIRQ(USART2_IRQn);
     (void)HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
 }
 uint32_t board_rx_time(void) { return last_rx_time; }
 uint32_t board_rx_losses(void) { return rx_losses; }
-static bool initialize_adc(void) {
-    adc = (ADC_HandleTypeDef){0};
-    adc.Instance = ADC1;
-    adc.Init.ClockPrescaler = ADC_CLOCK_SYNC_PCLK_DIV2;
-    adc.Init.Resolution = ADC_RESOLUTION_12B; adc.Init.DataAlign = ADC_DATAALIGN_RIGHT;
-    adc.Init.ScanConvMode = ADC_SCAN_SEQ_FIXED; adc.Init.EOCSelection = ADC_EOC_SINGLE_CONV;
-    adc.Init.NbrOfConversion = 1; adc.Init.ExternalTrigConv = ADC_SOFTWARE_START;
-    adc.Init.ExternalTrigConvEdge = ADC_EXTERNALTRIGCONVEDGE_NONE;
-    adc.Init.Overrun = ADC_OVR_DATA_OVERWRITTEN;
-    adc.Init.SamplingTimeCommon1 = ADC_SAMPLETIME_160CYCLES_5;
-    adc.Init.SamplingTimeCommon2 = ADC_SAMPLETIME_160CYCLES_5;
-    adc.Init.TriggerFrequencyMode = ADC_TRIGGER_FREQ_LOW;
-    adc_ready = HAL_ADC_Init(&adc) == HAL_OK;
-    ADC_ChannelConfTypeDef channel = {0};
-    channel.Channel = ADC_CHANNEL_0; channel.Rank = ADC_RANK_CHANNEL_NUMBER;
-    channel.SamplingTime = ADC_SAMPLINGTIME_COMMON_1;
-    if (adc_ready) adc_ready = HAL_ADC_ConfigChannel(&adc, &channel) == HAL_OK;
-    if (adc_ready) adc_ready = HAL_ADCEx_Calibration_Start(&adc) == HAL_OK;
-    return adc_ready;
-}

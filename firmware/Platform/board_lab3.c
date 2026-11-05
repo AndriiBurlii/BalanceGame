@@ -1,8 +1,11 @@
 #include "board.h"
 #include "main.h"
-#include "timer_extend.h"
+#include "systick_micros.h"
+#ifdef BALANCE_RTOS
+#include "rtos_app.h"
+#endif
 static volatile uint32_t button_edge;
-static TimerExtend timer_state;
+static uint32_t last_micros;
 static uint32_t nor_trace;
 void board_lab3_init(void) {
     GPIO_InitTypeDef gpio = {0};
@@ -24,19 +27,26 @@ void board_lab3_init(void) {
     TIM3->CR1 = 0; TIM3->PSC = SystemCoreClock / 1000000u - 1u;
     TIM3->ARR = 65535; TIM3->EGR = TIM_EGR_UG; TIM3->SR = 0;
     TIM3->DIER = 0;
-    timer_state.ms = board_millis(); timer_state.us = timer_state.ms * 1000u;
-    timer_state.count = (uint16_t)TIM3->CNT;
     TIM3->CR1 = TIM_CR1_CEN;
 }
 uint32_t board_micros(void) {
     uint32_t mask = __get_PRIMASK(); __disable_irq();
-    uint32_t value = timer_extend_sample(&timer_state, board_millis(), (uint16_t)TIM3->CNT);
+    uint32_t ms = board_millis(), reload = SysTick->LOAD, value = SysTick->VAL;
+    int pending = (SCB->ICSR & SCB_ICSR_PENDSTSET_Msk) != 0;
+    if (pending) value = SysTick->VAL;
+    uint32_t result = systick_micros_monotonic(&last_micros,
+        systick_micros_sample(ms, reload, value, pending));
     if (!mask) __enable_irq();
-    return value;
+    return result;
 }
 void EXTI0_1_IRQHandler(void) { HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_1); }
 void HAL_GPIO_EXTI_Rising_Callback(uint16_t pin) {
-    if (pin == GPIO_PIN_1) button_edge = board_micros();
+    if (pin == GPIO_PIN_1) {
+        button_edge = board_micros();
+#ifdef BALANCE_RTOS
+        rtos_button_isr();
+#endif
+    }
 }
 uint32_t board_button_time(void) { return button_edge; }
 void board_probe(unsigned channel, bool on) {

@@ -6,15 +6,15 @@
     {
       "type": "board-st-nucleo-c031c6",
       "id": "nucleo",
-      "top": 30,
-      "left": 20,
+      "top": 40,
+      "left": 150,
       "attrs": {}
     },
     {
       "type": "wokwi-mpu6050",
       "id": "imu",
       "top": -100,
-      "left": 290,
+      "left": 475,
       "attrs": {
         "accelZ": "1"
       }
@@ -22,8 +22,8 @@
     {
       "type": "wokwi-resistor",
       "id": "r1",
-      "top": -160,
-      "left": 150,
+      "top": -155,
+      "left": 330,
       "attrs": {
         "value": "4700"
       }
@@ -31,8 +31,8 @@
     {
       "type": "wokwi-resistor",
       "id": "r2",
-      "top": -130,
-      "left": 150,
+      "top": -125,
+      "left": 330,
       "attrs": {
         "value": "4700"
       }
@@ -40,8 +40,8 @@
     {
       "type": "wokwi-logic-analyzer",
       "id": "logic",
-      "top": -100,
-      "left": 520,
+      "top": 190,
+      "left": 610,
       "attrs": {
         "channelNames": "STORE,NOR_BUSY,UART_TX,BUTTON,ADC_MARK,RESPONSE,UART_RX,IMU_MARK",
         "bufferSize": "4000000",
@@ -51,8 +51,8 @@
     {
       "type": "wokwi-pushbutton",
       "id": "start",
-      "top": 190,
-      "left": 290,
+      "top": 180,
+      "left": -115,
       "attrs": {
         "color": "green",
         "bounce": "1"
@@ -61,22 +61,22 @@
     {
       "type": "chip-bg-nor",
       "id": "scores",
-      "top": 290,
-      "left": 300,
+      "top": 335,
+      "left": 545,
       "attrs": {}
     },
     {
       "type": "chip-bg-buttons",
       "id": "fixture",
-      "top": 190,
-      "left": 510,
+      "top": 300,
+      "left": -115,
       "attrs": {}
     },
     {
       "type": "wokwi-potentiometer",
       "id": "difficulty",
-      "top": 50,
-      "left": 290,
+      "top": 15,
+      "left": -120,
       "attrs": {
         "value": "512"
       }

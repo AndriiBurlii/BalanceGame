@@ -25,6 +25,9 @@
 #include <stdio.h>
 #include "runtime.h"
 #include "board.h"
+#ifdef BALANCE_RTOS
+#include "rtos_app.h"
+#endif
 
 /* USER CODE END Includes */
 
@@ -105,6 +108,9 @@ int main(void)
   MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
   runtime_init();
+#ifdef BALANCE_RTOS
+  rtos_start();
+#endif
   /* USER CODE END 2 */
 
   /* Infinite loop */

@@ -6,6 +6,10 @@
 #include <stdint.h>
 void board_init(void);
 SensorBus board_sensor_bus(void);
+bool board_imu_begin(uint8_t address);
+/* 0: pending, 1: completed; the result is valid when completed. */
+int board_imu_poll(uint8_t data[14], BusResult *result);
+void board_imu_cancel(void);
 bool board_read_pot(uint16_t *value);
 bool board_button(void);
 uint32_t board_millis(void);
