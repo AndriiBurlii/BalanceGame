@@ -7,6 +7,7 @@
 static uint32_t clock_ms;
 static uint16_t pot=2048;
 static unsigned read_cost_ms;
+static unsigned stats_line_cost_ms;
 static bool media_missing;
 static bool pressed,led,adc_works=true,rx_overflow;
 static unsigned tx_space=2047,reads;
@@ -52,6 +53,15 @@ void board_reboot(void){}
 unsigned board_stack_used(void){return 0;}
 unsigned board_heap_peak(void){return 0;}
 SensorBus board_sensor_bus(void){return (SensorBus){0,transfer_bus};}
+static uint8_t async_address;
+static bool delayed_reads;
+static uint32_t async_ready;
+bool board_imu_begin(uint8_t address){async_address=address;async_ready=clock_ms+3;return true;}
+int board_imu_poll(uint8_t data[14],BusResult *result){
+    if(delayed_reads && (int32_t)(clock_ms-async_ready)<0)return 0;
+    *result=transfer_bus(0,async_address,0x3b,data,14,1);return 1;
+}
+void board_imu_cancel(void){}
 bool board_read_pot(uint16_t *value){*value=pot;return adc_works;}
 bool board_button(void){return pressed;}
 uint32_t board_millis(void){return clock_ms;}
@@ -64,6 +74,7 @@ void board_tx_service(void) {}
 uint32_t board_tx_errors(void) { return 0; }
 bool board_tx_write(const uint8_t *bytes, size_t count) {
     if (count>tx_space) return false;
+    if (count >= 10 && !memcmp(bytes, "STAT name=", 10)) clock_ms += stats_line_cost_ms;
     assert(output_len+count<sizeof(output));
     memcpy(output+output_len,bytes,count);output_len+=count;output[output_len]=0;return true;
 }
@@ -78,7 +89,7 @@ static void calibrate(void){
 static void reset(void){
     clock_ms=0;rx_head=rx_tail=output_len=0;output[0]=0;
     pressed=led=rx_overflow=false;adc_works=true;bus_failure=BUS_OK;
-    pot=2048;tx_space=2047;read_cost_ms=0;media_missing=false;memset(persistent,255,sizeof(persistent));media_ready=0;runtime_init();
+    pot=2048;tx_space=2047;read_cost_ms=stats_line_cost_ms=0;delayed_reads=false;media_missing=false;memset(persistent,255,sizeof(persistent));media_ready=0;runtime_init();
 }
 int main(void){
     reset();assert(strstr(output,"BalanceGame build="));
@@ -108,9 +119,10 @@ int main(void){
     assert(runtime_game()->state==GAME_READY);
     adc_works=true;advance(50);
     pressed=true;advance(29);assert(runtime_game()->state==GAME_READY);
-    advance(2);assert(runtime_game()->state==GAME_COUNTDOWN);
+    advance(2);assert(runtime_game()->state==GAME_READY);
+    advance(1);assert(runtime_game()->state==GAME_COUNTDOWN);
     advance(100);assert(runtime_game()->state==GAME_COUNTDOWN);
-    pressed=false;advance(31);pressed=true;advance(31);
+    pressed=false;advance(32);pressed=true;advance(32);
     assert(runtime_game()->result.outcome==GAME_ABORTED);
     send("bringup\n");advance(4001);assert(!led && strstr(output,"tick=4"));
     send("unknown\n");assert(strstr(output,"command=unknown accepted=0"));
@@ -153,6 +165,13 @@ int main(void){
     assert(perf_stats[PERF_IMU].missed>0 && perf_stats[PERF_IMU].max>=3000);
     printf("runtime host injected 3ms bus / 1ms release: imu n=%u max_us=%u missed=%u jitter_max_us=%d; not hardware timings PASS\n",
         perf_stats[PERF_IMU].count,perf_stats[PERF_IMU].max,perf_stats[PERF_IMU].missed,perf_stats[PERF_IMU].jitter_max);
+    reset();calibrate();send("quiet on\nstats reset\n");delayed_reads=true;advance(200);
+    assert(perf_stats[PERF_IMU].count>=9 && perf_stats[PERF_GAME].count>=195);
+    assert(perf_stats[PERF_GAME].missed==0);
+    puts("runtime host: delayed sensor response leaves game polling active PASS");
+    stats_line_cost_ms=12;send("stats\n");advance(120);
+    assert(runtime_game()->state==GAME_READY);
+    puts("runtime host: sensor sampling continues between slow statistics lines PASS");
     reset();media_missing=true;runtime_init();calibrate();send("start\n");
     assert(runtime_game()->state==GAME_READY);
     media_missing=false;send("recover\nstart\n");assert(runtime_game()->state==GAME_COUNTDOWN);

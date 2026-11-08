@@ -52,6 +52,22 @@ int main(void){
     GameResult overflow=result(505);assert(!score_store_submit(&s,&overflow) && s.queue_lost==1);
     unavailable=true;assert(score_store_step(&s,++now) && !s.available);unavailable=false;busy=0;
     assert(score_store_open(&s,media(),&h) && s.last_number==500);
+    /* Power can stop a sector erase after only a prefix has become 0xff.
+     * Reach the next sector boundary while keeping the newest 32 records in
+     * the preceding sector, then restart from each preserved partial image. */
+    for(unsigned i=501;i<=512;++i){GameResult g=result(i);assert(score_store_submit(&s,&g));drain(&s);}
+    assert(s.cursor==4096 && s.last_number==512);
+    memcpy(baseline,flash,sizeof(flash));
+    const unsigned erase_cuts[]={0,1,15,16,31,32,63,128,2048,4095,4096};
+    for(unsigned i=0;i<sizeof(erase_cuts)/sizeof(erase_cuts[0]);++i){
+        memcpy(flash,baseline,sizeof(flash));memset(flash+4096,255,erase_cuts[i]);
+        assert(score_store_open(&s,media(),&h) && s.last_number==512 && h.count==32);
+        for(unsigned j=0;j<32;++j)assert(h.entries[j].number==481+j);
+        GameResult g=result(513);assert(score_store_submit(&s,&g));drain(&s);
+        assert(score_store_open(&s,media(),&h) && s.last_number==513 && h.count==32);
+        assert(h.entries[31].outcome==GAME_ABORTED);
+    }
     puts("store: 500 results, sector rotation, last-32 order, 32 torn prefixes, 32 corrupt bytes, queue/fault recovery PASS");
+    puts("store host power images: 11 partial sector erase positions, previous last-32 intact, next append/restart PASS");
     return 0;
 }

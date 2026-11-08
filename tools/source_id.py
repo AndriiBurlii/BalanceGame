@@ -6,7 +6,8 @@ import hashlib
 root = Path(__file__).resolve().parents[1]
 def firmware_files():
     paths = [p for p in (root / 'firmware').rglob('*') if p.is_file()
-             and 'build' not in p.relative_to(root / 'firmware').parts]
+             and not any(part == 'build' or part.startswith('build-')
+                         for part in p.relative_to(root / 'firmware').parts)]
     simulation = [p for p in (root / 'sim').glob('*') if p.is_file()]
     return sorted(paths + simulation + [root / 'diagram.json', root / 'wokwi.toml', Path(__file__).resolve()])
 

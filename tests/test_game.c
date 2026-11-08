@@ -145,14 +145,16 @@ static void debounce(void) {
     assert(!button_poll(&b, false, 20));
     assert(!button_poll(&b, true, 25));
     assert(!button_poll(&b, true, 54));
-    assert(button_poll(&b, true, 55));
+    assert(!button_poll(&b, true, 55));
+    assert(button_poll(&b, true, 56));
     assert(!button_poll(&b, true, 500));
     assert(!button_poll(&b, false, 501));
     assert(!button_poll(&b, true, 510));
     assert(!button_poll(&b, false, 520));
-    assert(!button_poll(&b, false, 550));
+    assert(!button_poll(&b, false, 551));
     assert(!button_poll(&b, true, 560));
-    assert(button_poll(&b, true, 590));
+    assert(!button_poll(&b, true, 590));
+    assert(button_poll(&b, true, 591));
 }
 int main(void) {
     three_rounds(); interruptions(); deadline(false); deadline(true);
