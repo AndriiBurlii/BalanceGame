@@ -1,0 +1,48 @@
+{
+  "vcd_sha256": "6fae453a8ae611efc111b76988f775ebada7eec3eeb057376b3d86a5af8faca4",
+  "duration_s": 219.6068433,
+  "channels": [
+    "STORE",
+    "NOR_BUSY",
+    "UART_TX",
+    "BUTTON",
+    "ADC_MARK",
+    "RESPONSE",
+    "UART_RX",
+    "IMU_MARK"
+  ],
+  "imu_pulses": 10956,
+  "imu_period_us": {
+    "min": 15565.7,
+    "median": 20000.325,
+    "max": 24106.125
+  },
+  "measurements": [
+    {
+      "time_ns": 14070326000,
+      "text": "MEASURE t_ms=14064 t_us=14065022 window_us=13825902 task_us=2421986 active_permille=175 polling_cpu=1000 stack=1188 heap_peak=0"
+    },
+    {
+      "time_ns": 21336414275,
+      "text": "MEASURE t_ms=5266 t_us=5266789 window_us=5026611 task_us=870899 active_permille=173 polling_cpu=1000 stack=1156 heap_peak=0"
+    }
+  ],
+  "boot": [
+    {
+      "time_ns": 243440525,
+      "text": "BalanceGame build=8c18e6c37d99 state=uncalibrated storage=SPI_NOR ready=1 restored=0 t_ms=239 t_us=239196"
+    },
+    {
+      "time_ns": 16064270500,
+      "text": "\u0000\u0000BalanceGame build=8c18e6c37d99 state=uncalibrated storage=SPI_NOR ready=1 restored=1 t_ms=240 t_us=240253"
+    }
+  ],
+  "pre_reset_stats_window_period_us": {
+    "count": 690,
+    "min": 15906.95,
+    "median": 20001.85,
+    "max": 24048.275,
+    "firmware_jitter_min_us": -4026,
+    "firmware_jitter_max_us": 3984
+  }
+}

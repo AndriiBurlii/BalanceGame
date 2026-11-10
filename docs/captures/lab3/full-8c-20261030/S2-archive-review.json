@@ -1,0 +1,36 @@
+{
+  "created": "2026-10-30T17:35:56.319305+02:00",
+  "vcd": "docs/captures/lab3/full-8c-20261030/S2-cleanup.vcd",
+  "vcd_sha256": "976fe32cb6e1fd77b72725acc40d4ff907bbe2540ee014870a9d7028fcf7707f",
+  "elf_sha256": "97fd48b7c59fbe65eb6ebf6388b03f0680c087b05a4b8a4961a1118a3cc6266a",
+  "source_id": "8c18e6c37d99",
+  "vcd_timescale": "1 ns",
+  "vcd_end_s": 1001.827094025,
+  "vcd_uart_lines": 5252,
+  "vcd_timestamp_count": 5043,
+  "vcd_first_t_ms": 239,
+  "vcd_last_t_ms": 1001639,
+  "vcd_uart_observed_interval_s": 1001.4,
+  "vcd_timestamp_regressions": 0,
+  "vcd_max_timestamp_gap_ms": 202,
+  "vcd_boots": [
+    {
+      "vcd_s": 0.243440525,
+      "text": "BalanceGame build=8c18e6c37d99 state=uncalibrated storage=SPI_NOR ready=1 restored=0 t_ms=239 t_us=239196"
+    }
+  ],
+  "imu_pulses": 50078,
+  "adc_pulses": 20033,
+  "collector_sha256": "ed3cb0c261152a6dc048cd0c7d68175400d13a8cce415e8e27bf034c10f9d52d",
+  "collector_first_t_ms": 120151,
+  "collector_last_t_ms": 3201439,
+  "collector_observed_interval_s": 3081.288,
+  "collector_regressions": 0,
+  "collector_boot_banners": 0,
+  "collector_commits": 102,
+  "collector_end_reason": "operator_interrupt_usage_threshold",
+  "required_continuous_s": 3600,
+  "collector_shortfall_at_last_byte_s": 518.712,
+  "result": "FAIL: archive does not prove a continuous 3600 s MCU interval; VCD ends well before collector stopped and UART after collector stop is unobserved. Simulator was stopped; intervals from a new run cannot be combined.",
+  "plan": "On separate fresh GUI authorization, verify source ID and ELF hash; run a new uninterrupted S2 for >=3600 s MCU with collector attached through completion, no resets, final stats/export, and retain inputs, raw log, manifest, timing provenance and independent VCD within its observed buffer limit. Then run remaining S3/boundary/fault/power tests and cleanup."
+}

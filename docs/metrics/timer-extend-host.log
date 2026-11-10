@@ -1,0 +1,3 @@
+drift sign -1: unwrap PASS, old discontinuities=2
+drift sign 1: unwrap PASS, old discontinuities=2
+5000s, both drift directions, 32-bit wrap and 200ms gap: PASS; simulated, not MCU evidence

@@ -1,0 +1,2 @@
+NOR wasm model: JEDEC, erased read, WEL/WIP, read/program, no-WREN rejection, partial program cut, erase PASS
+Scope: WebAssembly model under a host API stub, not an MCU or Wokwi simulation.

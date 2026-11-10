@@ -1,0 +1,65 @@
+{
+  "started_at": "2026-10-29T21:10:55.713425+02:00",
+  "ended_at": "2026-10-29T21:11:04.730352+02:00",
+  "port": 4504,
+  "wall_seconds": 9.01693525,
+  "mcu_start_ms": 5422,
+  "mcu_end_ms": 240,
+  "reset_count": 0,
+  "reset_pending": true,
+  "end_reason": "schedule_complete",
+  "sent": [
+    {
+      "mcu_observed_ms": 6439,
+      "relative_mcu_seconds": 1.017,
+      "wall_seconds": 1.440433334,
+      "text": "calibrate"
+    },
+    {
+      "mcu_observed_ms": 8439,
+      "relative_mcu_seconds": 3.017,
+      "wall_seconds": 3.439478667,
+      "text": "start"
+    },
+    {
+      "mcu_observed_ms": 9039,
+      "relative_mcu_seconds": 3.617,
+      "wall_seconds": 4.039201,
+      "text": "abort"
+    },
+    {
+      "mcu_observed_ms": 10439,
+      "relative_mcu_seconds": 5.017,
+      "wall_seconds": 5.440551417,
+      "text": "nor"
+    },
+    {
+      "mcu_observed_ms": 11441,
+      "relative_mcu_seconds": 6.019,
+      "wall_seconds": 6.440450209,
+      "text": "stats"
+    },
+    {
+      "mcu_observed_ms": 13441,
+      "relative_mcu_seconds": 8.019,
+      "wall_seconds": 8.438760375,
+      "text": "reset"
+    },
+    {
+      "mcu_observed_ms": 240,
+      "relative_mcu_seconds": 4294962.114,
+      "wall_seconds": 8.705652792,
+      "text": "export"
+    },
+    {
+      "mcu_observed_ms": 240,
+      "relative_mcu_seconds": 4294962.114,
+      "wall_seconds": 8.714968375,
+      "text": "stats"
+    }
+  ],
+  "remaining": [],
+  "schedule_sha256": "44c03def7f516325da0cd80bce5c89eaee8fb621ff0a80199cfd31ed58800788",
+  "log_sha256": "b41b7b64e38fb3a9c2884a7e6a8db2edda4927f691f89327a4ca5463697b5395",
+  "timing_scope": "Schedule clock is observed MCU t_ms; host time only records test transport duration"
+}

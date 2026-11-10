@@ -1,0 +1,22 @@
+{
+  "build_id": "7c6d9a6b7327",
+  "created": "2026-10-29T21:23:20.628839+02:00",
+  "files": {
+    "firmware/build/firmware.elf": "7647699331456e3c6edfffc84569e36184b57aa4499f434c6bb4ed7fb7d6c532",
+    "firmware/build/firmware.hex": "7e32e156316f5812f4dca2de74c7ac5a06c52acadc64e3f097db256822655ba8",
+    "sim/bg-nor.chip.wasm": "4852bc303279f81f6aaeb79f8ae19ac76a0ed1e06a5cd9e1eb452870dd31a6be",
+    "sim/bg-buttons.chip.wasm": "064e4587d611fe7e544671942cade1ebc57b808721e5155cfcd7741cb4a60e45",
+    "diagram.json": "eb1f30e26e9eb740f8e71990fa44bc04455c0719a87700d3d4850cb5ed2faa4e",
+    "wokwi.toml": "7ba469ffe12a82bd1ee7f6899beb4c21db6ebb53acd9a0db37c9e54b99d5ea9b",
+    "tools/run_lab3.py": "46380dd3066055c46a4c9d2d474ca1a2a217651c801607cd727d582c60195102",
+    "docs/captures/lab3/gate-7c6d9a6b7327/logic.vcd": "0a9fd44efd0fffcbc68fa73c0653edbb9aec00b420aad676f4e7f8c6b5d34e98",
+    "docs/captures/lab3/gate-7c6d9a6b7327/repeat-uart.log": "a0b88adaa562362919c88bfe42917abdc7722e71e4df34fe7db6cf2ca4ac10e9",
+    "docs/captures/lab3/gate-7c6d9a6b7327/repeat-uart.session.json": "c455a1c4adb3bbaf74b5e677c0f907443003c48238f868cf19a6b57652007b54",
+    "docs/captures/lab3/final-7c6d9a6b7327/S1.log": "4a3c7095e789ef34f94838cc6e6abb0b4b0abd41b4da07c27c70c98b52f48f95",
+    "docs/captures/lab3/final-7c6d9a6b7327/S1.session.json": "cc51e3585a592eb8e433fd514c0001235bfdf13d9be4c5b6eaba90a2eb22f8ef",
+    "docs/captures/lab3/final-7c6d9a6b7327/S1.json": "789f04cba1d93092fcf58375b7018497ad1d5dc9a39860eaf93d9054fb011be4"
+  },
+  "gate": "committed games1/2, MCU reset restored2 and export; VCD IMU median 20007.2375us. First reset recorder failure saved, corrected runner repeated.",
+  "ongoing": "S2, no elapsed hour claim before completion",
+  "scope": "Wokwi/custom NOR model, not physical silicon"
+}

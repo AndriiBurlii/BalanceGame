@@ -1,0 +1,276 @@
+{
+  "source_sha256": "33df5e6b4079b5f836c4636b13836751359aff1e42ba3b5cd1555f8cd3844d5c",
+  "end_ns": 1000441292700,
+  "decoded_lines": 5238,
+  "selected": [
+    {
+      "time_ns": 243451275,
+      "text": "BalanceGame build=7c6d9a6b7327 state=uncalibrated storage=SPI_NOR ready=1 restored=0 t_ms=239 t_us=239205"
+    },
+    {
+      "time_ns": 97465913300,
+      "text": "MEASURE t_ms=97462 t_us=97460273 window_us=90393617 task_us=15551117 active_permille=172 polling_cpu=1000 stack=1128 heap_peak=0"
+    },
+    {
+      "time_ns": 163279580300,
+      "text": "persist game=1 queued=1 pending=1"
+    },
+    {
+      "time_ns": 163284858375,
+      "text": "export=begin count=1 overwritten=0"
+    },
+    {
+      "time_ns": 163304320825,
+      "text": "export=end count=1"
+    },
+    {
+      "time_ns": 163326095725,
+      "text": "persist game=1 committed=1"
+    },
+    {
+      "time_ns": 193278912150,
+      "text": "persist game=2 queued=1 pending=1"
+    },
+    {
+      "time_ns": 193284190225,
+      "text": "persist game=2 committed=1"
+    },
+    {
+      "time_ns": 223298305950,
+      "text": "persist game=3 queued=1 pending=1"
+    },
+    {
+      "time_ns": 223303580450,
+      "text": "persist game=3 committed=1"
+    },
+    {
+      "time_ns": 253297682225,
+      "text": "persist game=4 queued=1 pending=1"
+    },
+    {
+      "time_ns": 253302959750,
+      "text": "persist game=4 committed=1"
+    },
+    {
+      "time_ns": 283277065025,
+      "text": "persist game=5 queued=1 pending=1"
+    },
+    {
+      "time_ns": 283282340525,
+      "text": "persist game=5 committed=1"
+    },
+    {
+      "time_ns": 313276425475,
+      "text": "persist game=6 queued=1 pending=1"
+    },
+    {
+      "time_ns": 313281700675,
+      "text": "persist game=6 committed=1"
+    },
+    {
+      "time_ns": 343275794375,
+      "text": "persist game=7 queued=1 pending=1"
+    },
+    {
+      "time_ns": 343281070425,
+      "text": "persist game=7 committed=1"
+    },
+    {
+      "time_ns": 373295181075,
+      "text": "persist game=8 queued=1 pending=1"
+    },
+    {
+      "time_ns": 373300458250,
+      "text": "persist game=8 committed=1"
+    },
+    {
+      "time_ns": 403294557425,
+      "text": "persist game=9 queued=1 pending=1"
+    },
+    {
+      "time_ns": 403299834175,
+      "text": "persist game=9 committed=1"
+    },
+    {
+      "time_ns": 433294170300,
+      "text": "persist game=10 queued=1 pending=1"
+    },
+    {
+      "time_ns": 433299596950,
+      "text": "persist game=10 committed=1"
+    },
+    {
+      "time_ns": 463255829550,
+      "text": "export=begin count=10 overwritten=0"
+    },
+    {
+      "time_ns": 463289745200,
+      "text": "persist game=11 queued=1 pending=1"
+    },
+    {
+      "time_ns": 463323226050,
+      "text": "persist game=11 committed=1"
+    },
+    {
+      "time_ns": 463425928050,
+      "text": "export=end count=10"
+    },
+    {
+      "time_ns": 493272918900,
+      "text": "persist game=12 queued=1 pending=1"
+    },
+    {
+      "time_ns": 493278345050,
+      "text": "persist game=12 committed=1"
+    },
+    {
+      "time_ns": 523292182450,
+      "text": "persist game=13 queued=1 pending=1"
+    },
+    {
+      "time_ns": 523297609850,
+      "text": "persist game=13 committed=1"
+    },
+    {
+      "time_ns": 553291583700,
+      "text": "persist game=14 queued=1 pending=1"
+    },
+    {
+      "time_ns": 553297009875,
+      "text": "persist game=14 committed=1"
+    },
+    {
+      "time_ns": 583290958700,
+      "text": "persist game=15 queued=1 pending=1"
+    },
+    {
+      "time_ns": 583296386450,
+      "text": "persist game=15 committed=1"
+    },
+    {
+      "time_ns": 613290339700,
+      "text": "persist game=16 queued=1 pending=1"
+    },
+    {
+      "time_ns": 613295768400,
+      "text": "persist game=16 committed=1"
+    },
+    {
+      "time_ns": 643289683950,
+      "text": "persist game=17 queued=1 pending=1"
+    },
+    {
+      "time_ns": 643295111700,
+      "text": "persist game=17 committed=1"
+    },
+    {
+      "time_ns": 673269168325,
+      "text": "persist game=18 queued=1 pending=1"
+    },
+    {
+      "time_ns": 673274593975,
+      "text": "persist game=18 committed=1"
+    },
+    {
+      "time_ns": 703288461450,
+      "text": "persist game=19 queued=1 pending=1"
+    },
+    {
+      "time_ns": 703293887550,
+      "text": "persist game=19 committed=1"
+    },
+    {
+      "time_ns": 733267803375,
+      "text": "persist game=20 queued=1 pending=1"
+    },
+    {
+      "time_ns": 733273231675,
+      "text": "persist game=20 committed=1"
+    },
+    {
+      "time_ns": 763255501025,
+      "text": "export=begin count=20 overwritten=0"
+    },
+    {
+      "time_ns": 763331499525,
+      "text": "persist game=21 queued=1 pending=1"
+    },
+    {
+      "time_ns": 763364982175,
+      "text": "persist game=21 committed=1"
+    },
+    {
+      "time_ns": 763567366425,
+      "text": "export=end count=20"
+    },
+    {
+      "time_ns": 793266601100,
+      "text": "persist game=22 queued=1 pending=1"
+    },
+    {
+      "time_ns": 793272026350,
+      "text": "persist game=22 committed=1"
+    },
+    {
+      "time_ns": 823265937375,
+      "text": "persist game=23 queued=1 pending=1"
+    },
+    {
+      "time_ns": 823271363275,
+      "text": "persist game=23 committed=1"
+    },
+    {
+      "time_ns": 853285340950,
+      "text": "persist game=24 queued=1 pending=1"
+    },
+    {
+      "time_ns": 853290769450,
+      "text": "persist game=24 committed=1"
+    },
+    {
+      "time_ns": 883284711125,
+      "text": "persist game=25 queued=1 pending=1"
+    },
+    {
+      "time_ns": 883290137525,
+      "text": "persist game=25 committed=1"
+    },
+    {
+      "time_ns": 913264080350,
+      "text": "persist game=26 queued=1 pending=1"
+    },
+    {
+      "time_ns": 913269507525,
+      "text": "persist game=26 committed=1"
+    },
+    {
+      "time_ns": 943263442350,
+      "text": "persist game=27 queued=1 pending=1"
+    },
+    {
+      "time_ns": 943268868850,
+      "text": "persist game=27 committed=1"
+    },
+    {
+      "time_ns": 973282838200,
+      "text": "persist game=28 queued=1 pending=1"
+    },
+    {
+      "time_ns": 973288266900,
+      "text": "persist game=28 committed=1"
+    }
+  ],
+  "interpretation": {
+    "confirmed_build": "7c6d9a6b7327 from decoded boot",
+    "capture_duration_s": 1000.4412927,
+    "scope": "S1 plus early S2; no decoded S3 button EVT; not full hour",
+    "s1_common_window": "stats reset line start 7.070124550 s to MEASURE line start 97.465913300 s",
+    "imu_edges": 4519,
+    "period_us": {
+      "median": 20007.325,
+      "min": 19907.325,
+      "max": 20114.6
+    },
+    "comparison": "S1 firmware jitter -94/+114 us; VCD period deviation -92.675/+114.6 us, approximately agrees within instrumentation/line-window differences. S2 full-hour timer stats remain invalid."
+  }
+}

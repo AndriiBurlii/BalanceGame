@@ -1,0 +1,170 @@
+{
+  "input": "docs/captures/lab3/final-7c6d9a6b7327/S1.log",
+  "sha256": "4a3c7095e789ef34f94838cc6e6abb0b4b0abd41b4da07c27c70c98b52f48f95",
+  "scope": "MCU-sourced UART fields; host receipt timestamps are not execution timings",
+  "builds": [],
+  "snapshots": [
+    {
+      "measure": {
+        "t_ms": 97462,
+        "t_us": 97460273,
+        "window_us": 90393617,
+        "task_us": 15551117,
+        "active_permille": 172,
+        "polling_cpu": 1000,
+        "stack": 1128,
+        "heap_peak": 0
+      },
+      "tasks": [
+        {
+          "name": "adc",
+          "n": 1808,
+          "min_us": 85,
+          "avg_us": 89,
+          "max_us": 155,
+          "jitter_min_us": -3867,
+          "jitter_max_us": 3872,
+          "missed": 0,
+          "late_max_us": 3000,
+          "deadline_misses": 0
+        },
+        {
+          "name": "imu",
+          "n": 4519,
+          "min_us": 2275,
+          "avg_us": 2307,
+          "max_us": 2574,
+          "jitter_min_us": -94,
+          "jitter_max_us": 114,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "button",
+          "n": 0,
+          "min_us": 0,
+          "avg_us": 0,
+          "max_us": 0,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "command",
+          "n": 1,
+          "min_us": 644,
+          "avg_us": 644,
+          "max_us": 644,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "game",
+          "n": 80375,
+          "min_us": 37,
+          "avg_us": 41,
+          "max_us": 112,
+          "jitter_min_us": -811,
+          "jitter_max_us": 3923,
+          "missed": 10023,
+          "late_max_us": 3000,
+          "deadline_misses": 4972
+        },
+        {
+          "name": "store",
+          "n": 0,
+          "min_us": 0,
+          "avg_us": 0,
+          "max_us": 0,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "export",
+          "n": 0,
+          "min_us": 0,
+          "avg_us": 0,
+          "max_us": 0,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "status",
+          "n": 452,
+          "min_us": 3628,
+          "avg_us": 3659,
+          "max_us": 3668,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "retry",
+          "n": 0,
+          "min_us": 0,
+          "avg_us": 0,
+          "max_us": 0,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "loop",
+          "n": 1099758,
+          "min_us": 44,
+          "avg_us": 63,
+          "max_us": 3905,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        }
+      ],
+      "events": {
+        "command_n": 1,
+        "command_avg_us": 65,
+        "command_max_us": 65,
+        "button_n": 0,
+        "button_avg_us": 0,
+        "button_max_us": 0,
+        "rx_lost": 0,
+        "tx_dropped": 0
+      },
+      "store": {
+        "available": 1,
+        "phase": 0,
+        "queued": 0,
+        "durable": 0,
+        "rejected": 0,
+        "failures": 0,
+        "lost": 0,
+        "cursor": 0
+      }
+    }
+  ],
+  "button_events": [],
+  "outcomes": {},
+  "complete_snapshot_count": 1,
+  "unproven": [
+    "physical timing/power",
+    "UART wire response deadline without VCD correlation",
+    "S2 >=3600 MCU seconds unless window_us proves it"
+  ]
+}

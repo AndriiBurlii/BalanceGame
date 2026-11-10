@@ -1,0 +1,16 @@
+{
+  "recorded": "2026-11-01T11:52:27.522385+02:00",
+  "source_id": "8c18e6c37d99",
+  "fixture_parent_id": 59,
+  "gui_stopped": true,
+  "window_closed": true,
+  "port_4504_listening": false,
+  "collector_stopped": true,
+  "vcds": {
+    "S3.vcd": "2b5263f64ee67e9e99346d3050f705a288248297e498f70ca9f2b4da46e4188e",
+    "cut-commit.vcd": "4dd0c57474cbe940ee2a6bb340291e07a7f8f92c148cf1433f7f39addf84c4a5",
+    "cut-erase.vcd": "7967bfed39833da2bc42c44682d50565047fea650191abc43eda657bc59bc431",
+    "boundary-fault-power.vcd": "5d8f8e23e0122c9340a0fe0d735668242733db2bad2cec3aa62ca29e06d8fa5f"
+  },
+  "notes": "S3, boundary/fault/body cut, isolated commit cut and isolated erase cut each retained raw/session/VCD; first combined commit attempt was not exercised because recovery left game fault, separate clean commit experiment succeeded. Model-only power cut; physical test not claimed."
+}

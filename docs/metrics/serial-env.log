@@ -1,0 +1,6 @@
+Collecting pyserial==3.5
+  Using cached pyserial-3.5-py2.py3-none-any.whl (90 kB)
+Installing collected packages: pyserial
+Successfully installed pyserial-3.5
+WARNING: You are using pip version 21.2.4; however, version 26.0.1 is available.
+You should consider upgrading via the '/Users/pliffdax/Projects/university/Study/People/Бурлій Андрій Євгенійович/2026-Fall/SP/Lab03/Work/serial-venv/bin/python3 -m pip install --upgrade pip' command.

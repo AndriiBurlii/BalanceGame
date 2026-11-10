@@ -1,0 +1,2735 @@
+{
+  "input": "docs/captures/lab3/final-7c6d9a6b7327/S3.log",
+  "sha256": "806d0f3a63278994f8e8cb3d8d22b479a6ed3eb48ea2b399c7512dbb3898aa71",
+  "scope": "MCU-sourced UART fields; host receipt timestamps are not execution timings",
+  "builds": [],
+  "snapshots": [
+    {
+      "measure": {
+        "t_ms": 4133660,
+        "t_us": 4133640384,
+        "window_us": 63989828,
+        "task_us": 23634607,
+        "active_permille": 369,
+        "polling_cpu": 1000,
+        "stack": 1264,
+        "heap_peak": 0
+      },
+      "tasks": [
+        {
+          "name": "adc",
+          "n": 1280,
+          "min_us": 85,
+          "avg_us": 149,
+          "max_us": 675,
+          "jitter_min_us": -26245,
+          "jitter_max_us": 26145,
+          "missed": 0,
+          "late_max_us": 26000,
+          "deadline_misses": 0
+        },
+        {
+          "name": "imu",
+          "n": 1518,
+          "min_us": 2277,
+          "avg_us": 2680,
+          "max_us": 11044,
+          "jitter_min_us": -17259,
+          "jitter_max_us": 1017310,
+          "missed": 1681,
+          "late_max_us": 1017000,
+          "deadline_misses": 44
+        },
+        {
+          "name": "button",
+          "n": 334,
+          "min_us": 3783,
+          "avg_us": 4863,
+          "max_us": 9638,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "command",
+          "n": 1204,
+          "min_us": 502,
+          "avg_us": 6094,
+          "max_us": 8341,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "game",
+          "n": 46310,
+          "min_us": 35,
+          "avg_us": 64,
+          "max_us": 514,
+          "jitter_min_us": -814,
+          "jitter_max_us": 35614,
+          "missed": 17684,
+          "late_max_us": 35000,
+          "deadline_misses": 4126
+        },
+        {
+          "name": "store",
+          "n": 16,
+          "min_us": 56,
+          "avg_us": 784,
+          "max_us": 2694,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "export",
+          "n": 1683,
+          "min_us": 638,
+          "avg_us": 3323,
+          "max_us": 3958,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "status",
+          "n": 320,
+          "min_us": 3667,
+          "avg_us": 5185,
+          "max_us": 5796,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "retry",
+          "n": 34,
+          "min_us": 4519,
+          "avg_us": 4591,
+          "max_us": 4927,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        },
+        {
+          "name": "loop",
+          "n": 345027,
+          "min_us": 42,
+          "avg_us": 156,
+          "max_us": 40805,
+          "jitter_min_us": 0,
+          "jitter_max_us": 0,
+          "missed": 0,
+          "late_max_us": 0,
+          "deadline_misses": 0
+        }
+      ],
+      "events": {
+        "command_n": 1204,
+        "command_avg_us": 1185,
+        "command_max_us": 15977,
+        "button_n": 334,
+        "button_avg_us": 31653,
+        "button_max_us": 44089,
+        "rx_lost": 0,
+        "tx_dropped": 15
+      },
+      "store": {
+        "available": 1,
+        "phase": 0,
+        "queued": 0,
+        "durable": 170,
+        "rejected": 0,
+        "failures": 0,
+        "lost": 0,
+        "cursor": 5440
+      }
+    }
+  ],
+  "button_events": [
+    {
+      "button_edge_us": 4050658676,
+      "reaction_us": 4050690480,
+      "latency_us": 31804,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4050821510,
+      "reaction_us": 4050854147,
+      "latency_us": 32637,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4051043067,
+      "reaction_us": 4051073271,
+      "latency_us": 30204,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4051256749,
+      "reaction_us": 4051286161,
+      "latency_us": 29412,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4051472486,
+      "reaction_us": 4051502180,
+      "latency_us": 29694,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4051687474,
+      "reaction_us": 4051717129,
+      "latency_us": 29655,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4051885569,
+      "reaction_us": 4051915256,
+      "latency_us": 29687,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4052027985,
+      "reaction_us": 4052060212,
+      "latency_us": 32227,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4052226692,
+      "reaction_us": 4052256143,
+      "latency_us": 29451,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4052361550,
+      "reaction_us": 4052391130,
+      "latency_us": 29580,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4052574195,
+      "reaction_us": 4052604238,
+      "latency_us": 30043,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4052749747,
+      "reaction_us": 4052780209,
+      "latency_us": 30462,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4052916107,
+      "reaction_us": 4052946129,
+      "latency_us": 30022,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4053118713,
+      "reaction_us": 4053150389,
+      "latency_us": 31676,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4053325832,
+      "reaction_us": 4053355128,
+      "latency_us": 29296,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4053498418,
+      "reaction_us": 4053530475,
+      "latency_us": 32057,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4053670150,
+      "reaction_us": 4053700225,
+      "latency_us": 30075,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4053855823,
+      "reaction_us": 4053885176,
+      "latency_us": 29353,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4054033604,
+      "reaction_us": 4054063131,
+      "latency_us": 29527,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4054189350,
+      "reaction_us": 4054220176,
+      "latency_us": 30826,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4054338801,
+      "reaction_us": 4054370432,
+      "latency_us": 31631,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4054505336,
+      "reaction_us": 4054535054,
+      "latency_us": 29718,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4054641566,
+      "reaction_us": 4054671118,
+      "latency_us": 29552,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4054785665,
+      "reaction_us": 4054815082,
+      "latency_us": 29417,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4054973652,
+      "reaction_us": 4055003077,
+      "latency_us": 29425,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4055173584,
+      "reaction_us": 4055203150,
+      "latency_us": 29566,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4055384696,
+      "reaction_us": 4055414114,
+      "latency_us": 29418,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4055588866,
+      "reaction_us": 4055620141,
+      "latency_us": 31275,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4055810261,
+      "reaction_us": 4055840119,
+      "latency_us": 29858,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4055968249,
+      "reaction_us": 4056000061,
+      "latency_us": 31812,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4056160523,
+      "reaction_us": 4056190388,
+      "latency_us": 29865,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4056329875,
+      "reaction_us": 4056360051,
+      "latency_us": 30176,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4056461476,
+      "reaction_us": 4056491161,
+      "latency_us": 29685,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4056684496,
+      "reaction_us": 4056714124,
+      "latency_us": 29628,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4056892936,
+      "reaction_us": 4056922072,
+      "latency_us": 29136,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4057083350,
+      "reaction_us": 4057113107,
+      "latency_us": 29757,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4057299158,
+      "reaction_us": 4057330336,
+      "latency_us": 31178,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4057459606,
+      "reaction_us": 4057490317,
+      "latency_us": 30711,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4057655853,
+      "reaction_us": 4057685031,
+      "latency_us": 29178,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4057795338,
+      "reaction_us": 4057825085,
+      "latency_us": 29747,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4058019067,
+      "reaction_us": 4058050350,
+      "latency_us": 31283,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4058208165,
+      "reaction_us": 4058240009,
+      "latency_us": 31844,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4058352152,
+      "reaction_us": 4058382051,
+      "latency_us": 29899,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4058556602,
+      "reaction_us": 4058585989,
+      "latency_us": 29387,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4058694589,
+      "reaction_us": 4058723998,
+      "latency_us": 29409,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4058892289,
+      "reaction_us": 4058921973,
+      "latency_us": 29684,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4059069212,
+      "reaction_us": 4059100025,
+      "latency_us": 30813,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4059234727,
+      "reaction_us": 4059263975,
+      "latency_us": 29248,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4059420653,
+      "reaction_us": 4059454010,
+      "latency_us": 33357,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4059571679,
+      "reaction_us": 4059600951,
+      "latency_us": 29272,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4059727644,
+      "reaction_us": 4059756985,
+      "latency_us": 29341,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4059941958,
+      "reaction_us": 4059971974,
+      "latency_us": 30016,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4060095054,
+      "reaction_us": 4060124982,
+      "latency_us": 29928,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4060258921,
+      "reaction_us": 4060290351,
+      "latency_us": 31430,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4060480363,
+      "reaction_us": 4060510268,
+      "latency_us": 29905,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4060701259,
+      "reaction_us": 4060730958,
+      "latency_us": 29699,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4060849374,
+      "reaction_us": 4060879981,
+      "latency_us": 30607,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4061025123,
+      "reaction_us": 4061054941,
+      "latency_us": 29818,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4061197972,
+      "reaction_us": 4061227944,
+      "latency_us": 29972,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4061380890,
+      "reaction_us": 4061410907,
+      "latency_us": 30017,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4061549868,
+      "reaction_us": 4061579981,
+      "latency_us": 30113,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4061703897,
+      "reaction_us": 4061733919,
+      "latency_us": 30022,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4061842017,
+      "reaction_us": 4061872041,
+      "latency_us": 30024,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4062053254,
+      "reaction_us": 4062082925,
+      "latency_us": 29671,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4062197704,
+      "reaction_us": 4062227032,
+      "latency_us": 29328,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4062419145,
+      "reaction_us": 4062450218,
+      "latency_us": 31073,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4062544597,
+      "reaction_us": 4062574038,
+      "latency_us": 29441,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4062721111,
+      "reaction_us": 4062750999,
+      "latency_us": 29888,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4062885790,
+      "reaction_us": 4062915022,
+      "latency_us": 29232,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4063097428,
+      "reaction_us": 4063126887,
+      "latency_us": 29459,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4063301689,
+      "reaction_us": 4063331015,
+      "latency_us": 29326,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4063504150,
+      "reaction_us": 4063533893,
+      "latency_us": 29743,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4063696149,
+      "reaction_us": 4063725913,
+      "latency_us": 29764,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4063919644,
+      "reaction_us": 4063950195,
+      "latency_us": 30551,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4064087953,
+      "reaction_us": 4064120027,
+      "latency_us": 32074,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4064282341,
+      "reaction_us": 4064311959,
+      "latency_us": 29618,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4064448574,
+      "reaction_us": 4064479990,
+      "latency_us": 31416,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4064606960,
+      "reaction_us": 4064636918,
+      "latency_us": 29958,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4064825692,
+      "reaction_us": 4064854871,
+      "latency_us": 29179,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4065047776,
+      "reaction_us": 4065079850,
+      "latency_us": 32074,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4065272538,
+      "reaction_us": 4065301973,
+      "latency_us": 29435,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4065458384,
+      "reaction_us": 4065490228,
+      "latency_us": 31844,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4065654744,
+      "reaction_us": 4065684869,
+      "latency_us": 30125,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4065793382,
+      "reaction_us": 4065823909,
+      "latency_us": 30527,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4065939402,
+      "reaction_us": 4065970258,
+      "latency_us": 30856,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4066080919,
+      "reaction_us": 4066110924,
+      "latency_us": 30005,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4066257023,
+      "reaction_us": 4066286858,
+      "latency_us": 29835,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4066400019,
+      "reaction_us": 4066430632,
+      "latency_us": 30613,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4066551098,
+      "reaction_us": 4066580839,
+      "latency_us": 29741,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4066775386,
+      "reaction_us": 4066804816,
+      "latency_us": 29430,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4066914256,
+      "reaction_us": 4066943950,
+      "latency_us": 29694,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4067129011,
+      "reaction_us": 4067159791,
+      "latency_us": 30780,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4067280938,
+      "reaction_us": 4067310840,
+      "latency_us": 29902,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4067465741,
+      "reaction_us": 4067495783,
+      "latency_us": 30042,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4070261332,
+      "reaction_us": 4070290802,
+      "latency_us": 29470,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4070424166,
+      "reaction_us": 4070453838,
+      "latency_us": 29672,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4070645723,
+      "reaction_us": 4070676224,
+      "latency_us": 30501,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4070859405,
+      "reaction_us": 4070890500,
+      "latency_us": 31095,
+      "accepted": 1
+    },
+    {
+      "button_edge_us": 4071075142,
+      "reaction_us": 4071107565,
+      "latency_us": 32423,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4071290130,
+      "reaction_us": 4071319961,
+      "latency_us": 29831,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4071488225,
+      "reaction_us": 4071517900,
+      "latency_us": 29675,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4071630641,
+      "reaction_us": 4071659806,
+      "latency_us": 29165,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4071829348,
+      "reaction_us": 4071858697,
+      "latency_us": 29349,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4071964206,
+      "reaction_us": 4071993715,
+      "latency_us": 29509,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4072176851,
+      "reaction_us": 4072206713,
+      "latency_us": 29862,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4072352403,
+      "reaction_us": 4072381761,
+      "latency_us": 29358,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4072518763,
+      "reaction_us": 4072551781,
+      "latency_us": 33018,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4072721369,
+      "reaction_us": 4072750782,
+      "latency_us": 29413,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4072928488,
+      "reaction_us": 4072957859,
+      "latency_us": 29371,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4073101074,
+      "reaction_us": 4073130779,
+      "latency_us": 29705,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4073272806,
+      "reaction_us": 4073302724,
+      "latency_us": 29918,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4073458479,
+      "reaction_us": 4073487879,
+      "latency_us": 29400,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4073636260,
+      "reaction_us": 4073667742,
+      "latency_us": 31482,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4073792006,
+      "reaction_us": 4073828141,
+      "latency_us": 36135,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4073941457,
+      "reaction_us": 4073970786,
+      "latency_us": 29329,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4074107992,
+      "reaction_us": 4074137724,
+      "latency_us": 29732,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4074244222,
+      "reaction_us": 4074277882,
+      "latency_us": 33660,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4074388321,
+      "reaction_us": 4074417664,
+      "latency_us": 29343,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4074576308,
+      "reaction_us": 4074605746,
+      "latency_us": 29438,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4074776240,
+      "reaction_us": 4074805720,
+      "latency_us": 29480,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4074987352,
+      "reaction_us": 4075018984,
+      "latency_us": 31632,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4075412917,
+      "reaction_us": 4075442715,
+      "latency_us": 29798,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4075570905,
+      "reaction_us": 4075600798,
+      "latency_us": 29893,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4075763179,
+      "reaction_us": 4075795556,
+      "latency_us": 32377,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4075932531,
+      "reaction_us": 4075964904,
+      "latency_us": 32373,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4076064132,
+      "reaction_us": 4076095711,
+      "latency_us": 31579,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4076287152,
+      "reaction_us": 4076316654,
+      "latency_us": 29502,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4076495592,
+      "reaction_us": 4076531104,
+      "latency_us": 35512,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4076686006,
+      "reaction_us": 4076715825,
+      "latency_us": 29819,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4076901814,
+      "reaction_us": 4076931622,
+      "latency_us": 29808,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4077062262,
+      "reaction_us": 4077098964,
+      "latency_us": 36702,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4077258509,
+      "reaction_us": 4077290852,
+      "latency_us": 32343,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4077397994,
+      "reaction_us": 4077427598,
+      "latency_us": 29604,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4077621723,
+      "reaction_us": 4077657380,
+      "latency_us": 35657,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4077810821,
+      "reaction_us": 4077847254,
+      "latency_us": 36433,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4077954808,
+      "reaction_us": 4077984812,
+      "latency_us": 30004,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4078159258,
+      "reaction_us": 4078189781,
+      "latency_us": 30523,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4078297245,
+      "reaction_us": 4078327654,
+      "latency_us": 30409,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4078494945,
+      "reaction_us": 4078525750,
+      "latency_us": 30805,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4078671868,
+      "reaction_us": 4078701759,
+      "latency_us": 29891,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4078837383,
+      "reaction_us": 4078866761,
+      "latency_us": 29378,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4079023309,
+      "reaction_us": 4079054615,
+      "latency_us": 31306,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4079174335,
+      "reaction_us": 4079203562,
+      "latency_us": 29227,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4079330300,
+      "reaction_us": 4079359737,
+      "latency_us": 29437,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4079544614,
+      "reaction_us": 4079574539,
+      "latency_us": 29925,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4079697710,
+      "reaction_us": 4079730649,
+      "latency_us": 32939,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4079861577,
+      "reaction_us": 4079893840,
+      "latency_us": 32263,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4080083019,
+      "reaction_us": 4080113869,
+      "latency_us": 30850,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4080303915,
+      "reaction_us": 4080333926,
+      "latency_us": 30011,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4080452030,
+      "reaction_us": 4080482688,
+      "latency_us": 30658,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4080627779,
+      "reaction_us": 4080660527,
+      "latency_us": 32748,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4080800628,
+      "reaction_us": 4080831275,
+      "latency_us": 30647,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4080983546,
+      "reaction_us": 4081025815,
+      "latency_us": 42269,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4081152524,
+      "reaction_us": 4081182680,
+      "latency_us": 30156,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4081306553,
+      "reaction_us": 4081346743,
+      "latency_us": 40190,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4081444673,
+      "reaction_us": 4081474539,
+      "latency_us": 29866,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4081655910,
+      "reaction_us": 4081686584,
+      "latency_us": 30674,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4081800360,
+      "reaction_us": 4081830218,
+      "latency_us": 29858,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4082021801,
+      "reaction_us": 4082054477,
+      "latency_us": 32676,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4082147253,
+      "reaction_us": 4082178722,
+      "latency_us": 31469,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4082323767,
+      "reaction_us": 4082353546,
+      "latency_us": 29779,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4082488446,
+      "reaction_us": 4082518547,
+      "latency_us": 30101,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4082700084,
+      "reaction_us": 4082731639,
+      "latency_us": 31555,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4082904345,
+      "reaction_us": 4082936570,
+      "latency_us": 32225,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4083106806,
+      "reaction_us": 4083142832,
+      "latency_us": 36026,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4083298805,
+      "reaction_us": 4083334527,
+      "latency_us": 35722,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4083522300,
+      "reaction_us": 4083551670,
+      "latency_us": 29370,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4083690609,
+      "reaction_us": 4083720621,
+      "latency_us": 30012,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4083884997,
+      "reaction_us": 4083914541,
+      "latency_us": 29544,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4084051230,
+      "reaction_us": 4084080472,
+      "latency_us": 29242,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4084209616,
+      "reaction_us": 4084239607,
+      "latency_us": 29991,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4084428348,
+      "reaction_us": 4084464697,
+      "latency_us": 36349,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4084650432,
+      "reaction_us": 4084680490,
+      "latency_us": 30058,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4084875194,
+      "reaction_us": 4084904502,
+      "latency_us": 29308,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4085061040,
+      "reaction_us": 4085093787,
+      "latency_us": 32747,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4085257400,
+      "reaction_us": 4085290093,
+      "latency_us": 32693,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4085396038,
+      "reaction_us": 4085425581,
+      "latency_us": 29543,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4085542058,
+      "reaction_us": 4085571496,
+      "latency_us": 29438,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4085683575,
+      "reaction_us": 4085716679,
+      "latency_us": 33104,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4085859679,
+      "reaction_us": 4085890204,
+      "latency_us": 30525,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4086002675,
+      "reaction_us": 4086035439,
+      "latency_us": 32764,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4086153754,
+      "reaction_us": 4086195641,
+      "latency_us": 41887,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4086378042,
+      "reaction_us": 4086410367,
+      "latency_us": 32325,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4086516912,
+      "reaction_us": 4086546386,
+      "latency_us": 29474,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4086731667,
+      "reaction_us": 4086761631,
+      "latency_us": 29964,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4086883594,
+      "reaction_us": 4086919637,
+      "latency_us": 36043,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4087068397,
+      "reaction_us": 4087099464,
+      "latency_us": 31067,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4087248748,
+      "reaction_us": 4087279465,
+      "latency_us": 30717,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4087376128,
+      "reaction_us": 4087405419,
+      "latency_us": 29291,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4087572153,
+      "reaction_us": 4087601594,
+      "latency_us": 29441,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4087753969,
+      "reaction_us": 4087783586,
+      "latency_us": 29617,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4087966953,
+      "reaction_us": 4088008004,
+      "latency_us": 41051,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4088180769,
+      "reaction_us": 4088210587,
+      "latency_us": 29818,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4088338809,
+      "reaction_us": 4088370257,
+      "latency_us": 31448,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4088518426,
+      "reaction_us": 4088550004,
+      "latency_us": 31578,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4088700473,
+      "reaction_us": 4088730405,
+      "latency_us": 29932,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4088866390,
+      "reaction_us": 4088897982,
+      "latency_us": 31592,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4089078278,
+      "reaction_us": 4089107581,
+      "latency_us": 29303,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4089210996,
+      "reaction_us": 4089240409,
+      "latency_us": 29413,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4089382310,
+      "reaction_us": 4089412392,
+      "latency_us": 30082,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4089573988,
+      "reaction_us": 4089603571,
+      "latency_us": 29583,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4089760268,
+      "reaction_us": 4089790365,
+      "latency_us": 30097,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4089923110,
+      "reaction_us": 4089952565,
+      "latency_us": 29455,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4090057851,
+      "reaction_us": 4090089970,
+      "latency_us": 32119,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4090193342,
+      "reaction_us": 4090231001,
+      "latency_us": 37659,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4090412942,
+      "reaction_us": 4090443027,
+      "latency_us": 30085,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4090733611,
+      "reaction_us": 4090763541,
+      "latency_us": 29930,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4090894693,
+      "reaction_us": 4090927347,
+      "latency_us": 32654,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4091117641,
+      "reaction_us": 4091150310,
+      "latency_us": 32669,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4091336608,
+      "reaction_us": 4091366378,
+      "latency_us": 29770,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4091538645,
+      "reaction_us": 4091569523,
+      "latency_us": 30878,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4091664759,
+      "reaction_us": 4091694349,
+      "latency_us": 29590,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4091823025,
+      "reaction_us": 4091856049,
+      "latency_us": 33024,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4091984403,
+      "reaction_us": 4092014516,
+      "latency_us": 30113,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4092183918,
+      "reaction_us": 4092213355,
+      "latency_us": 29437,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4092405905,
+      "reaction_us": 4092435500,
+      "latency_us": 29595,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4092610642,
+      "reaction_us": 4092650828,
+      "latency_us": 40186,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4092806847,
+      "reaction_us": 4092837501,
+      "latency_us": 30654,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4092980023,
+      "reaction_us": 4093013499,
+      "latency_us": 33476,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4093162068,
+      "reaction_us": 4093191875,
+      "latency_us": 29807,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4093303874,
+      "reaction_us": 4093336832,
+      "latency_us": 32958,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4093488504,
+      "reaction_us": 4093521447,
+      "latency_us": 32943,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4093677791,
+      "reaction_us": 4093712030,
+      "latency_us": 34239,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4093829976,
+      "reaction_us": 4093859330,
+      "latency_us": 29354,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4094040884,
+      "reaction_us": 4094070405,
+      "latency_us": 29521,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4094196444,
+      "reaction_us": 4094226467,
+      "latency_us": 30023,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4094346025,
+      "reaction_us": 4094380768,
+      "latency_us": 34743,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4094501221,
+      "reaction_us": 4094531438,
+      "latency_us": 30217,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4094645088,
+      "reaction_us": 4094675285,
+      "latency_us": 30197,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4094844503,
+      "reaction_us": 4094874305,
+      "latency_us": 29802,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4095035833,
+      "reaction_us": 4095065209,
+      "latency_us": 29376,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4095220948,
+      "reaction_us": 4095261449,
+      "latency_us": 40501,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4095437741,
+      "reaction_us": 4095469856,
+      "latency_us": 32115,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4095640626,
+      "reaction_us": 4095677175,
+      "latency_us": 36549,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4095814462,
+      "reaction_us": 4095849869,
+      "latency_us": 35407,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4095970855,
+      "reaction_us": 4096000265,
+      "latency_us": 29410,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4096170845,
+      "reaction_us": 4096214934,
+      "latency_us": 44089,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4096364399,
+      "reaction_us": 4096398309,
+      "latency_us": 33910,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4096537570,
+      "reaction_us": 4096567359,
+      "latency_us": 29789,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4096693536,
+      "reaction_us": 4096723352,
+      "latency_us": 29816,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4096838321,
+      "reaction_us": 4096877281,
+      "latency_us": 38960,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4096974607,
+      "reaction_us": 4097004189,
+      "latency_us": 29582,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4097156939,
+      "reaction_us": 4097189995,
+      "latency_us": 33056,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4097377131,
+      "reaction_us": 4097413234,
+      "latency_us": 36103,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4097514922,
+      "reaction_us": 4097544193,
+      "latency_us": 29271,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4097661416,
+      "reaction_us": 4097698532,
+      "latency_us": 37116,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4097875314,
+      "reaction_us": 4097909716,
+      "latency_us": 34402,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4098087725,
+      "reaction_us": 4098119502,
+      "latency_us": 31777,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4098302984,
+      "reaction_us": 4098335220,
+      "latency_us": 32236,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4098481417,
+      "reaction_us": 4098511539,
+      "latency_us": 30122,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4098674549,
+      "reaction_us": 4098706591,
+      "latency_us": 32042,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4098879180,
+      "reaction_us": 4098909164,
+      "latency_us": 29984,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4099077333,
+      "reaction_us": 4099108388,
+      "latency_us": 31055,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4099214550,
+      "reaction_us": 4099244152,
+      "latency_us": 29602,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4099422492,
+      "reaction_us": 4099456358,
+      "latency_us": 33866,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4099607918,
+      "reaction_us": 4099640117,
+      "latency_us": 32199,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4099791659,
+      "reaction_us": 4099828115,
+      "latency_us": 36456,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4099950778,
+      "reaction_us": 4099981625,
+      "latency_us": 30847,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4100160708,
+      "reaction_us": 4100190111,
+      "latency_us": 29403,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4100342354,
+      "reaction_us": 4100372163,
+      "latency_us": 29809,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4100486838,
+      "reaction_us": 4100516128,
+      "latency_us": 29290,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4100625139,
+      "reaction_us": 4100655202,
+      "latency_us": 30063,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4100764300,
+      "reaction_us": 4100794285,
+      "latency_us": 29985,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4100927704,
+      "reaction_us": 4100959196,
+      "latency_us": 31492,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4101141943,
+      "reaction_us": 4101171185,
+      "latency_us": 29242,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4101344177,
+      "reaction_us": 4101374074,
+      "latency_us": 29897,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4101700417,
+      "reaction_us": 4101730128,
+      "latency_us": 29711,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4101899585,
+      "reaction_us": 4101929063,
+      "latency_us": 29478,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4102033987,
+      "reaction_us": 4102063066,
+      "latency_us": 29079,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4102255446,
+      "reaction_us": 4102285073,
+      "latency_us": 29627,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4102480124,
+      "reaction_us": 4102513239,
+      "latency_us": 33115,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4102671312,
+      "reaction_us": 4102701158,
+      "latency_us": 29846,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4102839738,
+      "reaction_us": 4102869111,
+      "latency_us": 29373,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4103004258,
+      "reaction_us": 4103034062,
+      "latency_us": 29804,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4103191704,
+      "reaction_us": 4103224776,
+      "latency_us": 33072,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4103409931,
+      "reaction_us": 4103440118,
+      "latency_us": 30187,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4103588324,
+      "reaction_us": 4103624830,
+      "latency_us": 36506,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4103744037,
+      "reaction_us": 4103775480,
+      "latency_us": 31443,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4103870155,
+      "reaction_us": 4103900138,
+      "latency_us": 29983,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4104091946,
+      "reaction_us": 4104122022,
+      "latency_us": 30076,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4104229765,
+      "reaction_us": 4104259128,
+      "latency_us": 29363,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4104449422,
+      "reaction_us": 4104479189,
+      "latency_us": 29767,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4104602839,
+      "reaction_us": 4104632055,
+      "latency_us": 29216,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4104816462,
+      "reaction_us": 4104851441,
+      "latency_us": 34979,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4105007743,
+      "reaction_us": 4105044545,
+      "latency_us": 36802,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4105230337,
+      "reaction_us": 4105260037,
+      "latency_us": 29700,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4105438747,
+      "reaction_us": 4105469775,
+      "latency_us": 31028,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4105567032,
+      "reaction_us": 4105599027,
+      "latency_us": 31995,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4105781248,
+      "reaction_us": 4105811063,
+      "latency_us": 29815,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4106003028,
+      "reaction_us": 4106033019,
+      "latency_us": 29991,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4106182784,
+      "reaction_us": 4106217115,
+      "latency_us": 34331,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4106357710,
+      "reaction_us": 4106389600,
+      "latency_us": 31890,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4106532627,
+      "reaction_us": 4106563068,
+      "latency_us": 30441,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4106713874,
+      "reaction_us": 4106743206,
+      "latency_us": 29332,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4106887435,
+      "reaction_us": 4106919284,
+      "latency_us": 31849,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4107049823,
+      "reaction_us": 4107087204,
+      "latency_us": 37381,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4107175008,
+      "reaction_us": 4107207062,
+      "latency_us": 32054,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4107346237,
+      "reaction_us": 4107381217,
+      "latency_us": 34980,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4107481705,
+      "reaction_us": 4107511039,
+      "latency_us": 29334,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4107699982,
+      "reaction_us": 4107733550,
+      "latency_us": 33568,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4107918824,
+      "reaction_us": 4107949006,
+      "latency_us": 30182,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4108108263,
+      "reaction_us": 4108139037,
+      "latency_us": 30774,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4108289375,
+      "reaction_us": 4108319342,
+      "latency_us": 29967,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4108416420,
+      "reaction_us": 4108446007,
+      "latency_us": 29587,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4108595210,
+      "reaction_us": 4108633327,
+      "latency_us": 38117,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4108749772,
+      "reaction_us": 4108781755,
+      "latency_us": 31983,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4108963587,
+      "reaction_us": 4108993138,
+      "latency_us": 29551,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4109155088,
+      "reaction_us": 4109184958,
+      "latency_us": 29870,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4109315462,
+      "reaction_us": 4109344923,
+      "latency_us": 29461,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4109491512,
+      "reaction_us": 4109532523,
+      "latency_us": 41011,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4109687313,
+      "reaction_us": 4109723430,
+      "latency_us": 36117,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4109848485,
+      "reaction_us": 4109877976,
+      "latency_us": 29491,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4110034310,
+      "reaction_us": 4110069902,
+      "latency_us": 35592,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4110191127,
+      "reaction_us": 4110224687,
+      "latency_us": 33560,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4110355357,
+      "reaction_us": 4110387976,
+      "latency_us": 32619,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4110544158,
+      "reaction_us": 4110573942,
+      "latency_us": 29784,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4110708547,
+      "reaction_us": 4110738958,
+      "latency_us": 30411,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4110852207,
+      "reaction_us": 4110882885,
+      "latency_us": 30678,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4111033804,
+      "reaction_us": 4111062911,
+      "latency_us": 29107,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4111228432,
+      "reaction_us": 4111259359,
+      "latency_us": 30927,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4111408533,
+      "reaction_us": 4111438057,
+      "latency_us": 29524,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4111550677,
+      "reaction_us": 4111579882,
+      "latency_us": 29205,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4111728949,
+      "reaction_us": 4111761088,
+      "latency_us": 32139,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4111888945,
+      "reaction_us": 4111922477,
+      "latency_us": 33532,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4112074492,
+      "reaction_us": 4112103920,
+      "latency_us": 29428,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4112211718,
+      "reaction_us": 4112250745,
+      "latency_us": 39027,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4112402543,
+      "reaction_us": 4112431916,
+      "latency_us": 29373,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4112579435,
+      "reaction_us": 4112615026,
+      "latency_us": 35591,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4112769804,
+      "reaction_us": 4112800053,
+      "latency_us": 30249,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4112947469,
+      "reaction_us": 4112981888,
+      "latency_us": 34419,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4113101179,
+      "reaction_us": 4113140171,
+      "latency_us": 38992,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4113283350,
+      "reaction_us": 4113312865,
+      "latency_us": 29515,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4113580625,
+      "reaction_us": 4113609916,
+      "latency_us": 29291,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4113725847,
+      "reaction_us": 4113761036,
+      "latency_us": 35189,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4113867252,
+      "reaction_us": 4113899045,
+      "latency_us": 31793,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4113996022,
+      "reaction_us": 4114029410,
+      "latency_us": 33388,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4114152387,
+      "reaction_us": 4114186884,
+      "latency_us": 34497,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4114321269,
+      "reaction_us": 4114353876,
+      "latency_us": 32607,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4114519225,
+      "reaction_us": 4114548906,
+      "latency_us": 29681,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4114676272,
+      "reaction_us": 4114709113,
+      "latency_us": 32841,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4114834682,
+      "reaction_us": 4114866794,
+      "latency_us": 32112,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4115042386,
+      "reaction_us": 4115071877,
+      "latency_us": 29491,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4115246261,
+      "reaction_us": 4115275809,
+      "latency_us": 29548,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4115467523,
+      "reaction_us": 4115496873,
+      "latency_us": 29350,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4115688939,
+      "reaction_us": 4115723335,
+      "latency_us": 34396,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4115842935,
+      "reaction_us": 4115876887,
+      "latency_us": 33952,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4116032582,
+      "reaction_us": 4116069033,
+      "latency_us": 36451,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4116232867,
+      "reaction_us": 4116262778,
+      "latency_us": 29911,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4116371247,
+      "reaction_us": 4116403827,
+      "latency_us": 32580,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4116501868,
+      "reaction_us": 4116532004,
+      "latency_us": 30136,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4116675520,
+      "reaction_us": 4116709598,
+      "latency_us": 34078,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4116898744,
+      "reaction_us": 4116930083,
+      "latency_us": 31339,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4117101614,
+      "reaction_us": 4117133415,
+      "latency_us": 31801,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4117318797,
+      "reaction_us": 4117349314,
+      "latency_us": 30517,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4117465423,
+      "reaction_us": 4117494847,
+      "latency_us": 29424,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4117653766,
+      "reaction_us": 4117683796,
+      "latency_us": 30030,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4117809379,
+      "reaction_us": 4117838759,
+      "latency_us": 29380,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4118000106,
+      "reaction_us": 4118029794,
+      "latency_us": 29688,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4118165649,
+      "reaction_us": 4118195755,
+      "latency_us": 30106,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4118364532,
+      "reaction_us": 4118395830,
+      "latency_us": 31298,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4118496760,
+      "reaction_us": 4118531685,
+      "latency_us": 34925,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4118717737,
+      "reaction_us": 4118747962,
+      "latency_us": 30225,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4118918838,
+      "reaction_us": 4118948803,
+      "latency_us": 29965,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4119083886,
+      "reaction_us": 4119113878,
+      "latency_us": 29992,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4119257043,
+      "reaction_us": 4119289358,
+      "latency_us": 32315,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4119395807,
+      "reaction_us": 4119430711,
+      "latency_us": 34904,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4119612771,
+      "reaction_us": 4119642711,
+      "latency_us": 29940,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4119813685,
+      "reaction_us": 4119844258,
+      "latency_us": 30573,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4120031915,
+      "reaction_us": 4120061786,
+      "latency_us": 29871,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4120220328,
+      "reaction_us": 4120253740,
+      "latency_us": 33412,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4120349761,
+      "reaction_us": 4120384099,
+      "latency_us": 34338,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4120546329,
+      "reaction_us": 4120578765,
+      "latency_us": 32436,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4120692812,
+      "reaction_us": 4120722773,
+      "latency_us": 29961,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4120877051,
+      "reaction_us": 4120906729,
+      "latency_us": 29678,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4121041281,
+      "reaction_us": 4121070778,
+      "latency_us": 29497,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4121223913,
+      "reaction_us": 4121253871,
+      "latency_us": 29958,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4121434827,
+      "reaction_us": 4121469789,
+      "latency_us": 34962,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4121569260,
+      "reaction_us": 4121602693,
+      "latency_us": 33433,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4121721568,
+      "reaction_us": 4121752938,
+      "latency_us": 31370,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4121923426,
+      "reaction_us": 4121953663,
+      "latency_us": 30237,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4122122567,
+      "reaction_us": 4122152723,
+      "latency_us": 30156,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4122249155,
+      "reaction_us": 4122278861,
+      "latency_us": 29706,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4122388150,
+      "reaction_us": 4122424903,
+      "latency_us": 36753,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4122562072,
+      "reaction_us": 4122593709,
+      "latency_us": 31637,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4122705622,
+      "reaction_us": 4122735722,
+      "latency_us": 30100,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4122875740,
+      "reaction_us": 4122905925,
+      "latency_us": 30185,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4123061331,
+      "reaction_us": 4123090643,
+      "latency_us": 29312,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4123246482,
+      "reaction_us": 4123277735,
+      "latency_us": 31253,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4123453001,
+      "reaction_us": 4123482627,
+      "latency_us": 29626,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4123610410,
+      "reaction_us": 4123640853,
+      "latency_us": 30443,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4123793667,
+      "reaction_us": 4123828750,
+      "latency_us": 35083,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4123954347,
+      "reaction_us": 4123983628,
+      "latency_us": 29281,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4124385604,
+      "reaction_us": 4124415606,
+      "latency_us": 30002,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4124517062,
+      "reaction_us": 4124546842,
+      "latency_us": 29780,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4124726051,
+      "reaction_us": 4124755590,
+      "latency_us": 29539,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4124947803,
+      "reaction_us": 4124978693,
+      "latency_us": 30890,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4125166718,
+      "reaction_us": 4125198757,
+      "latency_us": 32039,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4125386938,
+      "reaction_us": 4125428930,
+      "latency_us": 41992,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4125542713,
+      "reaction_us": 4125581998,
+      "latency_us": 39285,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4125726665,
+      "reaction_us": 4125756751,
+      "latency_us": 30086,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4125935387,
+      "reaction_us": 4125964656,
+      "latency_us": 29269,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4126110412,
+      "reaction_us": 4126144625,
+      "latency_us": 34213,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4126320323,
+      "reaction_us": 4126349635,
+      "latency_us": 29312,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4126541149,
+      "reaction_us": 4126570552,
+      "latency_us": 29403,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4126713241,
+      "reaction_us": 4126744903,
+      "latency_us": 31662,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4126919154,
+      "reaction_us": 4126951235,
+      "latency_us": 32081,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4127089982,
+      "reaction_us": 4127120635,
+      "latency_us": 30653,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4127298092,
+      "reaction_us": 4127327616,
+      "latency_us": 29524,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4127503749,
+      "reaction_us": 4127536573,
+      "latency_us": 32824,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4127708878,
+      "reaction_us": 4127738551,
+      "latency_us": 29673,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4127916643,
+      "reaction_us": 4127946593,
+      "latency_us": 29950,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4128107977,
+      "reaction_us": 4128137624,
+      "latency_us": 29647,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4128305392,
+      "reaction_us": 4128337484,
+      "latency_us": 32092,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4128442004,
+      "reaction_us": 4128471757,
+      "latency_us": 29753,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4128635571,
+      "reaction_us": 4128671550,
+      "latency_us": 35979,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4128767661,
+      "reaction_us": 4128797605,
+      "latency_us": 29944,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4128988415,
+      "reaction_us": 4129024065,
+      "latency_us": 35650,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4129211120,
+      "reaction_us": 4129240586,
+      "latency_us": 29466,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4129517963,
+      "reaction_us": 4129547487,
+      "latency_us": 29524,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4129679865,
+      "reaction_us": 4129715771,
+      "latency_us": 35906,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4129878320,
+      "reaction_us": 4129907538,
+      "latency_us": 29218,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4130025451,
+      "reaction_us": 4130055559,
+      "latency_us": 30108,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4130179821,
+      "reaction_us": 4130209575,
+      "latency_us": 29754,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4130395078,
+      "reaction_us": 4130428749,
+      "latency_us": 33671,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4130595643,
+      "reaction_us": 4130625550,
+      "latency_us": 29907,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4130743400,
+      "reaction_us": 4130778508,
+      "latency_us": 35108,
+      "accepted": 0
+    },
+    {
+      "button_edge_us": 4130963037,
+      "reaction_us": 4130992495,
+      "latency_us": 29458,
+      "accepted": 0
+    }
+  ],
+  "outcomes": {
+    "aborted": 49
+  },
+  "complete_snapshot_count": 1,
+  "unproven": [
+    "physical timing/power",
+    "UART wire response deadline without VCD correlation",
+    "S2 >=3600 MCU seconds unless window_us proves it"
+  ]
+}

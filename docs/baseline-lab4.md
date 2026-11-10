@@ -1,10 +1,10 @@
 # Базова лінія BalanceGame для ЛР4
 
-Базова bare-metal версія має source ID `7ab4072c57a8`, ELF SHA-256 `4bb2abefc34fb5890a118ee75c20dbf7a86778fa4826a08a38efafbfad292ba1`. Чиста збірка з цих джерел відтворила виміряні ELF/HEX/BIN побайтно. S1/S2/S3 виконано на цій версії; обмеження нижче не є успішними результатами. ЛР4 не реалізовано.
+Поточний source ID `1fbb5f290019`, ELF SHA-256 `a6561cd7a862479ae28f6ebc5d812ce75d49897a4b14d37113a2f697ce85f2e2`. Стан доказів і обмеження наведено у [current-lab3.md](metrics/current-lab3.md). S2 завершено: 3 634 095 мс MCU без reset, 121 результат і 121 commit; IMU missed=0, game missed=9860. ЛР4 не реалізовано.
 
 ## Незмінні умови порівняння
 
-STM32C031C6, 48 МГц, MPU6050 I²C PB8/9, ADC PA0, кнопка PA1, LED PA5, UART2 PA2/3 115200 8N1, SPI1 PB3/4/5 CS PA8. Модель NOR та fixture у sim/ мають ті самі source/binary hashes в обох роботах. TIM3 1 МГц, ті самі GPIO probes, -Os, однакова політика телеметрії. Окремо записати накладні витрати instrumentation та RTOS ticks/ISR. Використати source hash і ELF hash, а не тільки незмінний Git HEAD.
+STM32C031C6, 48 МГц, MPU6050 I²C PB8/9, ADC PA0, кнопка PA1, LED PA5, UART2 PA2/3 115200 8N1, SPI1 PB3/4/5 CS PA8. Модель NOR та fixture у sim/ мають ті самі source/binary hashes в обох роботах. SysTick для часу, ті самі GPIO probes, -Os, однакова політика телеметрії. Окремо записати накладні витрати instrumentation та RTOS ticks/ISR. Використати source hash і ELF hash, а не тільки незмінний Git HEAD.
 
 ## Запуск
 
@@ -31,9 +31,11 @@ python tools/analyze_lab3.py docs/metrics/S1-uart.log docs/metrics/S1.json
 
 У S3 на зростанні NOR_BUSY або STORE під час export вибрати не менше 30 реальних входів BUTTON, порахувати реакції RESPONSE. Не видавати число з seed генератора за число захоплених подій. Якщо план не дає 30 подій саме під час обраної довгої операції, збільшити тривалість/повторити й явно вказати вид операції. Export займає UART, CPU при цьому продовжує foreground.
 
-Для однієї метрики звірити STAT IMU interval jitter з міжфронтовими періодами IMU_MARK у VCD на спільному вікні. STAT imu execution включає pose/game, ширина IMU_MARK лише driver read, тому ці execution times різні за визначенням. Квантування TIM3 1 мкс і VCD nanosecond timestamps не означають nanosecond точність реального МК.
+Для однієї метрики звірити STAT IMU interval jitter з міжфронтовими періодами IMU_MARK у VCD на спільному вікні. STAT imu execution включає pose/game, ширина IMU_MARK лише driver read, тому ці execution times різні за визначенням. Квантування та монотонне обмеження SysTick і VCD nanosecond timestamps не означають nanosecond точність реального МК.
 
 ## Метрики та гіпотези
+
+Поточні S1/S3: IMU 4599, missed=0 за 92 с; game missed=1 у S1. У S3 257 реакцій 30,239–34,808 мс, 232 перетинають передачу export, відкинуто 29 рядків. Flash 32580 B, RAM 9104 B. Докладно та зі статусом S2 — у current-lab3.md. Наступні два абзаци збережено як історію старої збірки `4bb2…`.
 
 S1 на цій збірці охопив 63,337 с VCD, 3167 IMU-фронтів, game missed=6536 і deadline_misses=3166; це менше запланованих 90 с і дедлайни не виконані. S2 охопив 3634000 мс MCU без виявленого reset, 121 результат і 121 STORE у VCD; snapshot показав IMU 180350, missed=0, game missed=355454, deadline_misses=180823. S3: 35 повних export, 44 dropped рядки, два timeout IMU з відновленням, 197 співставлених із 198 фронтів кнопки, 93 під час export, p99 38,684 мс і max 39,398 мс включно з debounce. Слід порівнювати також непарні події, а не тільки пари.
 

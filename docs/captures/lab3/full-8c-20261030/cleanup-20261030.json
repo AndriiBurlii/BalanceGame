@@ -1,0 +1,16 @@
+{
+  "time": "2026-10-30T11:32:09.204631+02:00",
+  "window": "Wokwi Simulator — ExpoGuard",
+  "verified_workspace": "Бурлій Андрій Євгенійович/2026-Fall/SP/Lab01/Work/ExpoGuard",
+  "webview_parent_id": 26,
+  "stop_notification": "Wokwi: VCD exported to wokwi.vcd",
+  "window_close": "super+shift+w; next focused window Lockbox, no save dialog",
+  "vcd_sha256": "976fe32cb6e1fd77b72725acc40d4ff907bbe2540ee014870a9d7028fcf7707f",
+  "vcd_bytes": 67572221,
+  "port_4504_listener": false,
+  "collector_stopped": true,
+  "s2_captured_mcu_seconds": 3081.288,
+  "remaining_at_collector_stop_to_3600_seconds": 518.712,
+  "coverage_after_collector_stop": "UART gap; no claim of complete hour",
+  "gui_stopped": true
+}

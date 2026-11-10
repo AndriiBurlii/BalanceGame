@@ -1,0 +1,7 @@
+{
+  "classification": "build_identity_ambiguous",
+  "reason": "The MCU build was not logged before this scenario. A subsequent reset banner showed 8c18e6c37d99 after the watched ELF changed, but exact automatic reload timing was not recorded. Parent directory name is historical, not proof of build identity.",
+  "fault_log_sha256": "bf7cf629fb4026641e85d4a9c503860ea392db2a3ce75545bccf6a394943ef63",
+  "session_sha256": "8257477e25cedd574c5ccec5a7a8a934c9a12bd1a5f4430586d8d70227ff07d6",
+  "must_not_attribute_to_7c_or_8c_without_more_evidence": true
+}

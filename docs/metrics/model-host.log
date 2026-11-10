@@ -1,0 +1,7 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+[LinkError: WebAssembly.instantiate(): Import #2 "env" "memcpy": function import requires a callable]
+
+Node.js v25.7.0
