@@ -1,0 +1,28 @@
+{
+  "build_id": "7c6d9a6b7327",
+  "scope": "Functional UART only: S2 timing aggregates invalid due timer regression",
+  "log_sha256": "dbf44ab1485aa61a8f1cf9c04964c4169405e7f4f29e70ced9e1a7249ebd486e",
+  "mcu_elapsed_ms": 3634093,
+  "wall_seconds": 3636.5163268750002,
+  "reset_count": 0,
+  "end_reason": "schedule_complete",
+  "timestamp_samples": 18295,
+  "timestamp_regressions": 0,
+  "results_lost": 121,
+  "results_range": [
+    1,
+    121
+  ],
+  "commit_count": 121,
+  "commit_range": [
+    1,
+    121
+  ],
+  "missing_commits": [],
+  "imu_timeouts": 0,
+  "storage_faults": 0,
+  "store_snapshot": "STORE available=1 phase=0 queued=0 durable=120 rejected=0 failures=0 lost=0 cursor=3840",
+  "timing_rejection": "STAT imu max4294904351, loop max4294905753, active_permille3396100: invalidate micros-derived duration/jitter/CPU; keep timestamp and functional counts within their limits.",
+  "boot_banner_occurrences_during_recording": 0,
+  "reset_evidence": "No boot banner and no decreasing t_ms in recorded UART; reset_count tracks only an explicitly sent reset."
+}

@@ -1,0 +1,13 @@
+{
+  "gate": "ready",
+  "port": 4504,
+  "start_mcu_ms": 9439,
+  "current_mcu_ms": 24441,
+  "observed_mcu_ms": 15002,
+  "max_gap_ms": 202,
+  "started_at": "2026-11-01T10:32:58.349330+02:00",
+  "recorded_at": "2026-11-01T10:33:13.727968+02:00",
+  "raw_log": "/Users/pliffdax/Projects/university/Study/2026-Fall/Work/SP/Preparation/Lab03-queue/parallel-s2/20261101T083058Z/BalanceGame/S2.log",
+  "collector_pid": 2320,
+  "build_verification": "must verify initial boot on VCD at final export"
+}

@@ -1,0 +1,20 @@
+{
+  "vcd_sha256": "0a9fd44efd0fffcbc68fa73c0653edbb9aec00b420aad676f4e7f8c6b5d34e98",
+  "duration_ns": 112554311200,
+  "button_rises": 2,
+  "paired_responses": 1,
+  "unpaired_rises": 1,
+  "completed_exports": 2,
+  "events_during_export": 0,
+  "max_us": 0.0,
+  "p99_us": 0.0,
+  "definition": "BUTTON rising edge to next RESPONSE transition; includes debounce. Export interval is from start of decoded begin line to start of end line.",
+  "events": [
+    {
+      "edge_ns": 36334293525,
+      "response_ns": 36334293525,
+      "edge_to_response_us": 0.0,
+      "during_export": false
+    }
+  ]
+}

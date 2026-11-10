@@ -1,0 +1,6 @@
+python3 tools/check_project.py
+Traceback (most recent call last):
+  File "/Users/pliffdax/Projects/university/Study/People/Бурлій Андрій Євгенійович/2026-Fall/SP/Lab01/Work/ExpoGuard/tools/check_project.py", line 13, in <module>
+    assert all(name in allowed for name in headers), (source, headers)
+AssertionError: (PosixPath('/Users/pliffdax/Projects/university/Study/People/Бурлій Андрій Євгенійович/2026-Fall/SP/Lab01/Work/ExpoGuard/firmware/Devices/score_store.c'), ['score_store.h', 'string.h'])
+make: *** [check] Error 1

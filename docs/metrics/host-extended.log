@@ -1,0 +1,12 @@
+python3 tools/check_project.py
+Portable dependency boundaries, scheduler structure and unchanged ADC vendor sources passed
+/Library/Developer/CommandLineTools/usr/bin/make -C tests test
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O0 -g -Wall -Wextra -Werror test_runtime.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c ../firmware/Devices/mpu6050.c ../firmware/Platform/runtime.c ../firmware/Platform/perf.c -lm -o "build/Darwin-arm64/test_runtime"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O0 -g -Wall -Wextra -Werror test_store.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c ../firmware/Devices/mpu6050.c -lm -o "build/Darwin-arm64/test_store"
+game: rounds, continuous hold, deadlines, faults, history, debounce PASS
+pose: signed roll, physical validity, calibration, ADC endpoints PASS
+driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic scenarios and own Wokwi captured positive-roll frame
+Assertion failed: (runtime_game()->number==1 && runtime_game()->state==GAME_UNCALIBRATED), function main, file test_runtime.c, line 123.
+/bin/sh: line 1: 25123 Abort trap: 6           ./build/Darwin-arm64/$suite
+make[1]: *** [test] Error 134
+make: *** [test] Error 2

@@ -1,0 +1,25 @@
+python3 tools/check_project.py
+Portable dependency boundaries, scheduler structure and unchanged ADC vendor sources passed
+/Library/Developer/CommandLineTools/usr/bin/make -C tests test
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O0 -g -Wall -Wextra -Werror test_game.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c -lm -o "build/Darwin-arm64/test_game"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O0 -g -Wall -Wextra -Werror test_pose.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c -lm -o "build/Darwin-arm64/test_pose"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O0 -g -Wall -Wextra -Werror test_driver.c ../firmware/Devices/mpu6050.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c -lm -o "build/Darwin-arm64/test_driver"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O0 -g -Wall -Wextra -Werror test_runtime.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c ../firmware/Devices/mpu6050.c ../firmware/Platform/runtime.c ../firmware/Platform/perf.c -lm -o "build/Darwin-arm64/test_runtime"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O0 -g -Wall -Wextra -Werror test_store.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c ../firmware/Devices/mpu6050.c -lm -o "build/Darwin-arm64/test_store"
+game: rounds, continuous hold, deadlines, faults, history, debounce PASS
+pose: signed roll, physical validity, calibration, ADC endpoints PASS
+driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic scenarios and own Wokwi captured positive-roll frame
+runtime: concurrent inputs, commands, bounded export, faults/retry, reset PASS
+store: 500 results, sector rotation, last-32 order, 32 torn prefixes, 32 corrupt bytes, queue/fault recovery PASS
+/Library/Developer/CommandLineTools/usr/bin/make -C tests sanitize
+/Library/Developer/CommandLineTools/usr/bin/make test BUILD=build/Darwin-arm64/sanitize CFLAGS='-std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer'
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_game.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c -lm -o "build/Darwin-arm64/sanitize/test_game"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_pose.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c -lm -o "build/Darwin-arm64/sanitize/test_pose"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_driver.c ../firmware/Devices/mpu6050.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c -lm -o "build/Darwin-arm64/sanitize/test_driver"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_runtime.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c ../firmware/Devices/mpu6050.c ../firmware/Platform/runtime.c ../firmware/Platform/perf.c -lm -o "build/Darwin-arm64/sanitize/test_runtime"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_store.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c ../firmware/Devices/mpu6050.c -lm -o "build/Darwin-arm64/sanitize/test_store"
+game: rounds, continuous hold, deadlines, faults, history, debounce PASS
+pose: signed roll, physical validity, calibration, ADC endpoints PASS
+driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic scenarios and own Wokwi captured positive-roll frame
+runtime: concurrent inputs, commands, bounded export, faults/retry, reset PASS
+store: 500 results, sector rotation, last-32 order, 32 torn prefixes, 32 corrupt bytes, queue/fault recovery PASS

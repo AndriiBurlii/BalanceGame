@@ -1,0 +1,634 @@
+{
+  "elf_sha256": "8d45f3b5b2b60e18f934a1aaff43a468c2b5976073842b941354348f8b242f72",
+  "method": "Post-LTO DWARF CFI max CFA offset per function, not a call-chain total",
+  "sections": {
+    ".isr_vector": 192,
+    ".text": 27988,
+    ".rodata": 2764,
+    ".ARM": 8,
+    ".init_array": 4,
+    ".fini_array": 4,
+    ".data": 112,
+    ".bss": 6388,
+    "._user_heap_stack": 2564
+  },
+  "frames": [
+    {
+      "address": "0x8001d64",
+      "name": "line",
+      "max_cfa_offset": 288
+    },
+    {
+      "address": "0x8004ea8",
+      "name": "main",
+      "max_cfa_offset": 288
+    },
+    {
+      "address": "0x8001468",
+      "name": "bus_write",
+      "max_cfa_offset": 272
+    },
+    {
+      "address": "0x8002cd8",
+      "name": "_svfiprintf_r",
+      "max_cfa_offset": 152
+    },
+    {
+      "address": "0x8002018",
+      "name": "score_store_open.constprop.0",
+      "max_cfa_offset": 136
+    },
+    {
+      "address": "0x8002a10",
+      "name": "vsniprintf",
+      "max_cfa_offset": 120
+    },
+    {
+      "address": "0x8002a7c",
+      "name": "_vsniprintf_r",
+      "max_cfa_offset": 120
+    },
+    {
+      "address": "0x8001f04",
+      "name": "status",
+      "max_cfa_offset": 112
+    },
+    {
+      "address": "0x8001dc4",
+      "name": "print_result",
+      "max_cfa_offset": 80
+    },
+    {
+      "address": "0x8003050",
+      "name": "_printf_i",
+      "max_cfa_offset": 64
+    },
+    {
+      "address": "0x8000804",
+      "name": "HAL_GPIO_Init",
+      "max_cfa_offset": 48
+    },
+    {
+      "address": "0x8000da4",
+      "name": "initialize_adc",
+      "max_cfa_offset": 48
+    },
+    {
+      "address": "0x800155c",
+      "name": "mpu6050_init.constprop.0",
+      "max_cfa_offset": 48
+    },
+    {
+      "address": "0x8002bc4",
+      "name": "__ssprint_r",
+      "max_cfa_offset": 48
+    },
+    {
+      "address": "0x80049e8",
+      "name": "__udivmoddi4",
+      "max_cfa_offset": 48
+    },
+    {
+      "address": "0x8004cdc",
+      "name": "__divdi3",
+      "max_cfa_offset": 48
+    },
+    {
+      "address": "0x8001948",
+      "name": "UART_RxISR_16BIT_FIFOEN",
+      "max_cfa_offset": 40
+    },
+    {
+      "address": "0x8001b08",
+      "name": "UART_RxISR_8BIT_FIFOEN",
+      "max_cfa_offset": 40
+    },
+    {
+      "address": "0x8001cac",
+      "name": "score_decode",
+      "max_cfa_offset": 40
+    },
+    {
+      "address": "0x8001e3c",
+      "name": "collect_result",
+      "max_cfa_offset": 40
+    },
+    {
+      "address": "0x8002f14",
+      "name": "_printf_common",
+      "max_cfa_offset": 40
+    },
+    {
+      "address": "0x80001e4",
+      "name": "perf_release",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x8000398",
+      "name": "write_enable",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x8000442",
+      "name": "board_score_media",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x80010e0",
+      "name": "board_read_pot.constprop.0",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x80014ac",
+      "name": "bus_read",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x8002274",
+      "name": "USART2_IRQHandler",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x8002aec",
+      "name": "__ssputs_r",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x8003c78",
+      "name": "__aeabi_fdiv",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x8004008",
+      "name": "__aeabi_fmul",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x8004254",
+      "name": "__aeabi_fsub",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x8004b80",
+      "name": "__gnu_ldivmod_helper",
+      "max_cfa_offset": 32
+    },
+    {
+      "address": "0x800498c",
+      "name": "__muldi3",
+      "max_cfa_offset": 28
+    },
+    {
+      "address": "0x80002f0",
+      "name": "transfer",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x80003d6",
+      "name": "nor_program",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x8000414",
+      "name": "nor_erase",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x800140c",
+      "name": "write_phase",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x80017e0",
+      "name": "UART_RxISR_8BIT",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x8001888",
+      "name": "UART_RxISR_16BIT",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x8002838",
+      "name": "memcpy",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x800340c",
+      "name": "_malloc_r",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x80034d0",
+      "name": "_realloc_r",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x0",
+      "name": "unresolved",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x8003568",
+      "name": "__ieee754_atan2f",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x8003674",
+      "name": "atanf",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x800393c",
+      "name": "__aeabi_fadd",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x8004c28",
+      "name": "__aeabi_i2f",
+      "max_cfa_offset": 24
+    },
+    {
+      "address": "0x800017e",
+      "name": "perf_record",
+      "max_cfa_offset": 20
+    },
+    {
+      "address": "0x80004a4",
+      "name": "wait_i2c",
+      "max_cfa_offset": 20
+    },
+    {
+      "address": "0x8000b26",
+      "name": "UART_WaitOnFlagUntilTimeout.constprop.0",
+      "max_cfa_offset": 20
+    },
+    {
+      "address": "0x8002748",
+      "name": "memset",
+      "max_cfa_offset": 20
+    },
+    {
+      "address": "0x80028dc",
+      "name": "memmove",
+      "max_cfa_offset": 20
+    },
+    {
+      "address": "0x80002a4",
+      "name": "spi_byte",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x800035c",
+      "name": "nor_read",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8000370",
+      "name": "nor_status",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8000624",
+      "name": "board_put_char",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8000688",
+      "name": "start",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8000738",
+      "name": "HAL_InitTick",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x800096c",
+      "name": "HAL_GPIO_EXTI_IRQHandler",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8000998",
+      "name": "UART_TxISR_8BIT_FIFOEN",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8000a10",
+      "name": "UART_TxISR_16BIT_FIFOEN",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8001528",
+      "name": "score_crc.constprop.0",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8001780",
+      "name": "HAL_UART_RxCpltCallback",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8002704",
+      "name": "__libc_init_array",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x80032d8",
+      "name": "memchr",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x800334c",
+      "name": "_free_r",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8003520",
+      "name": "_sbrk_r",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x0",
+      "name": "unresolved",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8003ea8",
+      "name": "__eqsf2",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8003ef4",
+      "name": "__gesf2",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8003f80",
+      "name": "__ltsf2",
+      "max_cfa_offset": 16
+    },
+    {
+      "address": "0x8000518",
+      "name": "transmit_next",
+      "max_cfa_offset": 12
+    },
+    {
+      "address": "0x8000a8c",
+      "name": "UART_TxISR_16BIT.part.0",
+      "max_cfa_offset": 12
+    },
+    {
+      "address": "0x8000bec",
+      "name": "expire_data.part.0.constprop.0",
+      "max_cfa_offset": 12
+    },
+    {
+      "address": "0x8000c70",
+      "name": "game_bus_fault.constprop.0",
+      "max_cfa_offset": 12
+    },
+    {
+      "address": "0x8000d2c",
+      "name": "ADC_Disable.constprop.0",
+      "max_cfa_offset": 12
+    },
+    {
+      "address": "0x80027f0",
+      "name": "memcmp",
+      "max_cfa_offset": 12
+    },
+    {
+      "address": "0x8000274",
+      "name": "board_micros",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x8000abe",
+      "name": "UART_TxISR_8BIT",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x8000af0",
+      "name": "UART_TxISR_16BIT",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x8000cd8",
+      "name": "ADC_ConversionStop.constprop.0",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x80013c8",
+      "name": "delay_us.constprop.0",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x80015cc",
+      "name": "HAL_UART_Receive_IT.constprop.0.isra.0",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x800192c",
+      "name": "HAL_UART_ErrorCallback.part.0",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x8001ae8",
+      "name": "UART_DMAAbortOnError",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x8002248",
+      "name": "EXTI0_1_IRQHandler",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x8002268",
+      "name": "EXTI4_15_IRQHandler",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x8002690",
+      "name": "_exit",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x800269c",
+      "name": "_sbrk",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x8003560",
+      "name": "atan2f",
+      "max_cfa_offset": 8
+    },
+    {
+      "address": "0x8000158",
+      "name": "get32",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x800016e",
+      "name": "put32",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x80004e4",
+      "name": "finish_i2c",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8000674",
+      "name": "board_tx_space",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8000794",
+      "name": "HAL_RCC_GetSysClockFreq",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x80007dc",
+      "name": "HAL_RCC_GetPCLK1Freq",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8002224",
+      "name": "TIM3_IRQHandler",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8002252",
+      "name": "NMI_Handler",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8002254",
+      "name": "HardFault_Handler",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8002256",
+      "name": "SVC_Handler",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8002258",
+      "name": "PendSV_Handler",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x800225a",
+      "name": "SysTick_Handler",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x80026e8",
+      "name": "SystemInit",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x80026f8",
+      "name": "__errno",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8002988",
+      "name": "strcmp",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8003544",
+      "name": "__malloc_lock",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8003548",
+      "name": "__malloc_unlock",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x800354c",
+      "name": "_malloc_usable_size_r",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x80038c0",
+      "name": "fabsf",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8004619",
+      "name": "unresolved",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x800472d",
+      "name": "unresolved",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8004bbc",
+      "name": "__aeabi_fcmpun",
+      "max_cfa_offset": 0
+    },
+    {
+      "address": "0x8004be8",
+      "name": "__aeabi_f2iz",
+      "max_cfa_offset": 0
+    }
+  ],
+  "functions_without_cfi": [
+    "ADC1_IRQHandler",
+    "DMA1_Channel1_IRQHandler",
+    "DMA1_Channel2_3_IRQHandler",
+    "DMAMUX1_IRQHandler",
+    "EXTI2_3_IRQHandler",
+    "FLASH_IRQHandler",
+    "I2C1_IRQHandler",
+    "RCC_IRQHandler",
+    "RTC_IRQHandler",
+    "Reset_Handler",
+    "SPI1_IRQHandler",
+    "TIM14_IRQHandler",
+    "TIM16_IRQHandler",
+    "TIM17_IRQHandler",
+    "TIM1_BRK_UP_TRG_COM_IRQHandler",
+    "TIM1_CC_IRQHandler",
+    "UART_TxISR_8BIT.part.0",
+    "USART1_IRQHandler",
+    "WWDG_IRQHandler",
+    "__aeabi_cfcmpeq",
+    "__aeabi_cfcmple",
+    "__aeabi_cfrcmple",
+    "__aeabi_fcmpeq",
+    "__aeabi_fcmpge",
+    "__aeabi_fcmpgt",
+    "__aeabi_fcmple",
+    "__aeabi_fcmplt",
+    "__aeabi_idiv0",
+    "__aeabi_idivmod",
+    "__aeabi_ldiv0",
+    "__aeabi_ldivmod",
+    "__aeabi_lmul",
+    "__aeabi_uidivmod",
+    "__aeabi_uldivmod",
+    "__clzsi2",
+    "__divsi3",
+    "__gnu_thumb1_case_si",
+    "__gnu_thumb1_case_uqi",
+    "__gtsf2",
+    "__lesf2",
+    "__nesf2",
+    "__udivsi3",
+    "_svfprintf_r",
+    "_vsnprintf_r",
+    "vsnprintf"
+  ],
+  "limitations": [
+    "No whole-program bound without indirect-call/library/IRQ call chains",
+    "Cortex-M exception entry stacks 32 bytes plus possible 4-byte alignment per nested entry",
+    "Runtime watermark must still be measured on the actual MCU/Wokwi path"
+  ]
+}

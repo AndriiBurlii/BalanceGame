@@ -1,0 +1,49 @@
+docker build -t balancegame-build:local docker
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 443B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+#4 resolve docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN apt-get update && apt-get install -y --no-install-recommends     gcc     libc6-dev     python3     make     gcc-arm-none-eabi     binutils-arm-none-eabi     libnewlib-arm-none-eabi     ca-certificates     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/3] WORKDIR /workspace
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:c4ee5937cae819fcc2365cba1a4b0a6f5ebb01bb5a8c8a711b02489cb1782204 done
+#7 exporting config sha256:14edf2a803832a078fea8dad60a5aba4f31a3acfcb4ce5dabd0c21b29e41c61a done
+#7 exporting attestation manifest sha256:a5d00753b156bdc5a7f665e13ebe2c986e98b3900779ec5890bca9152af8f6c1 0.0s done
+#7 exporting manifest list sha256:e37de8b9af393dc4d885622d79818b40ed94274fc758df3d5ffe0b4c906aad38 done
+#7 naming to docker.io/library/balancegame-build:local done
+#7 unpacking to docker.io/library/balancegame-build:local done
+#7 DONE 0.1s
+docker run --rm -v "/Users/pliffdax/Projects/university/Study/People/Бурлій Андрій Євгенійович/2026-Fall/SP/Lab01/Work/ExpoGuard:/workspace" -w /workspace \
+		--user "501:20" balancegame-build:local \
+		make -C firmware all BUILD_ID=7c6d9a6b7327
+make: Entering directory '/workspace/firmware'
+arm-none-eabi-gcc -c -mcpu=cortex-m0plus -mthumb   -DUSE_HAL_DRIVER -DSTM32C031xx -ICore/Inc -IDevices -IPlatform -IApp -IDrivers/STM32C0xx_HAL_Driver/Inc -IDrivers/STM32C0xx_HAL_Driver/Inc/Legacy -IDrivers/CMSIS/Device/ST/STM32C0xx/Include -IDrivers/CMSIS/Include -Os -Wall -Wextra -fdata-sections -ffunction-sections -fstack-usage -flto -g -gdwarf-2 -MMD -MP -MF"build/runtime.d" -include build/build_id.h -Wa,-a,-ad,-alms=build/runtime.lst Platform/runtime.c -o build/runtime.o
+arm-none-eabi-gcc build/mpu6050.o build/score_store.o build/perf.o build/board_lab3.o build/board.o build/runtime.o build/game.o build/pose.o build/history.o build/button.o build/stm32c0xx_hal_adc.o build/stm32c0xx_hal_adc_ex.o build/main.o build/stm32c0xx_it.o build/stm32c0xx_hal_msp.o build/syscalls.o build/sysmem.o build/stm32c0xx_hal.o build/stm32c0xx_hal_cortex.o build/stm32c0xx_hal_rcc.o build/stm32c0xx_hal_rcc_ex.o build/stm32c0xx_hal_flash.o build/stm32c0xx_hal_flash_ex.o build/stm32c0xx_hal_gpio.o build/stm32c0xx_hal_dma.o build/stm32c0xx_hal_dma_ex.o build/stm32c0xx_hal_pwr.o build/stm32c0xx_hal_pwr_ex.o build/stm32c0xx_hal_exti.o build/stm32c0xx_hal_i2c.o build/stm32c0xx_hal_i2c_ex.o build/stm32c0xx_hal_uart.o build/stm32c0xx_hal_uart_ex.o build/system_stm32c0xx.o build/startup_stm32c031xx.o -mcpu=cortex-m0plus -mthumb   -flto -fstack-usage -save-temps=obj -specs=nano.specs -TSTM32C031C6Tx_FLASH.ld  -lc -lm -lnosys  -Wl,-Map=build/firmware.map,--cref -Wl,--gc-sections -Wl,--print-memory-usage -o build/firmware.elf
+lto-wrapper: warning: Options to Xassembler do not match: -alms=build/mpu6050.lst, -alms=build/score_store.lst, dropping all -Xassembler and -Wa options.
+Memory region         Used Size  Region Size  %age Used
+             RAM:        9064 B        12 KB     73.76%
+           FLASH:       31516 B        32 KB     96.18%
+arm-none-eabi-size build/firmware.elf
+   text	   data	    bss	    dec	    hex	filename
+  31396	    120	   8952	  40468	   9e14	build/firmware.elf
+arm-none-eabi-objcopy -O ihex build/firmware.elf build/firmware.hex
+arm-none-eabi-objcopy -O binary -S build/firmware.elf build/firmware.bin	
+make: Leaving directory '/workspace/firmware'

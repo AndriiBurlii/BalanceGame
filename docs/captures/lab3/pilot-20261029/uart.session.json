@@ -1,0 +1,46 @@
+{
+  "started_at": "2026-10-29T11:16:17.763867+02:00",
+  "duration_seconds": 58.843216000000005,
+  "port": 4504,
+  "end_reason": "connection failed (reader thread died)",
+  "commands": [
+    {
+      "wall_seconds": 1.0272560409999998,
+      "command": "stats reset"
+    },
+    {
+      "wall_seconds": 2.026231791,
+      "command": "probe"
+    },
+    {
+      "wall_seconds": 3.0274759579999997,
+      "command": "calibrate"
+    },
+    {
+      "wall_seconds": 5.026187875,
+      "command": "stats"
+    },
+    {
+      "wall_seconds": 6.030900083,
+      "command": "start"
+    },
+    {
+      "wall_seconds": 9.026197083000001,
+      "command": "abort"
+    },
+    {
+      "wall_seconds": 10.02043675,
+      "command": "stats"
+    },
+    {
+      "wall_seconds": 11.031206125,
+      "command": "export"
+    },
+    {
+      "wall_seconds": 13.0299375,
+      "command": "stats"
+    }
+  ],
+  "uart_bytes": 16878,
+  "clock": "Host monotonic schedule; UART time_ms comes from the simulated MCU"
+}

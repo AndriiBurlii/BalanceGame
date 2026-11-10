@@ -1,0 +1,20 @@
+{
+  "recorded": "2026-10-30T09:36:31.120669+02:00",
+  "reason": "host input guard locked; running collector retained",
+  "project": "BalanceGame",
+  "source_id": "8c18e6c37d99",
+  "elf_sha256": "97fd48b7c59fbe65eb6ebf6388b03f0680c087b05a4b8a4961a1118a3cc6266a",
+  "collector_pid": 99336,
+  "port": 4504,
+  "listener_pid": 62642,
+  "window": "Wokwi Simulator \u2014 ExpoGuard",
+  "webview_parent_id": 26,
+  "gui_stopped": false,
+  "collector_running": true,
+  "observed_elapsed_mcu_s": 1748.488,
+  "remaining_to_3634_s": 1885.512,
+  "mcu_first_ms": 120151,
+  "mcu_latest_ms": 1868639,
+  "clock_regressions": 0,
+  "committed": 58
+}

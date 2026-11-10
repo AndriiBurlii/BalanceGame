@@ -1,0 +1,16 @@
+{
+  "build_id": "68a6a56ac4d3",
+  "elf_sha256": "1943001f823c5198e4232806c1370b6835f0dddade82d369bba2b9b926c82b1f",
+  "schedule": "schedule_complete",
+  "mcu_start_ms": 3627,
+  "mcu_end_ms": 22641,
+  "clock": "loop max 17136us, no near-2^32 max in this short run; independent full comparison pending",
+  "nor": "WREN and PP with 28 bytes observed on SPI; readback prefix ffffffff, storage fault, no commit. Cause not yet proven. Own WASM model, not physical flash.",
+  "files": {
+    "spi.json": "9c401cce94514b3da1e44492452de5fedb72b9efcc8fa4806ecc278f9fbefe12",
+    "stopped.png": "e2bf82d59591a447175af6397b2fad6af3c7c6f27ea32a18ceee7dbe3c806ee8",
+    "logic.vcd": "b619cd01c96624ee49009a5e4380819c9a1d6e66006a946723ad2aec65851522",
+    "uart.log": "089f80bb3a487254e5a57003a2bb59123de9bfe52797af9aa97ccd6affeb24cc",
+    "uart.session.json": "a129845d299f9e8db0e7cb883ecd655051f9589af2df7d78a4ad56a46c01c197"
+  }
+}

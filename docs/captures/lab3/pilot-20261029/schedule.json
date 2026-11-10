@@ -1,0 +1,38 @@
+[
+  {
+    "after_seconds": 1,
+    "text": "stats reset"
+  },
+  {
+    "after_seconds": 2,
+    "text": "probe"
+  },
+  {
+    "after_seconds": 3,
+    "text": "calibrate"
+  },
+  {
+    "after_seconds": 5,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 6,
+    "text": "start"
+  },
+  {
+    "after_seconds": 9,
+    "text": "abort"
+  },
+  {
+    "after_seconds": 10,
+    "text": "stats"
+  },
+  {
+    "after_seconds": 11,
+    "text": "export"
+  },
+  {
+    "after_seconds": 13,
+    "text": "stats"
+  }
+]

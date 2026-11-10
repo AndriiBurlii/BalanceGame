@@ -1,0 +1,63 @@
+{
+  "build_id": "26ab8fc99bb6",
+  "elf_sha256": "56089ed7131ae2b85b6fffbd89f0539dc9ef901a3a0dbb720f03106ab4922cdb",
+  "scope": "Actual own C031 Wokwi pilot; custom NOR model, not physical W25Q32",
+  "vcd_duration_ns": 32632386750,
+  "decoded_uart_lines": 216,
+  "NOR_BUSY_pulses": [
+    {
+      "start_ns": 22981550975,
+      "width_ns": 45000000
+    }
+  ],
+  "gate": "failed",
+  "findings": [
+    "loop max_us=4294901807 indicates backwards microsecond timestamp near 65536 us",
+    "MPU probe id=0x68, calibration 50 samples passed",
+    "game 1 abort accepted, journal queued then storage=fault, no committed result",
+    "S1/hour S2/S3 blocked until clock and NOR fixes"
+  ],
+  "files": {
+    "vcd-uart.txt": "3067c11e563842442e0f208fc27792ebd3dc6cad7843bb8c2c6f033b1e624fc4",
+    "stopped.png": "08df1bd87e57c90ad23bffb112956efdd3d053f981b1d803d824cdf7db2b72b7",
+    "README.md": "0bd04bca200a06686522d41808877ca9433e461c7ea38976cfee23f7abfff38a",
+    "logic.vcd": "dd40716ea56b0f527af7e791778be40653b0a28a4de4b69c710ff6b941fc6a81",
+    "schedule.json": "1548c0ac8eb42fca7b59ab17544a87ec823ab8a78a3a00bcef693b6b5fcdec4d",
+    "uart.log": "f4f28cae71147a92375848475d2951c9ca5249c15550290b9925e6d1641cd842",
+    "uart.session.json": "f1dd0e105ee27fec46e3cf60aeafcdbfd316e428ba39d4793ff6fb9e910662df"
+  },
+  "gpio_measurements": {
+    "ADC_MARK": {
+      "count": 648,
+      "width_min_ns": 50875,
+      "width_max_ns": 117650,
+      "period_median_ns": 50003475
+    },
+    "IMU_MARK": {
+      "count": 1619,
+      "width_min_ns": 2008550,
+      "width_max_ns": 2124600,
+      "period_median_ns": 20003600.0
+    },
+    "STORE": {
+      "count": 1,
+      "width_min_ns": 47678825,
+      "width_max_ns": 47678825,
+      "period_median_ns": null
+    }
+  },
+  "journal_events": [
+    {
+      "time_ns": 22980041050,
+      "text": "result game=1 outcome=aborted completed=0 tolerance_mdeg=6004 duration_ms=3001 reason=user"
+    },
+    {
+      "time_ns": 22993917250,
+      "text": "persist game=1 queued=1 pending=1"
+    },
+    {
+      "time_ns": 23028727575,
+      "text": "storage=fault new_start_blocked=1 queued=1"
+    }
+  ]
+}

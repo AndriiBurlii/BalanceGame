@@ -1,0 +1,14 @@
+{
+  "firmware/build/firmware.elf": "97fd48b7c59fbe65eb6ebf6388b03f0680c087b05a4b8a4961a1118a3cc6266a",
+  "firmware/build/firmware.hex": "ed686d6ea84470de4c9458a4918d6ecea72a5bc42eab700674446575721bd947",
+  "diagram.json": "eb1f30e26e9eb740f8e71990fa44bc04455c0719a87700d3d4850cb5ed2faa4e",
+  "wokwi.toml": "7ba469ffe12a82bd1ee7f6899beb4c21db6ebb53acd9a0db37c9e54b99d5ea9b",
+  "docs/captures/lab3/gate-8c-final/gate.vcd": "6fae453a8ae611efc111b76988f775ebada7eec3eeb057376b3d86a5af8faca4",
+  "docs/captures/lab3/gate-8c-final/uart.log": "31297d61bdae4d756b85c483bbe480985a93f08cf607c17ea1de8b6ef9c94531",
+  "docs/captures/lab3/gate-8c-final/uart.session.json": "6d363f75e48deb2d88799c29916e89a81444dd1bdc38e2d67cf61ac869962a98",
+  "docs/captures/lab3/gate-8c-final/vcd-analysis.json": "dad83400d18e68f26c25322f3fd58264d61945ebdfd450e5f0acfdbfdf285657",
+  "docs/metrics/scenarios/S1.json": "820d3800217acc97adea5d7dae098118b4960cac64f196310cbfafe0c0d29339",
+  "docs/metrics/scenarios/S2.json": "a866b4531518ce41948c29a1cfb58055a436ddc7f1e031f0db1e83f2f73e04a5",
+  "sim/bg-buttons.chip.wasm": "064e4587d611fe7e544671942cade1ebc57b808721e5155cfcd7741cb4a60e45",
+  "sim/bg-nor.chip.wasm": "4852bc303279f81f6aaeb79f8ae19ac76a0ed1e06a5cd9e1eb452870dd31a6be"
+}

@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-10-29T22:31:34.018902+02:00",
+  "duration_seconds": 6.033184584,
+  "port": 4504,
+  "end_reason": "duration_elapsed",
+  "commands": [
+    {
+      "wall_seconds": 0.500017417,
+      "command": "reset"
+    },
+    {
+      "wall_seconds": 3.0313657920000003,
+      "command": "status"
+    }
+  ],
+  "uart_bytes": 3981,
+  "clock": "Host monotonic schedule; UART time_ms comes from the simulated MCU"
+}

@@ -1,0 +1,55 @@
+{
+  "sha256": "1917e270c23266f93582a0f7a6c6c6e85d53a45dc7f9fa059dbf81ffc3f399bd",
+  "duration_ns": 1000024500975,
+  "decoded_lines": 5105,
+  "selected": [
+    {
+      "time_ns": 243440525,
+      "text": "BalanceGame build=8c18e6c37d99 state=uncalibrated storage=SPI_NOR ready=1 restored=0 t_ms=239 t_us=239196"
+    },
+    {
+      "time_ns": 464857263750,
+      "text": "MEASURE t_ms=464861 t_us=464852155 window_us=464613035 task_us=79936621 active_permille=172 polling_cpu=1000 stack=1228 heap_peak=0"
+    },
+    {
+      "time_ns": 465088562150,
+      "text": "STAT name=loop n=5658709 min_us=43 avg_us=63 max_us=7502 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0"
+    },
+    {
+      "time_ns": 475858099000,
+      "text": "MEASURE t_ms=475862 t_us=475853582 window_us=475614462 task_us=81556128 active_permille=171 polling_cpu=1000 stack=1228 heap_peak=0"
+    },
+    {
+      "time_ns": 476091332250,
+      "text": "STAT name=loop n=5794604 min_us=43 avg_us=63 max_us=17755 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0"
+    },
+    {
+      "time_ns": 495514502250,
+      "text": "\u0000\u0000BalanceGame build=8c18e6c37d99 state=uncalibrated storage=SPI_NOR ready=1 restored=2 t_ms=240 t_us=240698"
+    },
+    {
+      "time_ns": 529189703375,
+      "text": "MEASURE t_ms=33670 t_us=33669790 window_us=33429167 task_us=5788029 active_permille=173 polling_cpu=1000 stack=1172 heap_peak=0"
+    },
+    {
+      "time_ns": 529418105350,
+      "text": "STAT name=loop n=405813 min_us=43 avg_us=64 max_us=7596 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0"
+    },
+    {
+      "time_ns": 531180857550,
+      "text": "\u0000\u0000BalanceGame build=8c18e6c37d99 state=uncalibrated storage=SPI_NOR ready=1 restored=3 t_ms=241 t_us=241152"
+    },
+    {
+      "time_ns": 536458252225,
+      "text": "MEASURE t_ms=5271 t_us=5272042 window_us=5030967 task_us=880410 active_permille=174 polling_cpu=1000 stack=1156 heap_peak=0"
+    },
+    {
+      "time_ns": 536685855175,
+      "text": "STAT name=loop n=60757 min_us=43 avg_us=64 max_us=7397 jitter_min_us=0 jitter_max_us=0 missed=0 late_max_us=0 deadline_misses=0"
+    },
+    {
+      "time_ns": 586447936975,
+      "text": "stats=reset t_ms=55264"
+    }
+  ]
+}

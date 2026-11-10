@@ -1,0 +1,11 @@
+{
+  "at": "2026-10-30T07:43:44.203427+02:00",
+  "window": "Wokwi Simulator \u2014 ExpoGuard, Wokwi parentId=3; Explorer path under owner SP",
+  "stop": "Verified own path and simulator stop; new configured VCD exported. Then own window showed Start and was closed using native close button.",
+  "port4504": "fresh lsof empty after own window close",
+  "collector": "no own run_lab3/serial_capture process observed",
+  "vcd_sha256": "1917e270c23266f93582a0f7a6c6c6e85d53a45dc7f9fa059dbf81ffc3f399bd",
+  "vcd_duration_ns": 1000024500975,
+  "decoded_boot": "BalanceGame build=8c18e6c37d99 state=uncalibrated storage=SPI_NOR ready=1 restored=0 t_ms=239 t_us=239196",
+  "limits": "Capture buffers first 1000s; interrupted S1 is not complete; no full S2 timing proof. Previous 7c S2/121 commits preserved separately."
+}

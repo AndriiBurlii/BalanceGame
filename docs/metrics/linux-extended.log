@@ -1,0 +1,61 @@
+docker build -t balancegame-build:local docker
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 443B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401
+#4 resolve docker.io/library/ubuntu:22.04@sha256:5ec03bb3441e8b0bf3b4f9cd4629a1ae763010dc3035bb8da3ae6cf026486401 0.0s done
+#4 DONE 0.0s
+
+#5 [2/3] RUN apt-get update && apt-get install -y --no-install-recommends     gcc     libc6-dev     python3     make     gcc-arm-none-eabi     binutils-arm-none-eabi     libnewlib-arm-none-eabi     ca-certificates     && rm -rf /var/lib/apt/lists/*
+#5 CACHED
+
+#6 [3/3] WORKDIR /workspace
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers done
+#7 exporting manifest sha256:c4ee5937cae819fcc2365cba1a4b0a6f5ebb01bb5a8c8a711b02489cb1782204 done
+#7 exporting config sha256:14edf2a803832a078fea8dad60a5aba4f31a3acfcb4ce5dabd0c21b29e41c61a done
+#7 exporting attestation manifest sha256:5508d113f88c31299de434f236200bf46fd18581c26a6f42d264ebcb8f0759f9 0.0s done
+#7 exporting manifest list sha256:f798eb0dc16930eaa7c4d26d4dff992edb72d2fa6527ec7fc0daab5a52024446 done
+#7 naming to docker.io/library/balancegame-build:local done
+#7 unpacking to docker.io/library/balancegame-build:local done
+#7 DONE 0.1s
+docker run --rm -v "/Users/pliffdax/Projects/university/Study/People/Бурлій Андрій Євгенійович/2026-Fall/SP/Lab01/Work/ExpoGuard:/workspace" -w /workspace --user "501:20" balancegame-build:local make test sanitize
+python3 tools/check_project.py
+Portable dependency boundaries, scheduler structure and unchanged ADC vendor sources passed
+make -C tests test
+make[1]: Entering directory '/workspace/tests'
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O0 -g -Wall -Wextra -Werror test_runtime.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c ../firmware/Devices/mpu6050.c ../firmware/Platform/runtime.c ../firmware/Platform/perf.c -lm -o "build/Linux-aarch64/test_runtime"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O0 -g -Wall -Wextra -Werror test_store.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c ../firmware/Devices/mpu6050.c -lm -o "build/Linux-aarch64/test_store"
+game: rounds, continuous hold, deadlines, faults, history, debounce PASS
+pose: signed roll, physical validity, calibration, ADC endpoints PASS
+driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic scenarios and own Wokwi captured positive-roll frame
+runtime host: accelerated 3600-second logical schedule, 180000 IMU releases, 120 persisted lost games, reboot restored last 32; not MCU time PASS
+runtime: concurrent inputs, commands, bounded export, faults/retry, reset PASS
+store: 500 results, sector rotation, last-32 order, 32 torn prefixes, 32 corrupt bytes, queue/fault recovery PASS
+make[1]: Leaving directory '/workspace/tests'
+make -C tests sanitize
+make[1]: Entering directory '/workspace/tests'
+make test BUILD=build/Linux-aarch64/sanitize CFLAGS='-std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer'
+make[2]: Entering directory '/workspace/tests'
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_runtime.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c ../firmware/Devices/mpu6050.c ../firmware/Platform/runtime.c ../firmware/Platform/perf.c -lm -o "build/Linux-aarch64/sanitize/test_runtime"
+cc -I../firmware/Devices -I../firmware/App -I../firmware/Platform -std=c11 -O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer test_store.c ../firmware/App/game.c ../firmware/App/pose.c ../firmware/App/history.c ../firmware/App/button.c ../firmware/App/score_store.c ../firmware/Devices/mpu6050.c -lm -o "build/Linux-aarch64/sanitize/test_store"
+game: rounds, continuous hold, deadlines, faults, history, debounce PASS
+pose: signed roll, physical validity, calibration, ADC endpoints PASS
+driver: scripted exchanges, units, three targets and pre-win bus failure PASS; synthetic scenarios and own Wokwi captured positive-roll frame
+runtime host: accelerated 3600-second logical schedule, 180000 IMU releases, 120 persisted lost games, reboot restored last 32; not MCU time PASS
+runtime: concurrent inputs, commands, bounded export, faults/retry, reset PASS
+store: 500 results, sector rotation, last-32 order, 32 torn prefixes, 32 corrupt bytes, queue/fault recovery PASS
+make[2]: Leaving directory '/workspace/tests'
+make[1]: Leaving directory '/workspace/tests'
