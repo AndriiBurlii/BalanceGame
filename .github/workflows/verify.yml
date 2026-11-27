@@ -1,4 +1,4 @@
-name: ExpoGuard verification
+name: BalanceGame verification
 on:
   push:
     branches: [main, feature/lab-2]

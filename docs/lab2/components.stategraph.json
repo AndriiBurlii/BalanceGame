@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "name": "balancegame_components",
+  "model": "directed",
+  "states": [
+    {
+      "id": "runtime",
+      "label": "runtime\nОпитування і команди"
+    },
+    {
+      "id": "pose",
+      "label": "pose\nКут та еталон"
+    },
+    {
+      "id": "button",
+      "label": "button\nФільтр брязкоту"
+    },
+    {
+      "id": "game",
+      "label": "game\nРаунди і час"
+    },
+    {
+      "id": "history",
+      "label": "history\nРезультати RAM"
+    },
+    {
+      "id": "mpu",
+      "label": "mpu6050\nДрайвер IMU"
+    },
+    {
+      "id": "board",
+      "label": "board\nПорти HAL/CMSIS"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "roll_cal",
+      "source": "runtime",
+      "target": "pose",
+      "label": "кут, еталон"
+    },
+    {
+      "id": "debounce",
+      "source": "runtime",
+      "target": "button",
+      "label": "натискання"
+    },
+    {
+      "id": "rules",
+      "source": "runtime",
+      "target": "game",
+      "label": "перебіг гри"
+    },
+    {
+      "id": "scores",
+      "source": "runtime",
+      "target": "history",
+      "label": "історія"
+    },
+    {
+      "id": "imu",
+      "source": "runtime",
+      "target": "mpu",
+      "label": "виміри IMU"
+    },
+    {
+      "id": "ports",
+      "source": "runtime",
+      "target": "board",
+      "label": "ввід і вивід"
+    },
+    {
+      "id": "result_type",
+      "source": "history",
+      "target": "game",
+      "label": "тип GameResult",
+      "style": "dashed"
+    },
+    {
+      "id": "sensor_bus",
+      "source": "mpu",
+      "target": "board",
+      "label": "виклики SensorBus",
+      "style": "dashed"
+    }
+  ]
+}

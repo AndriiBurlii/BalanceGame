@@ -1,0 +1,51 @@
+{
+  "run": 2,
+  "transaction_start_ns": 32570618075,
+  "raw_vcd_sha256": "f0c44a5098036683afdf580639d32ba516ab520ba3edb0401c223d8b6a329d2b",
+  "register": 59,
+  "bytes": [
+    0,
+    0,
+    16,
+    0,
+    64,
+    0,
+    239,
+    92,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "acknowledgements": [
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    true,
+    false
+  ],
+  "expected_accel_mg": [
+    0,
+    250,
+    1000
+  ],
+  "expected_gyro_mdps": [
+    0,
+    0,
+    0
+  ],
+  "expected_temperature_mc": 24001,
+  "expected_roll_mdeg": 14036
+}

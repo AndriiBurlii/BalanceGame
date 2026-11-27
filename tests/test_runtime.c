@@ -1,118 +1,101 @@
-#include "app.h"
-#include "board.h"
-#include "profile.h"
 #include "runtime.h"
+#include "board.h"
 #include <assert.h>
-#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
-
-static uint32_t tick, next_tick;
-static bool pir, fail_bus, fail_adc, overflow_rx;
-static uint16_t light = 1000;
-static int16_t accel_x, accel_z = 16384;
-static char input[2048], output[65536];
-static unsigned input_read, input_size;
-static size_t output_size;
-static unsigned probes;
-static unsigned failed_adc_attempts;
-static uint32_t probe_time[256];
-uint32_t HAL_GetTick(void) { return tick; }
-int runtime_test_printf(const char *format, ...) {
-    va_list args; va_start(args, format);
-    int written = vsnprintf(output + output_size, sizeof(output) - output_size, format, args);
-    va_end(args);
-    assert(written >= 0 && (size_t)written < sizeof(output) - output_size);
-    output_size += (size_t)written;
-    return written;
-}
-static void word(uint8_t *destination, int16_t value) {
-    destination[0] = (uint8_t)((uint16_t)value >> 8); destination[1] = (uint8_t)value;
-}
-static BusResult read_bus(void *context, uint8_t address, uint8_t reg, uint8_t *data, size_t size) {
-    (void)context;
-    if (reg == 0x75) { assert(probes < 256); probe_time[probes++] = tick; }
-    if (fail_bus || address != 0x68) return BUS_NACK;
-    if (reg == 0x75) { assert(size == 1); data[0] = 0x68; }
-    else {
-        assert(reg == 0x3b && size == 14); memset(data, 0, size);
-        word(data, accel_x); word(data + 4, accel_z);
-    }
+static uint32_t clock_ms;
+static uint16_t pot=2048;
+static bool pressed,led,adc_works=true,rx_overflow,tx_overflow;
+static unsigned tx_space=2047,reads;
+static BusResult bus_failure;
+static char rx[8192],output[400000];
+static size_t rx_head,rx_tail,output_len;
+static BusResult read_bus(void *ctx,uint8_t address,uint8_t reg,uint8_t *data,size_t n) {
+    (void)ctx; ++reads;
+    if (bus_failure) return bus_failure;
+    if (address!=0x68) return BUS_NACK;
+    if(reg==0x75){assert(n==1);data[0]=0x68;}
+    else {assert(reg==0x3b && n==14);memset(data,0,n);data[4]=0x40;}
     return BUS_OK;
 }
-static BusResult write_bus(void *context, uint8_t address, uint8_t reg, const uint8_t *data, size_t size) {
-    (void)context; (void)reg; (void)data; assert(size == 1);
-    return fail_bus || address != 0x68 ? BUS_NACK : BUS_OK;
+static BusResult write_bus(void *c,uint8_t a,uint8_t r,const uint8_t *d,size_t n) {
+    (void)c;(void)a;(void)r;(void)d;(void)n;return bus_failure;
 }
 void board_init(void) {}
-SensorBus board_sensor_bus(void) { return (SensorBus){NULL, read_bus, write_bus}; }
-bool board_read_light(uint16_t *value) {
-    if (fail_adc) { ++failed_adc_attempts; return false; }
-    *value = light; return true;
+SensorBus board_sensor_bus(void){return (SensorBus){0,read_bus,write_bus};}
+bool board_read_pot(uint16_t *value){*value=pot;return adc_works;}
+bool board_button(void){return pressed;}
+uint32_t board_millis(void){return clock_ms;}
+unsigned board_tx_space(void){return tx_space;}
+void board_imu_marker(bool on){(void)on;}
+void board_led(bool on){led=on;}
+int board_get_char(void){return rx_tail==rx_head?-1:(unsigned char)rx[rx_tail++];}
+bool board_rx_overflow(void){bool v=rx_overflow;rx_overflow=false;return v;}
+bool board_tx_overflow(void){bool v=tx_overflow;tx_overflow=false;return v;}
+int board_put_char(int ch){
+    assert(output_len+1<sizeof(output));output[output_len++]=(char)ch;output[output_len]=0;return ch;
 }
-bool board_motion(void) { return pir; }
-void board_led(bool value) { (void)value; }
-int board_get_char(void) { return input_read == input_size ? -1 : (unsigned char)input[input_read++]; }
-int board_put_char(int value) { return value; }
-bool board_rx_overflow(void) { bool before = overflow_rx; overflow_rx = false; return before; }
-bool board_tx_overflow(void) { return false; }
-static void send(const char *text) {
-    assert(input_read == input_size);
-    input_size = (unsigned)strlen(text); assert(input_size < sizeof(input));
-    memcpy(input, text, input_size); input_read = 0;
+static void queue_bytes(const char *s,size_t n){assert(rx_head+n<sizeof(rx));memcpy(rx+rx_head,s,n);rx_head+=n;}
+static void send(const char *s){queue_bytes(s,strlen(s));runtime_poll();}
+static void advance(unsigned duration){for(unsigned i=0;i<duration;++i){++clock_ms;runtime_poll();}}
+static void calibrate(void){
+    send("calibrate\n");advance(1000);
+    assert(runtime_game()->state==GAME_READY);
 }
-static void run(uint32_t milliseconds) {
-    uint32_t until = next_tick + milliseconds;
-    while (next_tick < until) { tick = next_tick++; runtime_poll(); }
+static void reset(void){
+    clock_ms=0;rx_head=rx_tail=output_len=0;output[0]=0;
+    pressed=led=rx_overflow=tx_overflow=false;adc_works=true;bus_failure=BUS_OK;
+    pot=2048;tx_space=2047;runtime_init();
 }
-static unsigned occurrences(const char *needle) {
-    unsigned count = 0; const char *position = output;
-    while ((position = strstr(position, needle))) { ++count; position += strlen(needle); }
-    return count;
-}
-int main(void) {
-    runtime_init(); run(1);
-    if (PROJECT_KIND == LABWATCH || PROJECT_KIND == EXPOGUARD) send("calibrate\n");
-    run(PROJECT_KIND == LABWATCH ? 11000 : 3000);
-    if (!strstr(output, "event=calibration_ready")) fwrite(output, 1, output_size, stderr);
-    assert(strstr(output, "event=calibration_ready"));
-    if (PROJECT_KIND == EXPOGUARD) send("mode guard\n");
-    if (PROJECT_KIND == SHELFWATCH) send("mode armed\n");
-    run(10);
-    pir = true; light = 4000; accel_x = 32700;
-    run(600);
-    assert(strstr(output, "level=ALARM"));
-    assert(strstr(output, PROJECT_KIND == EXPOGUARD ? "event=dark" : "event=light_change"));
-    unsigned before_pir = occurrences("src=GPIO");
-    run(300); assert(occurrences("src=GPIO") == before_pir);
-
-    unsigned start_probe = probes;
-    send("imuaddr 0x69\n"); run(3500);
-    assert(strstr(output, "event=sensor_error") && strstr(output, "imu=invalid"));
-    assert(probes - start_probe >= 3 && probes - start_probe <= 4);
-    for (unsigned i = start_probe + 1; i < probes; ++i) assert(probe_time[i] - probe_time[i - 1] >= 1000);
-    pir = false; run(2); pir = true; run(2);
-    assert(occurrences("src=GPIO") == before_pir + 1);
-
-    accel_x = 0; light = 1000;
-    send("imuaddr 0x68\n"); run(3000);
-    assert(strstr(output, "event=sensor_recovered"));
-    assert(occurrences("event=whoami_0x68") >= 2);
-    fail_adc = true; run(300);
-    assert(failed_adc_attempts == 1);
-    assert(strstr(output, "src=ADC event=sensor_error"));
-    pir = false; run(2); pir = true; run(2);
-    assert(occurrences("src=GPIO") == before_pir + 2);
-    fail_adc = false; run(1500); assert(strstr(output, "src=ADC event=sensor_recovered"));
-
-    char long_line[150]; memset(long_line, 'x', sizeof(long_line) - 1);
-    long_line[sizeof(long_line) - 2] = '\n'; long_line[sizeof(long_line) - 1] = 0;
-    send(long_line); run(2); assert(strstr(output, "event=invalid_line"));
-    unsigned status_before = occurrences("event=status");
-    overflow_rx = true; send("status\n"); run(2);
-    assert(occurrences("event=status") == status_before);
-    send("status\r\n"); run(2); assert(occurrences("event=status") == status_before + 1);
-    fail_bus = true; send("selftest\n"); run(2); assert(strstr(output, "event=selftest_failed"));
-    fputs("Runtime fake: commands, simultaneous sensors, NACK/retry, independent ADC/PIR, recovery and line rejection passed\n", stderr);
+int main(void){
+    reset();assert(strstr(output,"BalanceGame build="));
+    assert(strstr(output,"selftest imu=1") && !led);
+    send("start\n");assert(runtime_game()->state==GAME_UNCALIBRATED);
+    calibrate();
+    send("start\r\n");assert(runtime_game()->state==GAME_COUNTDOWN);
+    pot=4095;advance(2050);
+    assert(runtime_game()->state==GAME_ROUND && runtime_game()->tolerance_mdeg==6000);
+    send("calibrate\n");assert(runtime_game()->state==GAME_ROUND);
+    assert(strstr(output,"command=calibrate accepted=0"));
+    advance(3000);assert(runtime_game()->completed==1);
+    send("abort\nstart\nabort\nexport\nexport\n");
+    assert(strstr(output,"export=busy"));
+    advance(10);assert(strstr(output,"export=end count=2"));
+    assert(strstr(output,"result game=2 outcome=aborted"));
+    send("probe\nimuaddr 0x69\n");
+    assert(runtime_game()->state==GAME_FAULT && strstr(output,"imuaddr=0x69 bus=1"));
+    advance(1100);assert(runtime_game()->state==GAME_FAULT);
+    send("imuaddr 0x68\nstart\n");assert(runtime_game()->state==GAME_FAULT);
+    calibrate();send("start\n");
+    bus_failure=BUS_TIMEOUT;advance(25);
+    assert(runtime_game()->result.outcome==GAME_INVALID && !led);
+    unsigned failed_reads=reads;advance(500);assert(reads==failed_reads);
+    bus_failure=BUS_OK;advance(600);assert(strstr(output,"imu=recovered"));
+    calibrate();adc_works=false;advance(60);send("start\n");
+    assert(runtime_game()->state==GAME_READY);
+    adc_works=true;advance(50);
+    pressed=true;advance(29);assert(runtime_game()->state==GAME_READY);
+    advance(2);assert(runtime_game()->state==GAME_COUNTDOWN);
+    advance(100);assert(runtime_game()->state==GAME_COUNTDOWN);
+    pressed=false;advance(31);pressed=true;advance(31);
+    assert(runtime_game()->result.outcome==GAME_ABORTED);
+    send("bringup\n");advance(4001);assert(!led && strstr(output,"tick=4"));
+    send("unknown\n");assert(strstr(output,"command=unknown accepted=0"));
+    char longline[100];memset(longline,'x',sizeof(longline));queue_bytes(longline,sizeof(longline));
+    queue_bytes("\nstart\n",7);advance(3);
+    assert(strstr(output,"command=rejected reason=line"));
+    /* The valid suffix after the rejected line may start a new game. */
+    send("abort\n");
+    queue_bytes("sta\0rt\n",7);runtime_poll();
+    assert(runtime_game()->state!=GAME_COUNTDOWN);
+    rx_overflow=true;send("start\n");assert(runtime_game()->state!=GAME_COUNTDOWN);
+    tx_space=0;send("status\n");tx_space=2047;tx_overflow=true;runtime_poll();
+    send("status\n");assert(strstr(output,"tx_dropped="));
+    reset();send("export\n");advance(1);assert(strstr(output,"export=end count=0"));
+    bus_failure=BUS_NACK;runtime_init();assert(runtime_game()->state==GAME_FAULT);
+    send("calibrate\n");assert(runtime_game()->state==GAME_FAULT);
+    bus_failure=BUS_OK;reset();
+    assert(runtime_game()->state==GAME_UNCALIBRATED && runtime_game()->number==0);
+    puts("runtime: concurrent inputs, commands, bounded export, faults/retry, reset PASS");
     return 0;
 }

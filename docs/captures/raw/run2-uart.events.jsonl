@@ -1,0 +1,8 @@
+{"wall_time": "2026-10-27T12:48:11.144102+02:00", "last_mcu_ms": null, "kind": "connected", "text": "RFC2217 localhost:4504 115200 8N1"}
+{"wall_time": "2026-10-27T12:48:20.835540+02:00", "last_mcu_ms": 16005, "kind": "control-note", "text": "IMU accelY=0g, accelZ=1g"}
+{"wall_time": "2026-10-27T12:48:20.940405+02:00", "last_mcu_ms": 16005, "kind": "uart-command", "text": "calibrate"}
+{"wall_time": "2026-10-27T12:48:26.712156+02:00", "last_mcu_ms": 21805, "kind": "uart-command", "text": "start"}
+{"wall_time": "2026-10-27T12:48:44.112065+02:00", "last_mcu_ms": 39205, "kind": "control-note", "text": "IMU accelY=0.25g, accelZ=1g"}
+{"wall_time": "2026-10-27T12:48:59.457095+02:00", "last_mcu_ms": 54605, "kind": "control-note", "text": "IMU accelY=-0.25g, accelZ=1g"}
+{"wall_time": "2026-10-27T12:48:59.562401+02:00", "last_mcu_ms": 54605, "kind": "uart-command", "text": "export"}
+{"wall_time": "2026-10-27T12:50:20.761357+02:00", "last_mcu_ms": 72605, "kind": "closed", "text": "Recorder closed"}

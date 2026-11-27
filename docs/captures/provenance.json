@@ -1,0 +1,175 @@
+{
+  "acquired_at": "2026-10-27T12:59:24.089646+02:00",
+  "source_id": "b6c4ee31f69a",
+  "firmware_sha256": {
+    "elf": "ba0bec79436740a8111c38e7f89183ec7f6f3f19e9809330afd8deee10af9616",
+    "hex": "47e156a5bcd16175a8ddefc5fa4bd0fe454ff6358fe671a6b54382203c59b5e1",
+    "bin": "510bc7a6a5253f23f85d5d743f459085375a516cc6bc0624b6f59bf3a9658b1f"
+  },
+  "method": "Own Wokwi VS Code runs; no physical board; UART over configured RFC2217 localhost:4504",
+  "raw": [
+    {
+      "run": 1,
+      "file": "docs/captures/raw/run1.vcd.gz",
+      "raw_sha256": "ba11e0bcf79057a5c6a6b673c9eee157c8dca5fc6aeed6bca05f03d4fc4fa291",
+      "gzip_sha256": "7d36c7a3423a52c1851518ec0e7610c796a89b4d3360d5f7947bde9a3a8ea9d4",
+      "raw_bytes": 54498040
+    },
+    {
+      "run": 2,
+      "file": "docs/captures/raw/run2.vcd.gz",
+      "raw_sha256": "f0c44a5098036683afdf580639d32ba516ab520ba3edb0401c223d8b6a329d2b",
+      "gzip_sha256": "a9a2db754d0b95927cf25c0a9d9f48bd96745f24b3c7a48538fa64a097c62032",
+      "raw_bytes": 35359768
+    },
+    {
+      "run": 3,
+      "file": "docs/captures/raw/run3.vcd.gz",
+      "raw_sha256": "e2083544bfc4175efea31730040fbbda3bd6ef3d70df71d5652c96c3149d4f4c",
+      "gzip_sha256": "015d21e7000810bc19abd0e1a88f307783e5639c0cb9c1521799b4f025f7fd1a",
+      "raw_bytes": 47455926
+    },
+    {
+      "run": 4,
+      "file": "docs/captures/raw/run4.vcd.gz",
+      "raw_sha256": "a6a981419a70e30ee5a7a483439b7920eb54e9b6930508ec46f712c175d66a1e",
+      "gzip_sha256": "6aea5e667778e89027c477ab440c6e21c9cc9a77f9416d988260c54c77b7f7a7",
+      "raw_bytes": 23759008
+    }
+  ],
+  "windows": [
+    {
+      "name": "whoami",
+      "run": 1,
+      "origin_ns": 12852959075,
+      "end_ns": 12853682850,
+      "channels": [
+        "SCL",
+        "SDA"
+      ],
+      "resample_hz": 20000000,
+      "max_time_quantization_ns": 50,
+      "vcd": "docs/captures/windows/whoami.vcd",
+      "sr": "docs/captures/windows/whoami.sr",
+      "unknown_initial_channels": []
+    },
+    {
+      "name": "burst-positive",
+      "run": 2,
+      "origin_ns": 32570568075,
+      "end_ns": 32572033075,
+      "channels": [
+        "SCL",
+        "SDA"
+      ],
+      "resample_hz": 20000000,
+      "max_time_quantization_ns": 50,
+      "vcd": "docs/captures/windows/burst-positive.vcd",
+      "sr": "docs/captures/windows/burst-positive.sr",
+      "unknown_initial_channels": []
+    },
+    {
+      "name": "address-nack",
+      "run": 3,
+      "origin_ns": 37838721775,
+      "end_ns": 37838926775,
+      "channels": [
+        "SCL",
+        "SDA"
+      ],
+      "resample_hz": 20000000,
+      "max_time_quantization_ns": 50,
+      "vcd": "docs/captures/windows/address-nack.vcd",
+      "sr": "docs/captures/windows/address-nack.sr",
+      "unknown_initial_channels": []
+    },
+    {
+      "name": "button-abort",
+      "run": 3,
+      "origin_ns": 99821099475,
+      "end_ns": 99903099475,
+      "channels": [
+        "BUTTON",
+        "UART_TX",
+        "HOLD_LED"
+      ],
+      "resample_hz": 20000000,
+      "max_time_quantization_ns": 50,
+      "vcd": "docs/captures/windows/button-abort.vcd",
+      "sr": "docs/captures/windows/button-abort.sr",
+      "unknown_initial_channels": []
+    },
+    {
+      "name": "adc-poll",
+      "run": 3,
+      "origin_ns": 89800000000,
+      "end_ns": 90100000000,
+      "channels": [
+        "ADC_MARK",
+        "IMU_MARK"
+      ],
+      "resample_hz": 20000000,
+      "max_time_quantization_ns": 50,
+      "vcd": "docs/captures/windows/adc-poll.vcd",
+      "sr": "docs/captures/windows/adc-poll.sr",
+      "unknown_initial_channels": []
+    },
+    {
+      "name": "hold-round1",
+      "run": 2,
+      "origin_ns": 23800000000,
+      "end_ns": 27100000000,
+      "channels": [
+        "HOLD_LED"
+      ],
+      "resample_hz": 1000000,
+      "max_time_quantization_ns": 1000,
+      "vcd": "docs/captures/windows/hold-round1.vcd",
+      "sr": "docs/captures/windows/hold-round1.sr",
+      "unknown_initial_channels": []
+    },
+    {
+      "name": "startup",
+      "run": 2,
+      "origin_ns": 0,
+      "end_ns": 100000000,
+      "channels": [
+        "SCL",
+        "SDA",
+        "UART_TX",
+        "ADC_MARK",
+        "IMU_MARK"
+      ],
+      "resample_hz": 20000000,
+      "max_time_quantization_ns": 50,
+      "vcd": "docs/captures/windows/startup.vcd",
+      "sr": "docs/captures/windows/startup.sr",
+      "unknown_initial_channels": []
+    }
+  ],
+  "notes": [
+    "Controls persist across stop/start in the same simulator panel. Run 2 began at -0.25g Y, then was restored to zero before calibration.",
+    "Run 1 export has no events before 46.88635ms and omits constant initial channel values; no boot-bus claims use that interval.",
+    "Control notes are written after GUI actions. Exact signal times come from VCD, not wall-clock note times.",
+    "Derived windows retain original event order and time differences, with a documented origin; unknown initial values remain x. Sigrok imports are uniformly resampled, not new acquisitions.",
+    "Run1 UART recorder attached before reset. Its first 26 lines precede the BalanceGame boot banner; they are retained but are not part of the reset-relative VCD interval."
+  ],
+  "pulseview": {
+    "version": "0.4.2",
+    "libsigrok": "0.5.2",
+    "libsigrokdecode": "0.5.3",
+    "settings": "Saved from own WHO_AM_I GUI session, then reused for the same SCL/SDA mapping",
+    "settings_source_sha256": "d6a6e3aea65472cb40b1caa3c7182a223dbe475a0d94387c7b14ae7eb24e37a2",
+    "reviewed_windows": [
+      "whoami",
+      "address-nack",
+      "burst-positive",
+      "adc-poll"
+    ],
+    "physical_device_scan": false
+  },
+  "analysis_script": {
+    "path": "tools/analyze_capture.py",
+    "sha256": "c5cc9cd90e46c7871ba45ee6f26ab7edbb6479d8c7c6d91ac80618493f7e1ce7"
+  }
+}
