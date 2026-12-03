@@ -1,6 +1,7 @@
 #include "runtime.h"
 #include "board.h"
 #include "perf.h"
+#include "journal_events.h"
 #include <assert.h>
 #include <stdio.h>
 #include <string.h>
@@ -9,6 +10,30 @@ static uint16_t pot=2048;
 static unsigned read_cost_ms;
 static unsigned stats_line_cost_ms;
 static bool media_missing;
+#ifdef BALANCE_HOST_JOURNAL
+static bool fail_post;
+static JournalRequest journal_requests[6];
+static JournalResult journal_results[6];
+static unsigned request_count, result_count;
+bool journal_post_request(const JournalRequest *request) {
+    if (fail_post || request_count == 6) return false;
+    journal_requests[request_count++] = *request;
+    return true;
+}
+void journal_post_result(const JournalResult *result) {
+    assert(result_count < 6);
+    journal_results[result_count++] = *result;
+}
+static void dispatch_journal(void) {
+    for (unsigned i = 0; i < request_count; ++i)
+        runtime_journal_request(&journal_requests[i]);
+    request_count = 0;
+    runtime_journal_tick();
+    for (unsigned i = 0; i < result_count; ++i)
+        runtime_journal_result(&journal_results[i]);
+    result_count = 0;
+}
+#endif
 static bool pressed,led,adc_works=true,rx_overflow;
 static unsigned tx_space=2047,reads;
 static BusResult bus_failure;
@@ -81,7 +106,15 @@ bool board_tx_write(const uint8_t *bytes, size_t count) {
 
 static void queue_bytes(const char *s,size_t n){if(rx_head==rx_tail)rx_head=rx_tail=0;assert(rx_head+n<sizeof(rx));memcpy(rx+rx_head,s,n);rx_head+=n;}
 static void send(const char *s){queue_bytes(s,strlen(s));runtime_poll();}
-static void advance(unsigned duration){for(unsigned i=0;i<duration;++i){++clock_ms;runtime_poll();}}
+static void advance(unsigned duration) {
+    for (unsigned i = 0; i < duration; ++i) {
+        ++clock_ms;
+        runtime_poll();
+#ifdef BALANCE_HOST_JOURNAL
+        dispatch_journal();
+#endif
+    }
+}
 static void calibrate(void){
     send("calibrate\n");advance(1000);
     assert(runtime_game()->state==GAME_READY);
@@ -91,6 +124,68 @@ static void reset(void){
     pressed=led=rx_overflow=false;adc_works=true;bus_failure=BUS_OK;
     pot=2048;tx_space=2047;read_cost_ms=stats_line_cost_ms=0;delayed_reads=false;media_missing=false;memset(persistent,255,sizeof(persistent));media_ready=0;runtime_init();
 }
+#ifdef BALANCE_HOST_JOURNAL
+int main(void) {
+    reset();
+    calibrate();
+    send("quiet on\n");
+    send("start\nabort\n");
+    assert(request_count == 1 && journal_requests[0].result.number == 1);
+    assert(strstr(output, "result game=1 outcome=aborted"));
+    assert(!strstr(output, "persist game=1") && persistent[0] == 0xff);
+    /* Make the event post fail once. Game keeps its result and blocks a new
+     * start until it can hand off the record. */
+    fail_post = true;
+    send("start\nabort\nstart\n");
+    assert(request_count == 1 && runtime_game()->number == 2);
+    fail_post = false;
+    advance(1);
+    assert(strstr(output, "persist game=1 queued=1 pending=1"));
+    assert(strstr(output, "persist game=2 queued=1 pending=2"));
+    send("start\nabort\nstart\nabort\nstart\n");
+    assert(runtime_game()->number == 4);
+    advance(200);
+    assert(strstr(output, "persist game=4 committed=1"));
+    for (unsigned i = 0; i < 4; ++i) {
+        GameResult result;
+        const uint8_t *record = persistent + 32 * i;
+        assert(!memcmp(record, "BGS3", 4) && record[4] == 1);
+        assert(score_decode(record, &result));
+        assert(result.number == i + 1 && result.outcome == GAME_ABORTED);
+    }
+    /* Simulate one torn slot and one committed record with an invalid CRC. */
+    GameResult invalid = {.number = 5, .tolerance_mdeg = 6000, .outcome = GAME_ABORTED};
+    score_encode(persistent + 128, &invalid);
+    memcpy(persistent + 160, persistent + 96, 32);
+    persistent[160 + 12] ^= 1;
+    assert(!score_decode(persistent + 128, &invalid));
+    assert(!score_decode(persistent + 160, &invalid));
+    media_missing = true;
+    runtime_init();
+    calibrate();
+    send("start\n");
+    assert(runtime_game()->number == 0 && runtime_game()->state == GAME_READY);
+    media_missing = false;
+    send("recover\n");
+    assert(request_count == 1 && journal_requests[0].operation == JOURNAL_RECOVER);
+    advance(10);
+    send("start\nstatus\n");
+    assert(runtime_game()->number == 0 && runtime_game()->state == GAME_READY);
+    assert(!strstr(output, "storage=recovered"));
+    advance(120);
+    assert(runtime_game()->number == 4);
+    assert(strstr(output, "storage=recovered ok=1 history=4 rejected=2"));
+    send("export\n"); advance(5);
+    assert(strstr(output, "score game=4 outcome=aborted"));
+    assert(strstr(output, "export=end count=4"));
+    send("start\nabort\n"); advance(30);
+    assert(strstr(output, "persist game=5 committed=1"));
+    GameResult resumed;
+    assert(score_decode(persistent + 192, &resumed) && resumed.number == 5);
+    puts("journal events: deferred request, retry, 4 credits, BGS3 CRC/commit, incremental recovery and append after torn slots PASS");
+    return 0;
+}
+#else
 int main(void){
     reset();assert(strstr(output,"BalanceGame build="));
     assert(strstr(output,"selftest imu=1") && !led);
@@ -178,3 +273,5 @@ int main(void){
     puts("runtime: concurrent inputs, commands, bounded export, faults/retry, reset PASS");
     return 0;
 }
+
+#endif

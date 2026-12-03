@@ -5,6 +5,7 @@
 #include <stdbool.h>
 #include <stdint.h>
 void board_init(void);
+void board_uart_start(void);
 SensorBus board_sensor_bus(void);
 bool board_imu_begin(uint8_t address);
 /* 0: pending, 1: completed; the result is valid when completed. */

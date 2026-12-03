@@ -1,0 +1,10 @@
+Витяг із журналу ARM GNU Toolchain 14.3.1 від 30.11.2026
+
+build-uart-8n1-recovered/firmware.elf section `.text' will not fit in region `FLASH'
+build-uart-8n1-recovered/firmware.elf section `._user_heap_stack' will not fit in region `RAM'
+overflowed by 1056 bytes
+overflowed by 5864 bytes
+Memory region         Used Size  Region Size  %age Used
+RAM:       13344 B        12 KB    108.59%
+FLASH:       38632 B        32 KB    117.90%
+collect2.exe: error: ld returned 1 exit status

@@ -29,7 +29,7 @@ OPT = -Os
 # paths
 #######################################
 # Build path
-BUILD_DIR ?= build-lab4
+BUILD_DIR ?= build-lab5
 RTOS ?= 1
 
 ######################################
@@ -45,6 +45,7 @@ App/score_store.c \
 Platform/perf.c \
 Platform/board_lab3.c \
 Platform/board.c \
+Platform/board_uart.c \
 Platform/tx_stream.c \
 Platform/runtime.c \
 App/game.c \
@@ -92,11 +93,13 @@ PREFIX = arm-none-eabi-
 # either it can be added to the PATH environment variable.
 ifdef GCC_PATH
 CC = $(GCC_PATH)/$(PREFIX)gcc
+AR = $(GCC_PATH)/$(PREFIX)ar
 AS = $(GCC_PATH)/$(PREFIX)gcc -x assembler-with-cpp
 CP = $(GCC_PATH)/$(PREFIX)objcopy
 SZ = $(GCC_PATH)/$(PREFIX)size
 else
 CC = $(PREFIX)gcc
+AR = $(PREFIX)ar
 AS = $(PREFIX)gcc -x assembler-with-cpp
 CP = $(PREFIX)objcopy
 SZ = $(PREFIX)size
@@ -146,10 +149,21 @@ C_INCLUDES =  \
 
 ifeq ($(RTOS),1)
 KERNEL = Middlewares/FreeRTOS
+QPC_PORT_DIR ?= ../qpc-port
 C_SOURCES += Platform/rtos_app.c $(KERNEL)/tasks.c $(KERNEL)/queue.c $(KERNEL)/list.c $(KERNEL)/portable/MemMang/heap_4.c $(KERNEL)/portable/GCC/ARM_CM0/port.c $(KERNEL)/portable/GCC/ARM_CM0/portasm.c
-C_INCLUDES += -I$(KERNEL)/include -I$(KERNEL)/portable/GCC/ARM_CM0
+C_INCLUDES += -IPlatform -I$(QPC_PORT_DIR)/config -I$(QPC_PORT_DIR)/qpc/include -I$(QPC_PORT_DIR)/qpc/ports/freertos -I$(KERNEL)/include -I$(KERNEL)/portable/GCC/ARM_CM0
 C_DEFS += -DBALANCE_RTOS $(EXTRA_DEFS)
 LDSCRIPT = STM32C031C6Tx_RTOS.ld
+ifneq ($(DIAG),1)
+QPC = $(QPC_PORT_DIR)/qpc
+QPC_BUILD = $(BUILD_DIR)/qpc
+QPC_MODULES = qep_hsm qep_msm qf_act qf_defer qf_dyn qf_mem qf_ps qf_qact qf_qeq qf_qmact qf_time
+QPC_OBJECTS = $(QPC_BUILD)/qf_port.o $(addprefix $(QPC_BUILD)/,$(addsuffix .o,$(QPC_MODULES)))
+QPC_LIB = $(QPC_BUILD)/libqpc-freertos.a
+QPC_CFLAGS = $(MCU) -std=gnu11 -Os -ffunction-sections -fdata-sections -DBG_TICK_HZ=1000 \
+    -I$(QPC_PORT_DIR)/config -I$(QPC)/include -I$(QPC)/ports/freertos \
+    -I$(KERNEL)/include -I$(KERNEL)/portable/GCC/ARM_CM0 -IPlatform
+endif
 else
 LDSCRIPT = STM32C031C6Tx_FLASH.ld
 endif
@@ -221,8 +235,24 @@ $(BUILD_DIR)/%.o: %.c Makefile | $(BUILD_DIR)
 $(BUILD_DIR)/%.o: %.s Makefile | $(BUILD_DIR)
 	$(AS) -c $(CFLAGS) $< -o $@
 
-$(BUILD_DIR)/$(TARGET).elf: $(OBJECTS) Makefile
-	$(CC) $(OBJECTS) $(LDFLAGS) -o $@
+ifneq ($(QPC_LIB),)
+$(QPC_BUILD):
+	mkdir -p $@
+
+$(QPC_BUILD)/%.o: $(QPC)/src/qf/%.c Makefile | $(QPC_BUILD)
+	$(CC) $(QPC_CFLAGS) -MMD -MP -c $< -o $@
+
+$(QPC_BUILD)/qf_port.o: $(QPC)/ports/freertos/qf_port.c Makefile | $(QPC_BUILD)
+	$(CC) $(QPC_CFLAGS) -MMD -MP -c $< -o $@
+
+$(QPC_LIB): $(QPC_OBJECTS)
+	$(AR) rcs $@ $^
+
+-include $(QPC_OBJECTS:.o=.d)
+endif
+
+$(BUILD_DIR)/$(TARGET).elf: $(OBJECTS) $(QPC_LIB) Makefile $(LDSCRIPT)
+	$(CC) $(OBJECTS) $(QPC_LIB) $(LDFLAGS) -o $@
 	$(SZ) $@
 
 $(BUILD_DIR)/%.hex: $(BUILD_DIR)/%.elf | $(BUILD_DIR)

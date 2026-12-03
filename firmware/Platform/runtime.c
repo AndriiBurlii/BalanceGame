@@ -11,15 +11,12 @@
 #include <stdarg.h>
 #include <string.h>
 #include "log_format.h"
+#include "journal_events.h"
 #ifdef BALANCE_RTOS
 #include "FreeRTOS.h"
 #include "task.h"
 #include "rtos_app.h"
-#define STORE_LOCK() rtos_lock_store()
-#define STORE_UNLOCK() rtos_unlock_store()
-#else
-#define STORE_LOCK() ((void)0)
-#define STORE_UNLOCK() ((void)0)
+
 #endif
 
 #ifndef BUILD_ID
@@ -41,6 +38,15 @@ static DifficultyInput difficulty;
 static char command[48];
 static uint32_t dropped_lines;
 static ScoreStore store;
+#ifdef BALANCE_JOURNAL_EVENTS
+/* Game owns its admission credits and current RAM history. Journal owns the
+ * medium, the write queue and the temporary history reconstructed by recover. */
+static bool journal_ready, recovery_pending, result_logged;
+static unsigned journal_slots;
+static bool scanning;
+static ScoreHistory recovered_history;
+static ScoreStoreScan recovery_scan;
+#endif
 static PerfStat stats_snapshot[PERF_COUNT];
 static unsigned stats_position;
 static volatile bool stats_sending;
@@ -84,14 +90,27 @@ static void print_result(const char *prefix, const GameResult *r) {
         r->completed, (long)r->tolerance_mdeg, (unsigned long)r->duration_ms,
         game_reason_name((GameReason)r->reason));
 }
+static void persist_queued(const GameResult *result) {
+    bool queued = score_store_submit(&store, result);
+    (void)line("persist game=%lu queued=%u pending=%u", (unsigned long)result->number, queued, store.queued);
+}
 static void collect_result(void) {
     if (!game.result_pending) return;
+#ifdef BALANCE_JOURNAL_EVENTS
+    if (!result_logged) {
+        history_append(&history, game.result);
+        print_result("result", &game.result);
+        result_logged = true;
+    }
+    JournalRequest request = {.operation = JOURNAL_SUBMIT, .result = game.result};
+    if (!journal_post_request(&request)) return;
+    if (journal_slots) --journal_slots;
+    result_logged = false;
+#else
     history_append(&history, game.result);
-    STORE_LOCK();
-    bool queued = score_store_submit(&store, &game.result);
-    STORE_UNLOCK();
     print_result("result", &game.result);
-    (void)line("persist game=%lu queued=%u pending=%u", (unsigned long)game.result.number, queued, store.queued);
+    persist_queued(&game.result);
+#endif
     game.result_pending = false;
 }
 typedef struct { char text[240]; unsigned n; bool overflow; } StatusLine;
@@ -131,10 +150,13 @@ static void status(uint32_t now) {
 }
 static bool start(uint32_t now) {
     int32_t tolerance;
-    STORE_LOCK();
-    bool accepted = !bringup_ticks && store.available && store.queued < 4 &&
+#ifdef BALANCE_JOURNAL_EVENTS
+    bool can_store = journal_ready && journal_slots && !recovery_pending && !game.result_pending;
+#else
+    bool can_store = store.available && store.queued < 4;
+#endif
+    return !bringup_ticks && can_store &&
            difficulty_for_start(&difficulty, now, &tolerance) && game_start(&game, now, tolerance);
-    STORE_UNLOCK(); return accepted;
 }
 static void begin_calibration(uint32_t now) {
     if (!game_calibrate_begin(&game)) { (void)line("command=calibrate accepted=0"); return; }
@@ -147,6 +169,77 @@ static void begin_calibration(uint32_t now) {
     else pose_calibration_begin(&calibration);
     (void)line("command=calibrate accepted=%u bus=%u", imu_ok, result);
 }
+static void journal_nor(void) {
+    uint32_t trace = board_nor_trace();
+    ScoreMedia media = board_score_media();
+    uint8_t data[32] = {0}, sr = 0xff;
+    bool ok = media.read && media.read(media.context, 0, data, sizeof(data)) && media.status(media.context, &sr);
+    (void)line("NOR ok=%u trace=%06lx sr=%02x prefix=%02x%02x%02x%02x crc32=%08lx",
+        ok, (unsigned long)trace, sr, data[0], data[1], data[2], data[3], (unsigned long)score_crc(data, sizeof(data)));
+}
+static void journal_stats(void) {
+    (void)line("STORE available=%u phase=%u queued=%u durable=%lu rejected=%lu failures=%lu lost=%lu cursor=%lu",
+        store.available, store.phase, store.queued, (unsigned long)store.durable,
+        (unsigned long)store.rejected, (unsigned long)store.failures,
+        (unsigned long)store.queue_lost, (unsigned long)store.cursor);
+}
+static void journal_cut(unsigned phase) {
+    cut_phase = phase;
+    (void)line("cut=armed phase=%u model_power=1", phase);
+}
+static void report_recovery(bool ok, unsigned count, uint32_t rejected) {
+    (void)line("storage=recovered ok=%u history=%u rejected=%lu", ok, count, (unsigned long)rejected);
+}
+#ifdef BALANCE_JOURNAL_EVENTS
+static bool request_journal(JournalOperation operation, unsigned phase, const char *name) {
+    JournalRequest request = {.operation = operation, .phase = phase};
+    if (journal_post_request(&request)) return true;
+    (void)line("command=%s accepted=0 reason=journal_busy", name);
+    return false;
+}
+static void finish_recovery(void) {
+    scanning = false;
+    JournalResult result = {
+        .kind = store.available ? JOURNAL_RECOVERED : JOURNAL_RECOVERY_FAILED,
+        .last_number = store.last_number,
+        .rejected = store.rejected,
+        .history = &recovered_history,
+    };
+    journal_post_result(&result);
+}
+void runtime_journal_request(const JournalRequest *request) {
+    switch (request->operation) {
+    case JOURNAL_SUBMIT: persist_queued(&request->result); break;
+    case JOURNAL_NOR: journal_nor(); break;
+    case JOURNAL_STATS: journal_stats(); break;
+    case JOURNAL_CUT: journal_cut(request->phase); break;
+    case JOURNAL_RECOVER:
+        board_flash_power(true);
+        scanning = score_store_scan_begin(&store, board_score_media(), &recovered_history, &recovery_scan);
+        if (!scanning) finish_recovery();
+        break;
+    }
+}
+void runtime_journal_result(const JournalResult *result) {
+    switch (result->kind) {
+    case JOURNAL_COMMITTED:
+        ++journal_slots;
+        break;
+    case JOURNAL_FAILED:
+        journal_ready = false;
+        break;
+    case JOURNAL_RECOVERED:
+    case JOURNAL_RECOVERY_FAILED:
+        history = *result->history;
+        journal_ready = result->kind == JOURNAL_RECOVERED;
+        if (journal_ready) game.number = result->last_number;
+        journal_slots = journal_ready ? 4u : 0u;
+        recovery_pending = false;
+        report_recovery(journal_ready, history.count, result->rejected);
+        break;
+    }
+}
+#endif
 static void execute(uint32_t now) {
     bool accepted = false;
 #ifdef BALANCE_RTOS
@@ -155,13 +248,11 @@ static void execute(uint32_t now) {
     if (!strcmp(command, "rig on") || !strcmp(command, "rig off")) {
         board_fixture(command[5] == 'n'); (void)line("rig=%s fixture=simulation", command + 4); return;
     } else if (!strcmp(command, "nor")) {
-        STORE_LOCK();
-        uint32_t trace = board_nor_trace();
-        ScoreMedia media = board_score_media(); uint8_t data[32] = {0}, sr = 0xff;
-        bool ok = media.read && media.read(media.context, 0, data, sizeof(data)) && media.status(media.context, &sr);
-        (void)line("NOR ok=%u trace=%06lx sr=%02x prefix=%02x%02x%02x%02x crc32=%08lx",
-            ok, (unsigned long)trace, sr, data[0], data[1], data[2], data[3], (unsigned long)score_crc(data, sizeof(data)));
-        STORE_UNLOCK();
+#ifdef BALANCE_JOURNAL_EVENTS
+        (void)request_journal(JOURNAL_NOR, 0, "nor");
+#else
+        journal_nor();
+#endif
         return;
     } else if (!strcmp(command, "stats reset")) {
         cancel_imu_read(); imu_due = board_millis();
@@ -174,23 +265,28 @@ static void execute(uint32_t now) {
 #ifdef BALANCE_RTOS
         taskENTER_CRITICAL();
 #endif
-        memcpy(stats_snapshot, perf_stats, sizeof(stats_snapshot)); stats_position = 0; stats_sending = true;
+        memcpy(stats_snapshot, perf_stats, sizeof(stats_snapshot));
+        uint64_t busy_us = perf_busy_us;
+        uint32_t started_us = perf_started_us;
+        stats_position = 0; stats_sending = true;
 #ifdef BALANCE_RTOS
         taskEXIT_CRITICAL();
 #endif
-        uint32_t window = board_micros() - perf_started_us;
+        uint32_t window = board_micros() - started_us;
         (void)line("MEASURE t_ms=%lu t_us=%lu window_us=%lu task_us=%lu active_permille=%lu polling_cpu=1000 stack=%u heap_peak=%u",
             (unsigned long)now, (unsigned long)board_micros(), (unsigned long)window,
-            (unsigned long)perf_busy_us, (unsigned long)(window ? perf_busy_us * 1000u / window : 0),
+            (unsigned long)busy_us, (unsigned long)(window ? busy_us * 1000u / window : 0),
             board_stack_used(), board_heap_peak());
         (void)line("EVENT command_n=%lu command_avg_us=%lu command_max_us=%lu button_n=%lu button_avg_us=%lu button_max_us=%lu rx_lost=%lu tx_dropped=%lu",
             (unsigned long)command_events, (unsigned long)(command_events ? command_latency_sum / command_events : 0),
             (unsigned long)command_latency_max, (unsigned long)button_events,
             (unsigned long)(button_events ? button_latency_sum / button_events : 0),
             (unsigned long)button_latency_max, (unsigned long)board_rx_losses(), (unsigned long)dropped_lines);
-        (void)line("STORE available=%u phase=%u queued=%u durable=%lu rejected=%lu failures=%lu lost=%lu cursor=%lu",
-            store.available, store.phase, store.queued, (unsigned long)store.durable,
-            (unsigned long)store.rejected, (unsigned long)store.failures, (unsigned long)store.queue_lost, (unsigned long)store.cursor);
+#ifdef BALANCE_JOURNAL_EVENTS
+        (void)request_journal(JOURNAL_STATS, 0, "stats");
+#else
+        journal_stats();
+#endif
         return;
     } else if (!strcmp(command, "quiet on") || !strcmp(command, "quiet off")) {
         quiet = command[7] == 'n'; (void)line("quiet=%u", quiet); return;
@@ -199,15 +295,22 @@ static void execute(uint32_t now) {
         unsigned value = 0; for (unsigned i = 5; command[i]; ++i) value = value * 10 + (unsigned)(command[i] - '0');
         imu_period = value; imu_due = now; (void)line("load_imu_ms=%u diagnostic=1", value); return;
     } else if (!strcmp(command, "cut body") || !strcmp(command, "cut commit") || !strcmp(command, "cut erase")) {
-        cut_phase = command[4] == 'b' ? SCORE_BODY : command[4] == 'c' ? SCORE_COMMIT : SCORE_ERASING;
-        (void)line("cut=armed phase=%u model_power=1", cut_phase); return;
+        unsigned phase = command[4] == 'b' ? SCORE_BODY : command[4] == 'c' ? SCORE_COMMIT : SCORE_ERASING;
+#ifdef BALANCE_JOURNAL_EVENTS
+        (void)request_journal(JOURNAL_CUT, phase, "cut");
+        return;
+    } else if (!strcmp(command, "recover") && !game_active(&game) && !journal_ready &&
+               !recovery_pending && !game.result_pending) {
+        recovery_pending = request_journal(JOURNAL_RECOVER, 0, "recover");
+#else
+        journal_cut(phase);
+        return;
     } else if (!strcmp(command, "recover") && !game_active(&game) && !store.available) {
-        STORE_LOCK();
         board_flash_power(true);
         bool ok = score_store_open(&store, board_score_media(), &history);
         if (ok) game.number = store.last_number;
-        (void)line("storage=recovered ok=%u history=%u rejected=%lu", ok, history.count, (unsigned long)store.rejected);
-        STORE_UNLOCK();
+        report_recovery(ok, history.count, store.rejected);
+#endif
         return;
     } else if (!strcmp(command, "reset")) { board_reboot(); return; }
     if (!strcmp(command, "calibrate")) { begin_calibration(now); return; }
@@ -286,6 +389,11 @@ void runtime_init(void) {
     command_latency_sum = button_latency_sum = 0;
     bool storage_ok = score_store_open(&store, board_score_media(), &history);
     if (storage_ok) game.number = store.last_number;
+#ifdef BALANCE_JOURNAL_EVENTS
+    journal_ready = storage_ok;
+    journal_slots = storage_ok ? 4u : 0u;
+    recovery_pending = result_logged = scanning = false;
+#endif
     imu = (Mpu6050){board_sensor_bus(), 0x68};
     BusResult result = mpu6050_init(&imu);
     imu_ok = result == BUS_OK;
@@ -387,9 +495,7 @@ void runtime_poll(void) {
         game_tick(&game, now); collect_result();
         perf_record(PERF_GAME, t0, board_micros());
     }
-#ifndef BALANCE_RTOS
     runtime_background();
-#endif
     now = board_millis();
     if (now - status_due >= 200) {
         status_due += ((now - status_due) / 200) * 200;
@@ -406,24 +512,54 @@ void runtime_poll(void) {
     perf_record(PERF_LOOP, loop_start, board_micros());
 }
 bool runtime_imu_pending(void) { return imu_pending; }
-void runtime_background(void) {
-    uint32_t now = board_millis(), t0;
-    STORE_LOCK();
+#ifdef BALANCE_JOURNAL_EVENTS
+void runtime_journal_tick(void) {
+    if (scanning) {
+        /* Limit each dispatch to four slot reads. */
+        for (unsigned slot = 0; slot < 4; ++slot) {
+            if (!score_store_scan_step(&store, &recovered_history, &recovery_scan)) {
+                finish_recovery();
+                break;
+            }
+        }
+        return;
+    }
+#else
+static void journal_tick(void) {
+#endif
+    uint32_t now = board_millis();
     if (now - store_due >= 1 && store.queued && store.available) {
-        store_due = now; t0 = board_micros();
+        store_due = now;
+        uint32_t started = board_micros();
         uint32_t durable_before = store.durable;
         (void)score_store_step(&store, now);
-        if (store.durable != durable_before)
+        if (store.durable != durable_before) {
             (void)line("persist game=%lu committed=1", (unsigned long)store.last_number);
-        if (!store.available) (void)line("storage=fault new_start_blocked=1 queued=%u", store.queued);
+#ifdef BALANCE_JOURNAL_EVENTS
+            JournalResult result = {.kind = JOURNAL_COMMITTED, .last_number = store.last_number};
+            journal_post_result(&result);
+#endif
+        }
+        if (!store.available) {
+            (void)line("storage=fault new_start_blocked=1 queued=%u", store.queued);
+#ifdef BALANCE_JOURNAL_EVENTS
+            JournalResult result = {.kind = JOURNAL_FAILED};
+            journal_post_result(&result);
+#endif
+        }
         board_probe(0, store.phase != SCORE_IDLE && store.phase != SCORE_FAILED);
         if (cut_phase && (unsigned)store.phase == cut_phase && now - store.operation_at >= 1) {
             board_flash_power(false); cut_phase = 0;
             (void)line("power=model_cut phase=%u t_us=%lu", store.phase, (unsigned long)board_micros());
         }
-        perf_record(PERF_STORE, t0, board_micros());
+        perf_record(PERF_STORE, started, board_micros());
     }
-    STORE_UNLOCK();
+}
+void runtime_background(void) {
+    uint32_t t0;
+#ifndef BALANCE_JOURNAL_EVENTS
+    journal_tick();
+#endif
     if (exporting && board_tx_space() >= 480) {
         t0 = board_micros();
         if (export_position < snapshot.count)

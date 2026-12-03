@@ -1,15 +1,6 @@
 #include "board.h"
 #include "main.h"
-#include "tx_stream.h"
 #include "bus_pacing.h"
-
-extern UART_HandleTypeDef huart2;
-static volatile uint16_t rx_head, rx_tail;
-static volatile bool rx_overflow;
-static uint8_t rx_byte, rx_ring[256];
-static uint32_t rx_times[256], last_rx_time;
-static volatile uint32_t rx_losses;
-static TxStream tx_stream;
 
 static uint32_t bus_started;
 /* A high-priority, bounded RX ISR prevents UART callbacks from delaying
@@ -201,71 +192,8 @@ int board_imu_poll(uint8_t data[14], BusResult *result) {
     return 0;
 }
 
-/* Called with interrupts masked (or from the UART ISR). A record is only
- * visible after it has been fully copied into the stream. */
-static bool uart_begin(void *context, const uint8_t *data, size_t count) {
-    (void)context;
-    return HAL_UART_Transmit_IT(&huart2, (uint8_t *)data, (uint16_t)count) == HAL_OK;
-}
-static void tx_schedule(void) { tx_stream_kick(&tx_stream, uart_begin, NULL); }
-
-bool board_tx_write(const uint8_t *bytes, size_t length) {
-    uint32_t mask = __get_PRIMASK();
-    __disable_irq();
-    bool accepted = tx_stream_append(&tx_stream, bytes, length);
-    if (accepted) tx_schedule();
-    if (!mask) __enable_irq();
-    return accepted;
-}
-/* Preserve the C library's legacy character hook, while application records
- * use board_tx_write as one indivisible admission. */
-int board_put_char(int value) {
-    uint8_t byte = (uint8_t)value;
-    return board_tx_write(&byte, 1) ? value : -1;
-}
-void board_tx_service(void) {
-    uint32_t mask = __get_PRIMASK();
-    __disable_irq(); tx_schedule();
-    if (!mask) __enable_irq();
-}
-uint32_t board_tx_errors(void) { return tx_stream.start_errors; }
-void HAL_UART_TxCpltCallback(UART_HandleTypeDef *uart) {
-    if (uart != &huart2) return;
-    tx_stream_complete(&tx_stream);
-    tx_schedule();
-}
-void HAL_UART_RxCpltCallback(UART_HandleTypeDef *uart) {
-    if (uart != &huart2) return;
-    uint16_t next = (uint16_t)((rx_head + 1u) & 255u);
-    if (next == rx_tail) { rx_overflow = true; ++rx_losses; }
-    else { rx_ring[rx_head] = rx_byte; rx_times[rx_head] = board_micros(); rx_head = next; }
-    (void)HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
-}
-void HAL_UART_ErrorCallback(UART_HandleTypeDef *uart) {
-    if (uart == &huart2) { rx_overflow = true; ++rx_losses; (void)HAL_UART_Receive_IT(&huart2, &rx_byte, 1); }
-}
-int board_get_char(void) {
-    if (rx_head == rx_tail) return -1;
-    uint8_t value = rx_ring[rx_tail];
-    last_rx_time = rx_times[rx_tail];
-    rx_tail = (uint16_t)((rx_tail + 1u) & 255u);
-    return value;
-}
-bool board_rx_overflow(void) {
-    uint32_t mask = __get_PRIMASK();
-    __disable_irq(); bool value = rx_overflow; rx_overflow = false;
-    if (!mask) __enable_irq();
-    return value;
-}
 bool board_button(void) { return HAL_GPIO_ReadPin(GPIOA, GPIO_PIN_1) == GPIO_PIN_SET; }
 uint32_t board_millis(void) { return HAL_GetTick(); }
-unsigned board_tx_space(void) {
-    uint32_t mask = __get_PRIMASK();
-    __disable_irq();
-    unsigned available = (unsigned)tx_stream_space(&tx_stream);
-    if (!mask) __enable_irq();
-    return available;
-}
 void board_imu_marker(bool on) {
     HAL_GPIO_WritePin(GPIOB, GPIO_PIN_0, on ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }
@@ -279,8 +207,6 @@ void board_init(void) {
     gpio.Pin = GPIO_PIN_0; gpio.Mode = GPIO_MODE_ANALOG; HAL_GPIO_Init(GPIOA, &gpio);
     board_lab3_init();
     HAL_NVIC_SetPriority(I2C1_IRQn, 0, 0); HAL_NVIC_EnableIRQ(I2C1_IRQn);
+    board_uart_start();
     HAL_NVIC_SetPriority(USART2_IRQn, 2, 0); HAL_NVIC_EnableIRQ(USART2_IRQn);
-    (void)HAL_UART_Receive_IT(&huart2, &rx_byte, 1);
 }
-uint32_t board_rx_time(void) { return last_rx_time; }
-uint32_t board_rx_losses(void) { return rx_losses; }

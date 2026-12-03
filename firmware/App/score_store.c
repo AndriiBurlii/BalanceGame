@@ -56,32 +56,62 @@ static void recover(ScoreHistory *h, GameResult g) {
 static bool fail(ScoreStore *s) {
     ++s->failures; s->available = false; s->phase = SCORE_FAILED; return true;
 }
-bool score_store_open(ScoreStore *s, ScoreMedia media, ScoreHistory *h) {
+bool score_store_scan_begin(ScoreStore *s, ScoreMedia media, ScoreHistory *h, ScoreStoreScan *scan) {
     memset(s, 0, sizeof(*s)); s->media = media;
     memset(h, 0, sizeof(*h));
+    *scan = (ScoreStoreScan){0};
     uint8_t status;
     if (!media.read || !media.program || !media.erase || !media.status ||
-        !media.status(media.context, &status) || (status & 1u)) { fail(s); return false; }
-    bool found = false;
-    for (uint32_t address = 0; address < STORE_BYTES; address += 32) {
-        uint8_t r[32]; GameResult g;
-        if (!media.read(media.context, address, r, sizeof(r))) { fail(s); return false; }
-        if (score_decode(r, &g)) {
-            recover(h, g); ++s->durable;
-            if (!found || newer(g.number, s->last_number)) {
-                found = true; s->last_number = g.number; s->cursor = (address + 32) % STORE_BYTES;
-            }
-        } else if (!erased(r)) ++s->rejected;
+        !media.status(media.context, &status) || (status & 1u)) {
+        fail(s);
+        return false;
     }
-    /* A torn slot is consumed, never programmed for a second time. */
-    for (unsigned n = 0; n < SECTOR / 32 && s->cursor % SECTOR; ++n) {
-        uint8_t r[32];
-        if (!media.read(media.context, s->cursor, r, sizeof(r))) { fail(s); return false; }
-        if (erased(r)) break;
-        s->cursor = (s->cursor + 32) % STORE_BYTES;
-    }
-    s->available = true;
     return true;
+}
+bool score_store_scan_step(ScoreStore *s, ScoreHistory *h, ScoreStoreScan *scan) {
+    uint8_t record[32];
+    if (scan->checking_tail) {
+        /* A torn slot is consumed, never programmed for a second time. */
+        if (s->cursor % SECTOR) {
+            if (!s->media.read(s->media.context, s->cursor, record, sizeof(record))) {
+                fail(s);
+                return false;
+            }
+            if (!erased(record)) {
+                s->cursor = (s->cursor + 32) % STORE_BYTES;
+                return true;
+            }
+        }
+        s->available = true;
+        return false;
+    }
+    uint32_t address = scan->address;
+    if (!s->media.read(s->media.context, address, record, sizeof(record))) {
+        fail(s);
+        return false;
+    }
+    GameResult result;
+    if (score_decode(record, &result)) {
+        recover(h, result);
+        ++s->durable;
+        if (!scan->found || newer(result.number, s->last_number)) {
+            scan->found = true;
+            s->last_number = result.number;
+            s->cursor = (address + 32) % STORE_BYTES;
+        }
+    } else if (!erased(record)) {
+        ++s->rejected;
+    }
+    scan->address += 32;
+    scan->checking_tail = scan->address == STORE_BYTES;
+    return true;
+}
+bool score_store_open(ScoreStore *s, ScoreMedia media, ScoreHistory *h) {
+    ScoreStoreScan scan;
+    if (score_store_scan_begin(s, media, h, &scan)) {
+        while (score_store_scan_step(s, h, &scan)) {}
+    }
+    return s->available;
 }
 bool score_store_submit(ScoreStore *s, const GameResult *g) {
     if (!s->available || s->queued == 4) { ++s->queue_lost; return false; }

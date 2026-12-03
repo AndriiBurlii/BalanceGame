@@ -2,3 +2,7 @@
 docs/captures/raw/*-uart.log -text -diff
 docs/captures/windows/*.bin -text -diff
 docs/captures/windows/*.decode.txt -text whitespace=-blank-at-eol
+
+# Preserve PDF and vendor files byte for byte.
+docs/lab5/*.pdf binary
+qpc-port/qpc/** -text whitespace=-blank-at-eof
